@@ -1,0 +1,38 @@
+# --- OS / editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# --- Secrets
+.env
+.env.*
+!.env.example
+
+# --- Go
+/bin/
+*.test
+*.out
+# Go coverage output, not coverage*.go sources
+coverage.out
+coverage.html
+coverage.txt
+go.work
+go.work.sum
+
+# --- Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ruff_cache/
+.pytest_cache/
+
+# --- SQLite stores: allowed only under experiments/results/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+!experiments/results/**/*.sqlite
+
+# disclosure/, quarantine/ and *.poc.* are deliberately not ignored:
+# scripts/leak-guard.sh must see them so it can fail loudly.
