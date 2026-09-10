@@ -1,0 +1,21 @@
+// Lenient markdownlint config: structural rules only, no style nitpicks.
+{
+  "config": {
+    "default": true,
+    "MD013": false,  // line length
+    "MD022": false,  // blank lines around headings
+    "MD031": false,  // blank lines around fenced code
+    "MD032": false,  // blank lines around lists
+    "MD024": false,  // duplicate headings
+    "MD034": false,  // bare URLs (common in research notes)
+    "MD025": false,  // multiple top-level headings
+    "MD026": false,  // trailing punctuation in heading
+    "MD029": false,  // ordered list numbering style
+    "MD033": false,  // inline HTML
+    "MD036": false,  // emphasis used as heading
+    "MD040": false,  // fenced code language
+    "MD041": false,  // first line must be a heading
+    "MD058": false,  // blank lines around tables
+    "MD060": false   // table column style
+  }
+}

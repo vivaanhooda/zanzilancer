@@ -1,0 +1,3 @@
+# Python tooling for `make check` and CI (Python 3.12).
+jsonschema>=4.18
+ruff==0.14.10

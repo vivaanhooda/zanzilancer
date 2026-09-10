@@ -1,0 +1,15 @@
+target-version = "py312"
+line-length = 120
+# Recorded evidence scripts are kept exactly as they were run. Linting would
+# mean editing them, which would falsify the record. force-exclude makes this
+# apply even when files are passed explicitly (as `make ruff` does).
+extend-exclude = []
+force-exclude = true
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[lint.per-file-ignores]
+# Frozen contracts (D8, D15), cannot be edited. The store_meta DELETE test line is 130 chars; only E501 is waived.
+"contracts/v2/tests/validate.py" = ["E501"]
+"contracts/v3/tests/validate.py" = ["E501"]

@@ -1,0 +1,18 @@
+# golangci-lint v2 configuration.
+version: "2"
+
+linters:
+  default: standard        # errcheck, govet, ineffassign, staticcheck, unused
+  enable:
+    - errcheck
+    - govet
+    - staticcheck
+
+formatters:
+  enable:
+    - gofmt
+  exclusions:
+    paths:
+      # contracts/v1/adapter.go (frozen history) is not gofmt-clean. v2 and its
+      # copy in adapters/profile/contract are gofmt-clean and are checked (D8).
+      - contracts/v1/
