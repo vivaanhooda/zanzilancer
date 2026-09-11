@@ -1,0 +1,114 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: org name consistency
+        run: scripts/org.sh check
+      - name: root module has no engine dependency
+        run: "! go list -m all | grep -E '^github\\.com/(openfga/openfga|authzed/spicedb) '"
+      - name: go vet
+        run: go vet ./...
+      - name: golangci-lint
+        uses: golangci/golangci-lint-action@v9
+        with:
+          version: v2.15.0
+      - name: go test -race
+        run: go test -race -count=1 ./...
+      - name: build without cgo (native + darwin/arm64 + linux/arm64)
+        run: |
+          CGO_ENABLED=0 go build ./...
+          CGO_ENABLED=0 GOOS=darwin GOARCH=arm64 go build ./...
+          CGO_ENABLED=0 GOOS=linux  GOARCH=arm64 go build ./...
+      - name: actionlint
+        run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+
+  # Engine adapters are separate Go modules; container tests stay opt-in
+  # (ZL_CONTAINER=1) and do not run in CI.
+  adapters:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [adapters/openfga, adapters/spicedb]
+    defaults:
+      run:
+        working-directory: ${{ matrix.module }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: ${{ matrix.module }}/go.mod
+          cache-dependency-path: ${{ matrix.module }}/go.sum
+      - name: go vet
+        run: go vet ./...
+      - name: golangci-lint
+        uses: golangci/golangci-lint-action@v9
+        with:
+          version: v2.15.0
+          working-directory: ${{ matrix.module }}
+      - name: go test -race
+        run: go test -race -count=1 ./...
+      - name: build without cgo (native + darwin/arm64 + linux/arm64 + linux/amd64)
+        run: |
+          CGO_ENABLED=0 go build ./...
+          CGO_ENABLED=0 GOOS=darwin GOARCH=arm64 go build ./...
+          CGO_ENABLED=0 GOOS=linux  GOARCH=arm64 go build ./...
+          CGO_ENABLED=0 GOOS=linux  GOARCH=amd64 go build ./...
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: install tools
+        run: python -m pip install -r requirements-dev.txt
+      - name: contract validation (v3, current)
+        run: python3 -I contracts/v3/tests/validate.py
+      - name: contract validation (v2, frozen history)
+        run: python3 -I contracts/v2/tests/validate.py
+      - name: contract validation (v1, frozen history)
+        run: python3 -I contracts/v1/tests/validate.py
+      - name: ruff
+        run: git ls-files -z '*.py' | xargs -0 ruff check
+
+  markdown:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: markdownlint (lenient)
+        run: git ls-files -z '*.md' | xargs -0 npx --yes markdownlint-cli2@0.24.2
+
+  leak-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: leak guard (disclosure/, quarantine/, *.poc.*, embargo marker)
+        run: scripts/leak-guard.sh --tracked
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: leak guard + pre-commit hook regression tests
+        run: scripts/test-leak-guard.sh
