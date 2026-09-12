@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# ZanziLancer pre-commit hook. Install with `make hooks`.
+# 1. Leak guard on exactly what is being committed (the index).
+# 2. gofmt -l on staged Go files (index content). Only contracts/v1/ is exempt:
+#    it is frozen history and not gofmt-clean. v2 is gofmt-clean (D8).
+set -euo pipefail
+root="$(git rev-parse --show-toplevel)"
+
+"$root/scripts/leak-guard.sh" --staged
+
+command -v gofmt >/dev/null || { echo "pre-commit: gofmt not found (install Go)" >&2; exit 1; }
+bad=()
+while IFS= read -r -d '' f; do
+  case "$f" in contracts/v1/*) continue ;; esac
+  if [[ -n "$(git show ":$f" | gofmt -l)" ]]; then bad+=("$f"); fi
+done < <(git diff --cached --name-only -z --diff-filter=ACMR -- '*.go')
+if [[ ${#bad[@]} -gt 0 ]]; then
+  echo "pre-commit: not gofmt-formatted (run: gofmt -w ${bad[*]}):" >&2
+  printf '  %s\n' "${bad[@]}" >&2
+  exit 1
+fi
