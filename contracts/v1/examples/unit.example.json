@@ -1,0 +1,357 @@
+{
+  "unit_version": "zl-unit/1",
+  "_example": true,
+  "unit_id": "u_0057d418c55cd806",
+  "seed": 42,
+  "module": {
+    "ir_version": "zl-ir/1",
+    "_example": true,
+    "types": [
+      {
+        "name": "user",
+        "relations": []
+      },
+      {
+        "name": "group",
+        "relations": [
+          {
+            "name": "member",
+            "allowed": [
+              {
+                "type": "user"
+              },
+              {
+                "type": "group",
+                "relation": "member"
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          }
+        ]
+      },
+      {
+        "name": "folder",
+        "relations": [
+          {
+            "name": "viewer",
+            "allowed": [
+              {
+                "type": "user"
+              },
+              {
+                "type": "user",
+                "wildcard": true
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          }
+        ]
+      },
+      {
+        "name": "doc",
+        "relations": [
+          {
+            "name": "parent",
+            "allowed": [
+              {
+                "type": "folder"
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          },
+          {
+            "name": "blocked",
+            "allowed": [
+              {
+                "type": "user"
+              },
+              {
+                "type": "group",
+                "relation": "member"
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          },
+          {
+            "name": "viewer",
+            "allowed": [
+              {
+                "type": "user"
+              },
+              {
+                "type": "user",
+                "condition": "in_hours"
+              }
+            ],
+            "expr": {
+              "op": "exclude",
+              "base": {
+                "op": "union",
+                "args": [
+                  {
+                    "op": "this"
+                  },
+                  {
+                    "op": "arrow",
+                    "tupleset": "parent",
+                    "relation": "viewer"
+                  }
+                ]
+              },
+              "subtract": {
+                "op": "computed",
+                "relation": "blocked"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "name": "in_hours",
+        "params": [
+          {
+            "name": "hour",
+            "type": "int"
+          }
+        ],
+        "body": {
+          "op": "&&",
+          "args": [
+            {
+              "op": ">=",
+              "args": [
+                {
+                  "param": "hour"
+                },
+                {
+                  "lit": 9
+                }
+              ]
+            },
+            {
+              "op": "<",
+              "args": [
+                {
+                  "param": "hour"
+                },
+                {
+                  "lit": 17
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "tuples": [
+    {
+      "object": {
+        "type": "doc",
+        "id": "d1"
+      },
+      "relation": "parent",
+      "subject": {
+        "type": "folder",
+        "id": "f1"
+      },
+      "origin": "witness"
+    },
+    {
+      "object": {
+        "type": "folder",
+        "id": "f1"
+      },
+      "relation": "viewer",
+      "subject": {
+        "type": "user",
+        "id": "alice"
+      },
+      "origin": "witness"
+    },
+    {
+      "object": {
+        "type": "doc",
+        "id": "d1"
+      },
+      "relation": "blocked",
+      "subject": {
+        "type": "group",
+        "id": "g1",
+        "relation": "member"
+      },
+      "origin": "near_miss"
+    },
+    {
+      "object": {
+        "type": "doc",
+        "id": "d2"
+      },
+      "relation": "viewer",
+      "subject": {
+        "type": "user",
+        "id": "bob"
+      },
+      "condition": {
+        "name": "in_hours"
+      },
+      "origin": "noise"
+    }
+  ],
+  "opseq": [
+    {
+      "op": "write",
+      "tuples": [
+        {
+          "object": {
+            "type": "group",
+            "id": "g1"
+          },
+          "relation": "member",
+          "subject": {
+            "type": "user",
+            "id": "alice"
+          }
+        }
+      ]
+    },
+    {
+      "op": "query",
+      "query": {
+        "kind": "check",
+        "subject": {
+          "type": "user",
+          "id": "alice"
+        },
+        "relation": "viewer",
+        "object": {
+          "type": "doc",
+          "id": "d1"
+        },
+        "consistency": {
+          "mode": "at_least_as_fresh",
+          "token_ref": "op:0"
+        }
+      }
+    }
+  ],
+  "queries": [
+    {
+      "kind": "check",
+      "subject": {
+        "type": "user",
+        "id": "alice"
+      },
+      "relation": "viewer",
+      "object": {
+        "type": "doc",
+        "id": "d1"
+      },
+      "consistency": {
+        "mode": "fully_consistent"
+      }
+    },
+    {
+      "kind": "check",
+      "subject": {
+        "type": "user",
+        "id": "bob"
+      },
+      "relation": "viewer",
+      "object": {
+        "type": "doc",
+        "id": "d2"
+      },
+      "context": {
+        "hour": 10
+      }
+    },
+    {
+      "kind": "list_objects",
+      "subject": {
+        "type": "user",
+        "id": "alice"
+      },
+      "relation": "viewer",
+      "object_type": "doc",
+      "limit": 100
+    },
+    {
+      "kind": "batch_check",
+      "items": [
+        {
+          "kind": "check",
+          "subject": {
+            "type": "user",
+            "id": "bob"
+          },
+          "relation": "viewer",
+          "object": {
+            "type": "doc",
+            "id": "d2"
+          },
+          "context": {
+            "hour": 10
+          }
+        },
+        {
+          "kind": "check",
+          "subject": {
+            "type": "user",
+            "id": "bob"
+          },
+          "relation": "viewer",
+          "object": {
+            "type": "doc",
+            "id": "d2"
+          },
+          "context": {
+            "hour": 20
+          }
+        }
+      ]
+    }
+  ],
+  "admitted_stratified": true,
+  "provenance": {
+    "generator": "handwritten",
+    "generator_rules": [],
+    "derived_from_bug": false,
+    "witness_target": {
+      "query_index": 0,
+      "verdict": "DENY"
+    },
+    "near_miss_kind": "exclusion_active",
+    "shape_vector": {
+      "operators": {
+        "this": 5,
+        "arrow": 1,
+        "union": 1,
+        "exclude": 1,
+        "computed": 1
+      },
+      "max_depth": 3,
+      "arrow_over_exclude": false,
+      "arrow_over_intersect": false,
+      "recursion": "self_userset",
+      "wildcard": "plain",
+      "condition": "on_direct",
+      "fanout": "f1",
+      "query_class": [
+        "point",
+        "batch",
+        "enumerate"
+      ]
+    }
+  }
+}

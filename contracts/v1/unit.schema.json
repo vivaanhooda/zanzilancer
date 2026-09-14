@@ -1,0 +1,555 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:zanzilancer:v1:unit",
+  "title": "Campaign unit (zl-unit/1)",
+  "description": "One generated test case: model, initial graph, operation sequence and queries, with provenance. Re-running a unit from its manifest reproduces its observations in in-process mode.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "unit_version",
+    "unit_id",
+    "seed",
+    "module",
+    "tuples",
+    "opseq",
+    "queries",
+    "admitted_stratified",
+    "provenance"
+  ],
+  "properties": {
+    "unit_version": {
+      "const": "zl-unit/1"
+    },
+    "_example": {
+      "type": "boolean"
+    },
+    "unit_id": {
+      "type": "string",
+      "pattern": "^u_[0-9a-f]{16}$",
+      "description": "u_ + first 16 hex chars of sha256(canonical unit without unit_id)."
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "module": {
+      "$ref": "urn:zanzilancer:v1:ir#/$defs/Module"
+    },
+    "tuples": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/GraphTuple"
+      },
+      "description": "Initial graph, written before opseq."
+    },
+    "opseq": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Op"
+      }
+    },
+    "queries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Query"
+      },
+      "description": "Issued against the final state (after opseq), k times each per the planner."
+    },
+    "admitted_stratified": {
+      "type": "boolean",
+      "description": "true => O1 applies. false => only O2-O6 apply."
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "generator",
+        "generator_rules",
+        "shape_vector",
+        "derived_from_bug"
+      ],
+      "properties": {
+        "generator": {
+          "enum": [
+            "shape_covering",
+            "witness",
+            "naive_random",
+            "handwritten",
+            "minimized",
+            "mutant_probe",
+            "seeded_fault_probe"
+          ]
+        },
+        "generator_rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "shape_vector": {
+          "$ref": "#/$defs/ShapeVector"
+        },
+        "witness_target": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "query_index",
+            "verdict"
+          ],
+          "properties": {
+            "query_index": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "verdict": {
+              "enum": [
+                "ALLOW",
+                "COND",
+                "DENY"
+              ]
+            }
+          }
+        },
+        "near_miss_of": {
+          "type": "string",
+          "description": "unit_id this unit is a one-tuple boundary edit of."
+        },
+        "near_miss_kind": {
+          "enum": [
+            "structural",
+            "semantic",
+            "exclusion_active",
+            "boundary_add",
+            "boundary_remove"
+          ]
+        },
+        "minimized_from": {
+          "type": "string"
+        },
+        "derived_from_bug": {
+          "type": "boolean",
+          "description": "true if any input to generation came from a known bug / bench subject. Blind runs reject such units."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "GraphTuple": {
+      "$ref": "urn:zanzilancer:v1:ir#/$defs/Tuple"
+    },
+    "Consistency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "minimize_latency",
+            "at_least_as_fresh",
+            "at_exact_snapshot",
+            "fully_consistent"
+          ]
+        },
+        "token_ref": {
+          "type": "string",
+          "pattern": "^op:[0-9]+$",
+          "description": "Index into opseq of the op whose returned revision token is used. The adapter maps it to the real token."
+        }
+      }
+    },
+    "QueryCommon": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:zanzilancer:v1:ir#/$defs/Context"
+        },
+        "contextual_tuples": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:zanzilancer:v1:ir#/$defs/Tuple"
+          }
+        },
+        "consistency": {
+          "$ref": "#/$defs/Consistency"
+        }
+      }
+    },
+    "CheckQuery": {
+      "type": "object",
+      "required": [
+        "kind",
+        "subject",
+        "relation",
+        "object"
+      ],
+      "properties": {
+        "kind": {
+          "const": "check"
+        },
+        "subject": {
+          "$ref": "urn:zanzilancer:v1:ir#/$defs/Subject"
+        },
+        "relation": {
+          "$ref": "urn:zanzilancer:v1:ir#/$defs/Ident"
+        },
+        "object": {
+          "$ref": "urn:zanzilancer:v1:ir#/$defs/ObjectRef"
+        },
+        "context": true,
+        "contextual_tuples": true,
+        "consistency": true
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/QueryCommon"
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "Query": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/CheckQuery"
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "items"
+          ],
+          "properties": {
+            "kind": {
+              "const": "batch_check"
+            },
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/CheckQuery"
+              },
+              "description": "Duplicates and conflicting contexts are allowed on purpose (CVE-2026-34972 class)."
+            },
+            "context": true,
+            "contextual_tuples": true,
+            "consistency": true
+          },
+          "allOf": [
+            {
+              "$ref": "#/$defs/QueryCommon"
+            }
+          ],
+          "unevaluatedProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "subject",
+            "relation",
+            "object_type"
+          ],
+          "properties": {
+            "kind": {
+              "const": "list_objects"
+            },
+            "subject": {
+              "$ref": "urn:zanzilancer:v1:ir#/$defs/Subject"
+            },
+            "relation": {
+              "$ref": "urn:zanzilancer:v1:ir#/$defs/Ident"
+            },
+            "object_type": {
+              "$ref": "urn:zanzilancer:v1:ir#/$defs/Ident"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "page_size": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "streaming": {
+              "type": "boolean",
+              "default": false
+            },
+            "context": true,
+            "contextual_tuples": true,
+            "consistency": true
+          },
+          "allOf": [
+            {
+              "$ref": "#/$defs/QueryCommon"
+            }
+          ],
+          "unevaluatedProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "object",
+            "relation",
+            "subject_type"
+          ],
+          "properties": {
+            "kind": {
+              "const": "list_subjects"
+            },
+            "object": {
+              "$ref": "urn:zanzilancer:v1:ir#/$defs/ObjectRef"
+            },
+            "relation": {
+              "$ref": "urn:zanzilancer:v1:ir#/$defs/Ident"
+            },
+            "subject_type": {
+              "$ref": "urn:zanzilancer:v1:ir#/$defs/Ident"
+            },
+            "subject_relation": {
+              "$ref": "urn:zanzilancer:v1:ir#/$defs/Ident"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "page_size": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "streaming": {
+              "type": "boolean",
+              "default": false
+            },
+            "context": true,
+            "contextual_tuples": true,
+            "consistency": true
+          },
+          "allOf": [
+            {
+              "$ref": "#/$defs/QueryCommon"
+            }
+          ],
+          "unevaluatedProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "object",
+            "relation"
+          ],
+          "properties": {
+            "kind": {
+              "const": "expand"
+            },
+            "object": {
+              "$ref": "urn:zanzilancer:v1:ir#/$defs/ObjectRef"
+            },
+            "relation": {
+              "$ref": "urn:zanzilancer:v1:ir#/$defs/Ident"
+            },
+            "context": true,
+            "contextual_tuples": true,
+            "consistency": true
+          },
+          "allOf": [
+            {
+              "$ref": "#/$defs/QueryCommon"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "Op": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "tuples"
+          ],
+          "properties": {
+            "op": {
+              "enum": [
+                "write",
+                "delete",
+                "touch"
+              ]
+            },
+            "tuples": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "urn:zanzilancer:v1:ir#/$defs/Tuple"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "module"
+          ],
+          "properties": {
+            "op": {
+              "const": "update_model"
+            },
+            "module": {
+              "$ref": "urn:zanzilancer:v1:ir#/$defs/Module"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "token_ref"
+          ],
+          "properties": {
+            "op": {
+              "const": "barrier"
+            },
+            "token_ref": {
+              "type": "string",
+              "pattern": "^op:[0-9]+$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "advance_ns"
+          ],
+          "properties": {
+            "op": {
+              "const": "advance_clock"
+            },
+            "advance_ns": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "description": "In-process only (injected clock). Used by O5 cache-lifetime invariance."
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "query"
+          ],
+          "properties": {
+            "op": {
+              "const": "query"
+            },
+            "query": {
+              "$ref": "#/$defs/Query"
+            }
+          },
+          "description": "Interleaved query; observed with op_cursor = this index."
+        }
+      ]
+    },
+    "ShapeVector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operators",
+        "max_depth",
+        "recursion",
+        "wildcard",
+        "condition",
+        "fanout",
+        "query_class"
+      ],
+      "properties": {
+        "operators": {
+          "type": "object",
+          "description": "Operator multiset: op name -> count.",
+          "propertyNames": {
+            "enum": [
+              "this",
+              "computed",
+              "arrow",
+              "union",
+              "intersect",
+              "exclude",
+              "nil"
+            ]
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "max_depth": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "arrow_over_exclude": {
+          "type": "boolean"
+        },
+        "arrow_over_intersect": {
+          "type": "boolean"
+        },
+        "recursion": {
+          "type": "string",
+          "pattern": "^(none|self_userset|hierarchy_cycle_[0-9]+)$"
+        },
+        "wildcard": {
+          "enum": [
+            "none",
+            "plain",
+            "conditioned",
+            "mixed"
+          ]
+        },
+        "condition": {
+          "enum": [
+            "none",
+            "on_direct",
+            "on_wildcard",
+            "on_arrowed",
+            "multi_caveated_branches"
+          ]
+        },
+        "fanout": {
+          "enum": [
+            "f1",
+            "f2_4",
+            "f5_16",
+            "f17_plus"
+          ]
+        },
+        "query_class": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "point",
+              "batch",
+              "enumerate",
+              "expand"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "consistency_modes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}
