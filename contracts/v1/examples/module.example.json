@@ -1,0 +1,151 @@
+{
+  "ir_version": "zl-ir/1",
+  "_example": true,
+  "types": [
+    {
+      "name": "user",
+      "relations": []
+    },
+    {
+      "name": "group",
+      "relations": [
+        {
+          "name": "member",
+          "allowed": [
+            {
+              "type": "user"
+            },
+            {
+              "type": "group",
+              "relation": "member"
+            }
+          ],
+          "expr": {
+            "op": "this"
+          }
+        }
+      ]
+    },
+    {
+      "name": "folder",
+      "relations": [
+        {
+          "name": "viewer",
+          "allowed": [
+            {
+              "type": "user"
+            },
+            {
+              "type": "user",
+              "wildcard": true
+            }
+          ],
+          "expr": {
+            "op": "this"
+          }
+        }
+      ]
+    },
+    {
+      "name": "doc",
+      "relations": [
+        {
+          "name": "parent",
+          "allowed": [
+            {
+              "type": "folder"
+            }
+          ],
+          "expr": {
+            "op": "this"
+          }
+        },
+        {
+          "name": "blocked",
+          "allowed": [
+            {
+              "type": "user"
+            },
+            {
+              "type": "group",
+              "relation": "member"
+            }
+          ],
+          "expr": {
+            "op": "this"
+          }
+        },
+        {
+          "name": "viewer",
+          "allowed": [
+            {
+              "type": "user"
+            },
+            {
+              "type": "user",
+              "condition": "in_hours"
+            }
+          ],
+          "expr": {
+            "op": "exclude",
+            "base": {
+              "op": "union",
+              "args": [
+                {
+                  "op": "this"
+                },
+                {
+                  "op": "arrow",
+                  "tupleset": "parent",
+                  "relation": "viewer"
+                }
+              ]
+            },
+            "subtract": {
+              "op": "computed",
+              "relation": "blocked"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "name": "in_hours",
+      "params": [
+        {
+          "name": "hour",
+          "type": "int"
+        }
+      ],
+      "body": {
+        "op": "&&",
+        "args": [
+          {
+            "op": ">=",
+            "args": [
+              {
+                "param": "hour"
+              },
+              {
+                "lit": 9
+              }
+            ]
+          },
+          {
+            "op": "<",
+            "args": [
+              {
+                "param": "hour"
+              },
+              {
+                "lit": 17
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
