@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:zanzilancer:v1:discrepancy",
+  "title": "Discrepancy record (zl-disc/1)",
+  "description": "An oracle violation. Immutable once written; triage state lives in triage_events. public_ok is only ever set via a triage event authored by the disclosure lead.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["disc_id", "campaign_id", "unit_id", "family", "invariant_id", "observation_ids", "direction", "resolved_by", "fault_class", "signature", "signature_sha", "run_mode"],
+  "properties": {
+    "_example": { "type": "boolean" },
+    "disc_id": { "type": "string", "pattern": "^d_[0-9a-f]{16}$" },
+    "campaign_id": { "type": "string", "pattern": "^c_[0-9a-f]{16}$" },
+    "unit_id": { "type": "string", "pattern": "^u_[0-9a-f]{16}$" },
+    "family": { "enum": ["O1", "O2", "O3", "O4", "O5", "O6"] },
+    "invariant_id": {
+      "type": "string",
+      "pattern": "^O[1-6]\\.[a-z0-9_]+$",
+      "description": "Registered ids (v1): O1.ref_equal, O1.ref_enum_lattice; O2.config_equal, O2.repeat_stable; O3.list_objects_vs_check, O3.list_subjects_vs_check, O3.batch_vs_check, O3.expand_vs_list_subjects, O3.stream_vs_unary, O3.page_vs_unary; O4.preserve_<rewrite>, O4.monotone_up, O4.monotone_down, O4.limit_grow; O5.read_your_writes, O5.revocation, O5.snapshot_stable, O5.ttl_invariant, O5.fresh_after_write, O5.new_enemy; O6.panic, O6.unbounded, O6.limit_nondeterministic. New ids need a DR."
+    },
+    "observation_ids": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^o_[0-9a-f]{16}$" } },
+    "related_unit_ids": { "type": "array", "items": { "type": "string" }, "description": "O4: the rewritten/mutated unit(s)." },
+    "reference_verdict": { "enum": ["ALLOW", "COND", "DENY", null] },
+    "direction": { "enum": ["false_allow", "false_deny", "over_report", "under_report", "unstable", "unresolved"] },
+    "resolved_by": { "enum": ["O1", "majority", "none"], "description": "How the wrong side was identified (RQ3 measures how often this is not O1)." },
+    "fault_class": { "enum": ["F1", "F2", "F3", "F4", "F5", "F6"] },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["family", "invariant", "canon_shape_sha", "rule_path", "config_axis_pair", "api", "direction"],
+      "properties": {
+        "family": { "type": "string" },
+        "invariant": { "type": "string" },
+        "canon_shape_sha": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "rule_path": { "type": "string", "description": "Witness rule path at the divergence point, e.g. 'exclude>arrow>this'." },
+        "config_axis_pair": { "type": "string", "description": "'<axis>=<a>|<b>' or '-' if not configuration-differential." },
+        "api": { "type": "string" },
+        "direction": { "type": "string" }
+      }
+    },
+    "signature_sha": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "minimized_unit_id": { "type": ["string", "null"] },
+    "run_mode": { "enum": ["replay", "blind", "validation", "dev"] },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}
