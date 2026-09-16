@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:zanzilancer:v1:profile",
+  "title": "Capability profile (zl-profile/1)",
+  "description": "Per-engine, per-version-range declaration of supported IR features, documented relaxations, configuration axes with equivalence classes, consistency promises, limits and error mapping. This is THE mechanism that keeps false positives low. A 'preserving' claim without evidence is invalid.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile_version", "engine", "version_range", "pinned_commit", "features", "relaxations", "axes", "consistency_modes", "error_map"],
+  "properties": {
+    "profile_version": { "const": "zl-profile/1" },
+    "_example": { "type": "boolean" },
+    "engine": { "enum": ["openfga", "spicedb", "permify", "keto", "topaz", "toy"] },
+    "version_range": { "type": "string", "description": "semver range, e.g. '>=1.13.1 <1.14.0'" },
+    "pinned_commit": { "type": "string", "pattern": "^[0-9a-f]{40}$", "description": "Commit the profile was derived from." },
+    "features": {
+      "type": "object",
+      "description": "IR feature -> support level. Required keys listed below; extra keys allowed for engine-specific detail.",
+      "required": ["this", "computed", "arrow", "union", "intersect", "exclude", "userset_restriction", "wildcard", "conditions", "conditioned_wildcard", "contextual_tuples", "cycles", "batch_check", "list_objects", "list_subjects", "expand", "streaming_list", "pagination", "revision_tokens"],
+      "additionalProperties": { "$ref": "#/$defs/Support" }
+    },
+    "relaxations": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "api", "description", "weakening", "evidence"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+          "api": { "type": "string" },
+          "description": { "type": "string" },
+          "weakening": { "type": "string", "description": "Machine-readable weakening id consumed by the oracle engine, e.g. 'enum_unordered', 'wildcard_not_listed', 'limit_may_underfill'." },
+          "evidence": { "$ref": "#/$defs/Evidence" }
+        }
+      }
+    },
+    "axes": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "values", "default", "equivalence_class", "preserving", "evidence", "verified_by"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9_.]+$", "description": "e.g. check_query_cache.enabled, experimentals.pipeline_list_objects, datastore.engine" },
+          "values": { "type": "array", "minItems": 2 },
+          "default": {},
+          "equivalence_class": { "type": "string", "description": "Axes in the same class must agree pairwise (O2)." },
+          "preserving": { "enum": [true, false, "conditional"] },
+          "condition": { "type": "string", "description": "Required when preserving == 'conditional', e.g. 'only with consistency pinned to exact snapshot'." },
+          "inproc_settable": { "type": "boolean" },
+          "evidence": { "$ref": "#/$defs/Evidence" },
+          "verified_by": { "type": "string", "description": "Who or what verified the entry (a study, a test, or maintainer confirmation)." }
+        },
+        "allOf": [ { "if": { "properties": { "preserving": { "const": "conditional" } } }, "then": { "required": ["condition"] } } ]
+      }
+    },
+    "consistency_modes": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["mode", "promise", "evidence"],
+        "properties": {
+          "mode": { "enum": ["minimize_latency", "at_least_as_fresh", "at_exact_snapshot", "fully_consistent"] },
+          "native_name": { "type": "string" },
+          "promise": { "enum": ["may_be_stale", "read_your_writes_at_token", "exact_snapshot", "linearizable_reads"] },
+          "evidence": { "$ref": "#/$defs/Evidence" }
+        }
+      }
+    },
+    "limits": { "type": "object", "description": "e.g. max_resolution_depth, max_batch_items, default_list_limit, max_contextual_tuples" },
+    "error_map": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["engine_code", "class"],
+        "properties": {
+          "engine_code": { "type": "string" },
+          "class": { "enum": ["invalid_input", "unsupported_feature", "resource_exhausted", "timeout", "internal"] }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Support": {
+      "type": "object", "additionalProperties": false, "required": ["level"],
+      "properties": {
+        "level": { "enum": ["supported", "unsupported", "relaxed"] },
+        "note": { "type": "string" },
+        "evidence": { "$ref": "#/$defs/Evidence" }
+      }
+    },
+    "Evidence": {
+      "type": "array", "minItems": 1,
+      "items": { "type": "string", "pattern": "^(https?://\\S+|[A-Za-z0-9_./-]+(:[0-9]+(-[0-9]+)?)?@[0-9a-f]{7,40})$",
+                 "description": "URL, or repo-relative path[:lines]@commit." }
+    }
+  }
+}
