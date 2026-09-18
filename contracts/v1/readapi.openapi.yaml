@@ -1,0 +1,182 @@
+openapi: 3.1.0
+info:
+  title: ZanziLancer read API (zl-readapi/1)
+  version: "1.0.0"
+  description: |
+    Read-only API served by `zl serve --store <file.sqlite> [--replay <bundle>]`.
+    The SQLite store is opened read-only. Front ends talk only to this API (D4).
+
+    Honesty rules (normative):
+      * Every response is wrapped in Envelope. meta.source says where the data came from:
+        live (a running campaign), replay (a recorded campaign bundle), or fixture (synthetic
+        development data). The UI MUST render meta.source as a visible banner when it isn't 'live'.
+      * Any discrepancy whose current triage state has public_ok = 0 is NEVER returned, counted
+        in aggregates, or leaked through ids. Aggregates over hidden rows return
+        `hidden_count` only.
+      * Fixture stores carry store_meta.key='fixture' = '1'; the server then forces source=fixture.
+servers:
+  - url: http://127.0.0.1:7474/api/v1
+paths:
+  /meta:
+    get:
+      summary: Server, store and mode information
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/EnvMeta" } } } }
+  /campaigns:
+    get:
+      summary: List campaigns
+      parameters:
+        - { name: run_mode, in: query, schema: { type: string, enum: [replay, blind, validation, dev] } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/EnvCampaignList" } } } }
+  /campaigns/{id}:
+    get:
+      summary: Campaign manifest + summary
+      parameters: [ { $ref: "#/components/parameters/Id" } ]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/EnvCampaign" } } } }
+  /campaigns/{id}/timeseries:
+    get:
+      summary: Time series for the live monitor
+      parameters:
+        - { $ref: "#/components/parameters/Id" }
+        - { name: metric, in: query, required: true, schema: { type: string, enum: [units, decisions, discrepancies, distinct_signatures, throughput_dps, shape_coverage, rule_path_coverage, engine_coverage] } }
+        - { name: bucket_ms, in: query, schema: { type: integer, minimum: 100, default: 1000 } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/EnvSeries" } } } }
+  /campaigns/{id}/events:
+    get:
+      summary: Server-sent events (live, or a replay paced at --replay-speed). Event types are metric, discrepancy (public only), coverage, end.
+      parameters: [ { $ref: "#/components/parameters/Id" } ]
+      responses:
+        "200": { description: text/event-stream; each event data is an Envelope }
+  /campaigns/{id}/discrepancies:
+    get:
+      summary: Paged discrepancy list (public_ok only)
+      parameters:
+        - { $ref: "#/components/parameters/Id" }
+        - { name: family, in: query, schema: { type: string, enum: [O1, O2, O3, O4, O5, O6] } }
+        - { name: state, in: query, schema: { type: string } }
+        - { name: cursor, in: query, schema: { type: string } }
+        - { name: limit, in: query, schema: { type: integer, maximum: 200, default: 50 } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/EnvDiscList" } } } }
+  /discrepancies/{id}:
+    get:
+      summary: Discrepancy detail; minimised reproducer, witness graph, disagreeing configs, minimisation trace
+      parameters: [ { $ref: "#/components/parameters/Id" } ]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/EnvDiscDetail" } } } }
+        "404": { description: Not found OR not public (indistinguishable by design) }
+  /oracle-power:
+    get:
+      summary: Heatmap of detection counts, family × fault locus
+      parameters:
+        - { name: campaign, in: query, schema: { type: array, items: { type: string } }, style: form, explode: true }
+        - { name: run_mode, in: query, schema: { type: string, enum: [replay, blind, validation] } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/EnvHeatmap" } } } }
+  /bench/subjects:
+    get:
+      summary: AuthzBugBench subjects (public, fixed issues only)
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Envelope" } } } }
+  /bench/subjects/{id}/replays:
+    get:
+      summary: Replay campaigns for a subject with a step trace
+      parameters: [ { $ref: "#/components/parameters/Id" } ]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Envelope" } } } }
+  /divergences:
+    get:
+      summary: Cross-engine divergence catalogue (never bug verdicts)
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Envelope" } } } }
+components:
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string } }
+  schemas:
+    Meta:
+      type: object
+      required: [source, campaign_ids, store_sha256, query_id, generated_at, api_version]
+      properties:
+        api_version: { const: "zl-readapi/1" }
+        source: { type: string, enum: [live, replay, fixture] }
+        replay_of: { type: string, description: "campaign_id + recorded date when source=replay" }
+        campaign_ids: { type: array, items: { type: string } }
+        store_sha256: { type: string }
+        query_id: { type: string, description: "Stable id of the SQL query that produced data (registered in zl serve); lets every chart cite its query." }
+        hidden_count: { type: integer, description: "Non-public rows excluded from this response." }
+        generated_at: { type: string, format: date-time }
+    Envelope:
+      type: object
+      required: [data, meta]
+      properties:
+        data: {}
+        meta: { $ref: "#/components/schemas/Meta" }
+    EnvMeta:
+      allOf: [ { $ref: "#/components/schemas/Envelope" } ]
+    EnvCampaignList:
+      allOf: [ { $ref: "#/components/schemas/Envelope" } ]
+    EnvCampaign:
+      allOf: [ { $ref: "#/components/schemas/Envelope" } ]
+    EnvSeries:
+      allOf:
+        - { $ref: "#/components/schemas/Envelope" }
+        - properties:
+            data:
+              type: object
+              required: [metric, points]
+              properties:
+                metric: { type: string }
+                points: { type: array, items: { type: array, prefixItems: [ { type: integer, description: at_ms }, { type: number } ] } }
+    EnvDiscList:
+      allOf: [ { $ref: "#/components/schemas/Envelope" } ]
+    EnvDiscDetail:
+      allOf:
+        - { $ref: "#/components/schemas/Envelope" }
+        - properties:
+            data:
+              type: object
+              required: [discrepancy, minimized_unit, witness_graph, configs, observations, minimization_trace, triage]
+              properties:
+                discrepancy: { description: "discrepancy.schema.json" }
+                minimized_unit: { description: "unit.schema.json" }
+                original_size: { type: object }
+                witness_graph: { $ref: "#/components/schemas/WitnessGraph" }
+                configs: { type: array, minItems: 1, maxItems: 2, description: "The disagreeing config pair (axes maps); 1 when not O2" }
+                observations: { type: array, description: "observation.schema.json[]" }
+                minimization_trace: { type: array, description: "minimizations rows by phase" }
+                triage: { type: array, description: "public triage events" }
+    WitnessGraph:
+      type: object
+      required: [nodes, edges, root]
+      properties:
+        root: { type: string }
+        nodes:
+          type: array
+          items:
+            type: object
+            required: [id, kind, label, verdict]
+            properties:
+              id: { type: string }
+              kind: { type: string, enum: [expr, tuple, failed] }
+              label: { type: string }
+              verdict: { type: string, enum: [ALLOW, COND, DENY] }
+              expr_op: { type: string }
+              object: { type: string }
+              subject: { type: string }
+        edges:
+          type: array
+          items: { type: object, required: [from, to], properties: { from: { type: string }, to: { type: string }, label: { type: string } } }
+    EnvHeatmap:
+      allOf:
+        - { $ref: "#/components/schemas/Envelope" }
+        - properties:
+            data:
+              type: object
+              required: [rows, cols, cells]
+              properties:
+                rows: { type: array, items: { type: string } }
+                cols: { type: array, items: { type: string } }
+                cells: { type: array, items: { type: object, required: [row, col, detected, total], properties: { row: { type: string }, col: { type: string }, detected: { type: integer }, total: { type: integer } } } }
