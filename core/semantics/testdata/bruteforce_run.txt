@@ -1,0 +1,38 @@
+# Reference evaluator differential run (contracts v3): core/semantics (stratified fixpoint) vs core/semantics/bruteforce (bounded unfolding)
+# regenerate: go test ./core/semantics -run 'TestDifferentialBruteForce|TestMutantsAreDetected' -zl.write-run -count=1
+seed_file: core/semantics/testdata/seeds.txt
+seeds: 1200 (first 11780074501627440876, last 17975302261970528994)
+instances: 1200
+instances_non_stratified (both refuse): 36
+instances_extended_mode: 425
+instances_with_arrow_target_partial: 360 (30.0%)
+instances_with_arrow_tupleset_userset: 239 (19.9%)
+queries_compared: 163335
+  check: 69242
+  batch_check: 1164
+  list_objects: 32382
+  list_subjects: 50382
+  expand: 10129
+  stratification: 36
+list_subjects_with_enum_excluded: 4
+point_verdicts: ALLOW=5251 COND=0 DENY=63991
+witness_graphs_structurally_validated: 158798 (every point/enum witness)
+witness_graphs_json_shape_validated: 9925 (every 16th, strict decode against the WitnessGraph mirror)
+disagreements: 0
+# family B: seeds[0:300] xor 0xB0B, generator biased to wildcard + exclusion (enum.excluded)
+familyB_instances: 300 (non-stratified, both refuse: 6)
+familyB_queries_compared: 59583
+familyB_list_subjects_with_enum_excluded: 333
+familyB_disagreements: 0
+runtime (both families): 4.245s
+go_version: go1.27.4 darwin/arm64
+race_detector: false
+# seeded mutants of the reference, each must be killed by the same differential test
+mutant 1 exclude_ignores_subtract                      killed_after_instances=18
+mutant 2 intersect_is_union                            killed_after_instances=1
+mutant 3 no_userset_expansion                          killed_after_instances=6
+mutant 4 wildcard_matches_userset                      killed_after_instances=68
+mutant 5 partial_target_contributes                    killed_after_instances=7
+mutant 6 one_round_fixpoint                            killed_after_instances=3
+mutant 7 subtract_over_cycle_is_empty(CVE-2024-31452)  killed_after_instances=81
+mutant 8 userset_tupleset_expands_userset              killed_after_instances=7
