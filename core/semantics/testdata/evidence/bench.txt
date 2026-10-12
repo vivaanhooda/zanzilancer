@@ -1,0 +1,15 @@
+# go test ./core/semantics -run '^$' -bench . -benchtime=2s -count=1   (contracts v3)
+# go version go1.27.4 darwin/arm64; tiny = seeded generator instance (portable, all check queries); medium = 4 types, 6 relations, 1010 tuples
+goos: darwin
+goarch: arm64
+pkg: github.com/zanzilancer/zanzilancer/core/semantics
+cpu: Apple M1 Pro
+BenchmarkTinyWarm/witness=false-10         	   13284	    181490 ns/op	    749338 decisions/s
+BenchmarkTinyWarm/witness=true-10          	    4304	    552186 ns/op	    246290 decisions/s
+BenchmarkTinyCold-10                       	     859	   2868151 ns/op	     47417 decisions/s
+BenchmarkTinyBruteForce-10                 	   21255	    111986 ns/op	   1214422 decisions/s
+BenchmarkMedium/witness=false-10           	      57	  42442382 ns/op	     23561 decisions/s
+BenchmarkMedium/witness=true-10            	      18	 117995199 ns/op	      8475 decisions/s
+BenchmarkMediumListObjects-10              	     416	   5729614 ns/op	      3491 decisions/s
+PASS
+ok  	github.com/zanzilancer/zanzilancer/core/semantics	16.717s
