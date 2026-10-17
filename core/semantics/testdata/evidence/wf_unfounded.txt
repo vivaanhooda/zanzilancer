@@ -1,0 +1,8 @@
+EvaluateWF vs greatest unfounded sets (core/semantics/unfounded), non-stratified modules
+instances: 2603 (extended mode 896, arrow_target_partial 820, arrow_tupleset_userset 654)
+  with a negative cycle in the ground facts: 2400
+facts compared: 344889
+disagreements: 0
+cycle_free facts 186575 (54.1%); hardest class of 203 instances (7.8%); occurs in 2333 instances
+definite   facts 149651 (43.4%); hardest class of 1471 instances (56.5%); occurs in 2400 instances
+undefined  facts 8663 (2.5%); hardest class of 929 instances (35.7%); occurs in 929 instances

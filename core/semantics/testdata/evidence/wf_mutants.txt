@@ -1,0 +1,11 @@
+seeded mutants of EvaluateWF, against the unfounded-set checker
+mutant  1 undefined_is_deny                  caught after 7 instances
+mutant  2 undefined_is_allow                 caught after 7 instances
+mutant  3 one_alternation_round              caught after 7 instances
+mutant  4 subtract_reads_same_bound          caught after 7 instances
+mutant  5 nested_subtract_is_positive        caught after 73 instances
+mutant  6 base_counts_as_negative            caught after 3 instances
+mutant  7 userset_tuples_add_no_edge         caught after 3 instances
+mutant  8 only_self_loops_are_cycles         caught after 1 instances
+mutant  9 userset_tupleset_skipped           caught after 5 instances
+mutant 10 partial_target_contributes_allow   caught after 5 instances

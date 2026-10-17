@@ -1,0 +1,4 @@
+EvaluateWF vs Evaluate, stratified instances (seeds.txt; check, batch_check, list_objects)
+instances: 1200 (extended mode 425, arrow_target_partial 360, arrow_tupleset_userset 239)
+facts compared: 121127
+disagreements: 0
