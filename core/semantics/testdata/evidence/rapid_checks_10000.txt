@@ -1,0 +1,43 @@
+# go test ./core/semantics -run 'TestProp' -v -count=1 -rapid.checks=10000   (contracts v3)
+# go version go1.27.4 darwin/arm64
+=== RUN   TestPropExtractRelation
+    props_test.go:114: [rapid] OK, passed 10000 tests (6.342281084s)
+--- PASS: TestPropExtractRelation (6.34s)
+=== RUN   TestPropInlineRelation
+    props_test.go:155: [rapid] OK, passed 10000 tests (12.084377875s)
+--- PASS: TestPropInlineRelation (12.08s)
+=== RUN   TestPropDuplicateBranch
+    props_test.go:177: [rapid] OK, passed 10000 tests (6.19842975s)
+--- PASS: TestPropDuplicateBranch (6.20s)
+=== RUN   TestPropCommuteReassociate
+    props_test.go:189: [rapid] OK, passed 10000 tests (15.198784958s)
+--- PASS: TestPropCommuteReassociate (15.20s)
+=== RUN   TestPropAddDeadDefinition
+    props_test.go:223: [rapid] OK, passed 10000 tests (8.617022792s)
+--- PASS: TestPropAddDeadDefinition (8.62s)
+=== RUN   TestPropAlphaRename
+    props_test.go:327: [rapid] OK, passed 10000 tests (15.179128125s)
+--- PASS: TestPropAlphaRename (15.18s)
+=== RUN   TestPropAddUnionBranchRises
+    props_test.go:585: [rapid] OK, passed 10000 tests (4.012063167s)
+--- PASS: TestPropAddUnionBranchRises (4.01s)
+=== RUN   TestPropDropIntersectBranchRises
+    props_test.go:602: [rapid] OK, passed 10000 tests (5.5299135s)
+--- PASS: TestPropDropIntersectBranchRises (5.53s)
+=== RUN   TestPropAddTupleExclusionFreeRises
+    props_test.go:660: [rapid] OK, passed 10000 tests (2.494092584s)
+--- PASS: TestPropAddTupleExclusionFreeRises (2.49s)
+=== RUN   TestPropAddTupleToSubtractFalls
+    props_test.go:700: [rapid] OK, passed 10000 tests (10.327146875s)
+--- PASS: TestPropAddTupleToSubtractFalls (10.33s)
+=== RUN   TestPropAddTupleGeneral
+    props_test.go:743: [rapid] OK, passed 10000 tests (4.076020125s)
+--- PASS: TestPropAddTupleGeneral (4.08s)
+=== RUN   TestPropWidenLimitGrows
+    props_test.go:754: [rapid] OK, passed 10000 tests (3.423661792s)
+--- PASS: TestPropWidenLimitGrows (3.42s)
+=== RUN   TestPropEnumerationMatchesCheck
+    props_test.go:801: [rapid] OK, passed 10000 tests (2.2165385s)
+--- PASS: TestPropEnumerationMatchesCheck (2.22s)
+PASS
+ok  	github.com/zanzilancer/zanzilancer/core/semantics	95.884s

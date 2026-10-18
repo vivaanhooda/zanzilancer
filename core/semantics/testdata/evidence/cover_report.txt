@@ -1,0 +1,64 @@
+# go test -count=1 -cover ./core/ir ./core/semantics/... ./scripts/unittool   (contracts v3)
+# go version go1.27.4 darwin/arm64
+ok  	github.com/zanzilancer/zanzilancer/core/ir	0.460s	coverage: 93.1% of statements
+ok  	github.com/zanzilancer/zanzilancer/core/semantics	7.149s	coverage: 99.0% of statements
+ok  	github.com/zanzilancer/zanzilancer/core/semantics/bruteforce	0.397s	coverage: 68.4% of statements
+ok  	github.com/zanzilancer/zanzilancer/scripts/unittool	0.396s	coverage: 83.3% of statements
+
+# per-function, core/semantics
+github.com/zanzilancer/zanzilancer/core/semantics/decision.go:21:	String			100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/decision.go:33:	Join			100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/decision.go:36:	Meet			100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/decision.go:39:	Not			100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/decision.go:71:	MarshalJSON		100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/decision.go:73:	newDecision		100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/decision.go:77:	Documents		100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/decision.go:85:	VerdictOf		100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/decision.go:100:	seal			83.3%
+github.com/zanzilancer/zanzilancer/core/semantics/decision.go:112:	verdictPtr		100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/decision.go:117:	errorDecision		100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/eval.go:28:		Error			100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/eval.go:43:		Is			100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/eval.go:117:		NewEvaluator		100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/eval.go:189:		tupleSortKey		100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/eval.go:198:		Features		100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/eval.go:202:		markRecursive		100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/eval.go:217:		forEachExpr		100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/eval.go:230:		state			100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/eval.go:254:		final			100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/eval.go:267:		solve			96.6%
+github.com/zanzilancer/zanzilancer/core/semantics/eval.go:316:		valueAt			80.0%
+github.com/zanzilancer/zanzilancer/core/semantics/eval.go:328:		nu			100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/eval.go:335:		subjectsEqual		100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/eval.go:347:		thisContrib		100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/eval.go:375:		arrowContrib		100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/eval.go:390:		eval			100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/eval.go:451:		mutantExpandUserset	87.5%
+github.com/zanzilancer/zanzilancer/core/semantics/eval.go:467:		reachesRecursive	100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/eval.go:486:		Check			100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/query.go:12:		Evaluate		100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/query.go:28:		Evaluate		100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/query.go:80:		relOf			100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/query.go:92:		subjectProblem		100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/query.go:114:		check			100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/query.go:141:		enumResult		100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/query.go:165:		subjectLess		100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/query.go:178:		listObjects		100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/query.go:228:		FreshID			100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/query.go:247:		listSubjects		100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/query.go:337:		hashRel			100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/query.go:354:		expand			100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/query.go:370:		expandExpr		100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/witness.go:65:	IsZero			100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/witness.go:68:	Export			100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/witness.go:76:	newBuilder		100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/witness.go:80:	edge			100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/witness.go:82:	finish			93.3%
+github.com/zanzilancer/zanzilancer/core/semantics/witness.go:104:	objString		100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/witness.go:107:	fact			96.0%
+github.com/zanzilancer/zanzilancer/core/semantics/witness.go:142:	exprLabel		100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/witness.go:154:	tuple			100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/witness.go:167:	failedNode		100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/witness.go:173:	failed			100.0%
+github.com/zanzilancer/zanzilancer/core/semantics/witness.go:184:	expr			100.0%
+total:									(statements)		99.0%
