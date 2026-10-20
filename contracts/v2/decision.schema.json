@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:zanzilancer:v2:decision",
+  "title": "Canonical decision (zl-decision/2)",
+  "description": "Normalised engine answer. Engine-side errors are data (error != null). A harness failure is reported by the adapter as a Go error and is NEVER encoded as a Decision, except class=harness when the executor must persist one.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "api",
+    "raw_sha256"
+  ],
+  "properties": {
+    "api": {
+      "enum": [
+        "check",
+        "batch_check_item",
+        "list_objects",
+        "list_subjects",
+        "expand"
+      ]
+    },
+    "verdict": {
+      "enum": [
+        "ALLOW",
+        "COND",
+        "DENY",
+        null
+      ],
+      "description": "Point decisions only. null iff error != null or api is an enumeration."
+    },
+    "residual": {
+      "type": "string",
+      "description": "For COND: the engine's residual/missing-context description, normalised. Optional."
+    },
+    "error": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "class"
+          ],
+          "properties": {
+            "class": {
+              "enum": [
+                "invalid_input",
+                "unsupported_feature",
+                "resource_exhausted",
+                "timeout",
+                "internal",
+                "harness"
+              ]
+            },
+            "engine_code": {
+              "type": "string"
+            },
+            "message_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        }
+      ]
+    },
+    "enum": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "items",
+        "partiality",
+        "pages"
+      ],
+      "description": "Enumeration result after exhausting continuations (or stopping at limit).",
+      "properties": {
+        "items": {
+          "type": "array",
+          "description": "Sorted by (type, id, relation) in byte order; duplicates preserved and counted separately.",
+          "items": {
+            "$ref": "urn:zanzilancer:v2:ir#/$defs/Subject"
+          }
+        },
+        "duplicates": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "partiality": {
+          "enum": [
+            "complete",
+            "limited",
+            "continuation_pending"
+          ],
+          "description": "Limit lattice: limited/continuation_pending => items \u2286 truth; complete => items = truth."
+        },
+        "item_verdicts": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "ALLOW",
+              "COND"
+            ]
+          },
+          "description": "Parallel to items when the engine reports conditional membership."
+        },
+        "pages": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stream_error_after": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Streaming: number of items received before an error (GHSA-5278 class)."
+        }
+      }
+    },
+    "expand_tree": {
+      "$ref": "#/$defs/UsersetTree"
+    },
+    "raw_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "sha256 of the raw engine response bytes, kept for auditing."
+    },
+    "_example": {
+      "type": "boolean"
+    }
+  },
+  "$defs": {
+    "UsersetTree": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "leaf_subjects",
+            "leaf_computed",
+            "leaf_tupleset",
+            "union",
+            "intersect",
+            "exclude"
+          ]
+        },
+        "object": {
+          "$ref": "urn:zanzilancer:v2:ir#/$defs/ObjectRef"
+        },
+        "relation": {
+          "type": "string"
+        },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:zanzilancer:v2:ir#/$defs/Subject"
+          }
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/UsersetTree"
+          }
+        }
+      }
+    }
+  }
+}

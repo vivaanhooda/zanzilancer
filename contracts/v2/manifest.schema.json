@@ -1,0 +1,329 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:zanzilancer:v2:manifest",
+  "title": "Campaign manifest (zl-manifest/2)",
+  "description": "Everything needed to replay a campaign. Every result row references a campaign_id whose manifest is stored verbatim (with sha256) in campaigns.manifest_json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_version",
+    "campaign_id",
+    "run_mode",
+    "tool_commit",
+    "tool_dirty",
+    "engines",
+    "seeds",
+    "budget",
+    "generator_policy",
+    "policy_sha",
+    "oracle_set",
+    "config_matrix",
+    "config_matrix_sha",
+    "corpus_inputs",
+    "clock_mode",
+    "clean_room_sha",
+    "host",
+    "started_at"
+  ],
+  "properties": {
+    "manifest_version": {
+      "const": "zl-manifest/2"
+    },
+    "_example": {
+      "type": "boolean"
+    },
+    "campaign_id": {
+      "type": "string",
+      "pattern": "^c_[0-9a-f]{16}$"
+    },
+    "run_mode": {
+      "enum": [
+        "replay",
+        "blind",
+        "validation",
+        "dev"
+      ],
+      "description": "replay = pinned known-vulnerable version; blind = current release, clean-room; validation = seeded-fault toy engine / mutants; dev = anything else, never reported."
+    },
+    "tool_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "tool_dirty": {
+      "type": "boolean",
+      "description": "Reported campaigns require false."
+    },
+    "engines": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "version",
+          "source",
+          "mode"
+        ],
+        "properties": {
+          "name": {
+            "enum": [
+              "openfga",
+              "spicedb",
+              "permify",
+              "keto",
+              "topaz",
+              "toy"
+            ]
+          },
+          "version": {
+            "type": "string"
+          },
+          "mode": {
+            "enum": [
+              "inproc",
+              "container"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^(go:[^@]+@.+|image@sha256:[0-9a-f]{64}|build:[^@]+@[0-9a-f]{40})$",
+            "description": "go:<module>@<version> (in-process) | image@sha256:<digest> | build:<repo>@<commit> (D7 arm64 build-from-tag)."
+          },
+          "build_recipe_sha": {
+            "type": "string",
+            "description": "Required when source starts with build:."
+          },
+          "arch": {
+            "enum": [
+              "arm64",
+              "amd64"
+            ]
+          },
+          "emulated": {
+            "type": "boolean",
+            "default": false,
+            "description": "D7: true if run under Rosetta/qemu. Timing-sensitive results must be flagged."
+          },
+          "backend": {
+            "enum": [
+              "memory",
+              "postgres",
+              "mysql",
+              "sqlite",
+              "cockroachdb",
+              "spanner",
+              "other"
+            ]
+          },
+          "backend_version": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "seeds": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "wall_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "units": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "decisions": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "minProperties": 1
+    },
+    "generator_policy": {
+      "type": "object",
+      "description": "Feature weights, size bounds, target shape vector, ablation switches (shape_covering, witness, state_seq, feedback)."
+    },
+    "policy_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "oracle_set": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "O1",
+          "O2",
+          "O3",
+          "O4",
+          "O5",
+          "O6"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "k_repeats": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 3
+    },
+    "config_matrix": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "description": "axis id -> value"
+      }
+    },
+    "config_matrix_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "corpus_inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "sha256",
+          "derived_from_bug"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "derived_from_bug": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "clock_mode": {
+      "enum": [
+        "injected",
+        "wall"
+      ]
+    },
+    "bench_subject": {
+      "type": "string",
+      "description": "Replay only: AuthzBugBench subject id."
+    },
+    "seeded_fault_set": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Validation only: ids of enabled toy-engine faults."
+    },
+    "analysis_plan_commit": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "clean_room_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "sha256 over sorted corpus_inputs[].sha256 + policy_sha. Blind runs: the executor MUST reject startup if any corpus input has derived_from_bug=true or appears in bench/denylist.sha256, and MUST record the rejection."
+    },
+    "host": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "os",
+        "arch",
+        "cpus",
+        "mem_gb"
+      ],
+      "properties": {
+        "os": {
+          "type": "string"
+        },
+        "arch": {
+          "type": "string"
+        },
+        "cpus": {
+          "type": "integer"
+        },
+        "mem_gb": {
+          "type": "number"
+        },
+        "label": {
+          "type": "string"
+        }
+      }
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "run_mode": {
+            "const": "replay"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "bench_subject"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "run_mode": {
+            "const": "validation"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "seeded_fault_set"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "run_mode": {
+            "const": "blind"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "corpus_inputs": {
+            "items": {
+              "properties": {
+                "derived_from_bug": {
+                  "const": false
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

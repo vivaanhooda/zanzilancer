@@ -1,0 +1,496 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:zanzilancer:v2:ir",
+  "title": "ReBAC-Core IR (zl-ir/2)",
+  "description": "Engine-independent authorization model, tuples and subject/object references. Frozen v1. Canonicalisation rules are in contracts/v1/README.md \u00a7IR.",
+  "$ref": "#/$defs/Module",
+  "$defs": {
+    "Ident": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$",
+      "description": "Type, relation, condition and parameter names. Lower snake case keeps every target engine happy."
+    },
+    "ObjectId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_|.@=+-]{0,127}$",
+      "description": "Object identifier. Case is significant (CVE-2026-55170 collation class depends on it)."
+    },
+    "Module": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ir_version",
+        "types"
+      ],
+      "properties": {
+        "ir_version": {
+          "const": "zl-ir/2"
+        },
+        "_example": {
+          "type": "boolean"
+        },
+        "types": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TypeDef"
+          }
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CondDef"
+          },
+          "default": []
+        }
+      }
+    },
+    "TypeDef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "relations"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/Ident"
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RelDef"
+          }
+        }
+      }
+    },
+    "RelDef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "allowed",
+        "expr"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/Ident"
+        },
+        "allowed": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SubjRef"
+          },
+          "description": "Type restrictions on direct tuples. Empty iff expr contains no 'this'."
+        },
+        "expr": {
+          "$ref": "#/$defs/Expr"
+        }
+      }
+    },
+    "SubjRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/Ident"
+        },
+        "relation": {
+          "$ref": "#/$defs/Ident",
+          "description": "Present => userset restriction T#r."
+        },
+        "wildcard": {
+          "type": "boolean",
+          "default": false,
+          "description": "true => T:*"
+        },
+        "condition": {
+          "$ref": "#/$defs/Ident",
+          "description": "Present => 'with condition'."
+        }
+      },
+      "not": {
+        "required": [
+          "relation",
+          "wildcard"
+        ],
+        "properties": {
+          "wildcard": {
+            "const": true
+          }
+        }
+      }
+    },
+    "Expr": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/ExprThis"
+        },
+        {
+          "$ref": "#/$defs/ExprComputed"
+        },
+        {
+          "$ref": "#/$defs/ExprArrow"
+        },
+        {
+          "$ref": "#/$defs/ExprNary"
+        },
+        {
+          "$ref": "#/$defs/ExprExclude"
+        },
+        {
+          "$ref": "#/$defs/ExprNil"
+        }
+      ]
+    },
+    "ExprThis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op"
+      ],
+      "properties": {
+        "op": {
+          "const": "this"
+        }
+      }
+    },
+    "ExprComputed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "relation"
+      ],
+      "properties": {
+        "op": {
+          "const": "computed"
+        },
+        "relation": {
+          "$ref": "#/$defs/Ident"
+        }
+      }
+    },
+    "ExprArrow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "tupleset",
+        "relation"
+      ],
+      "properties": {
+        "op": {
+          "const": "arrow"
+        },
+        "tupleset": {
+          "$ref": "#/$defs/Ident",
+          "description": "Relation on this type whose subjects are objects o'."
+        },
+        "relation": {
+          "$ref": "#/$defs/Ident",
+          "description": "Relation r' evaluated on o'."
+        }
+      }
+    },
+    "ExprNary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "args"
+      ],
+      "properties": {
+        "op": {
+          "enum": [
+            "union",
+            "intersect"
+          ]
+        },
+        "args": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/Expr"
+          },
+          "description": "Order is preserved as written (O4 commute/reassociate need it). The canonical form flattens and sorts."
+        }
+      }
+    },
+    "ExprExclude": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "base",
+        "subtract"
+      ],
+      "properties": {
+        "op": {
+          "const": "exclude"
+        },
+        "base": {
+          "$ref": "#/$defs/Expr"
+        },
+        "subtract": {
+          "$ref": "#/$defs/Expr"
+        }
+      }
+    },
+    "ExprNil": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op"
+      ],
+      "properties": {
+        "op": {
+          "const": "nil"
+        }
+      }
+    },
+    "CondDef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "params",
+        "body"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/Ident"
+        },
+        "params": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "type"
+            ],
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/Ident"
+              },
+              "type": {
+                "enum": [
+                  "bool",
+                  "int",
+                  "string",
+                  "duration",
+                  "timestamp",
+                  "list_int",
+                  "list_string"
+                ]
+              }
+            }
+          }
+        },
+        "body": {
+          "$ref": "#/$defs/BoolExpr"
+        }
+      }
+    },
+    "BoolExpr": {
+      "description": "Restricted, total expression AST (CEL subset). No user functions, no loops.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "lit"
+          ],
+          "properties": {
+            "lit": {
+              "type": [
+                "boolean",
+                "integer",
+                "string"
+              ]
+            },
+            "kind": {
+              "enum": [
+                "bool",
+                "int",
+                "string",
+                "duration",
+                "timestamp"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "param"
+          ],
+          "properties": {
+            "param": {
+              "$ref": "#/$defs/Ident"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "args"
+          ],
+          "properties": {
+            "op": {
+              "enum": [
+                "==",
+                "!=",
+                "<",
+                "<=",
+                ">",
+                ">=",
+                "in",
+                "&&",
+                "||",
+                "!",
+                "starts_with",
+                "ends_with"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": {
+                "$ref": "#/$defs/BoolExpr"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "list"
+          ],
+          "properties": {
+            "list": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/BoolExpr"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ObjectRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ],
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/Ident"
+        },
+        "id": {
+          "$ref": "#/$defs/ObjectId"
+        }
+      }
+    },
+    "Subject": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ],
+          "properties": {
+            "type": {
+              "$ref": "#/$defs/Ident"
+            },
+            "id": {
+              "$ref": "#/$defs/ObjectId"
+            },
+            "relation": {
+              "$ref": "#/$defs/Ident"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "wildcard"
+          ],
+          "properties": {
+            "type": {
+              "$ref": "#/$defs/Ident"
+            },
+            "wildcard": {
+              "const": true
+            }
+          }
+        }
+      ]
+    },
+    "Context": {
+      "type": "object",
+      "description": "Request or tuple condition context: param name -> JSON value.",
+      "propertyNames": {
+        "$ref": "#/$defs/Ident"
+      }
+    },
+    "Tuple": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "object",
+        "relation",
+        "subject"
+      ],
+      "properties": {
+        "object": {
+          "$ref": "#/$defs/ObjectRef"
+        },
+        "relation": {
+          "$ref": "#/$defs/Ident"
+        },
+        "subject": {
+          "$ref": "#/$defs/Subject"
+        },
+        "condition": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/Ident"
+            },
+            "context": {
+              "$ref": "#/$defs/Context"
+            }
+          }
+        },
+        "origin": {
+          "enum": [
+            "witness",
+            "near_miss",
+            "noise",
+            "handwritten"
+          ],
+          "description": "Provenance marker for generated graphs (witness-synthesised vs background). Ignored by adapters."
+        }
+      }
+    }
+  }
+}

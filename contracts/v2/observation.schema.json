@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:zanzilancer:v2:observation",
+  "title": "Observation record (zl-obs/2)",
+  "description": "One answer from one engine configuration to one query issuance. The repeat_index sequence is recorded in full (planner defeat / cache population); oracles see sequences, not just last values.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "obs_id",
+    "campaign_id",
+    "unit_id",
+    "engine_build_id",
+    "config_id",
+    "query_index",
+    "repeat_index",
+    "op_cursor",
+    "decision",
+    "latency_us"
+  ],
+  "properties": {
+    "_example": {
+      "type": "boolean"
+    },
+    "obs_id": {
+      "type": "string",
+      "pattern": "^o_[0-9a-f]{16}$"
+    },
+    "campaign_id": {
+      "type": "string",
+      "pattern": "^c_[0-9a-f]{16}$"
+    },
+    "unit_id": {
+      "type": "string",
+      "pattern": "^u_[0-9a-f]{16}$"
+    },
+    "engine_build_id": {
+      "type": "string",
+      "description": "FK engine_builds: engine name + version + source (+ digest)."
+    },
+    "config_id": {
+      "type": "string",
+      "pattern": "^k_[0-9a-f]{16}$",
+      "description": "sha256 prefix of canonical axes JSON."
+    },
+    "query_index": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Index into unit.queries, or into unit.opseq when op_cursor marks an interleaved query."
+    },
+    "query_source": {
+      "enum": [
+        "final",
+        "opseq"
+      ],
+      "default": "final"
+    },
+    "batch_item_index": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "For batch_check: the item this decision belongs to."
+    },
+    "repeat_index": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "1..k"
+    },
+    "op_cursor": {
+      "type": "integer",
+      "minimum": -1,
+      "description": "Number of opseq entries applied before this query; -1 = before any op (initial graph only)."
+    },
+    "revision_token": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Opaque engine token in effect (ZedToken etc.)."
+    },
+    "clock_ns": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Injected-clock time (in-process); null in wall-clock mode."
+    },
+    "decision": {
+      "$ref": "urn:zanzilancer:v2:decision"
+    },
+    "latency_us": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}
