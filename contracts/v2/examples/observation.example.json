@@ -1,0 +1,21 @@
+{
+  "_example": true,
+  "obs_id": "o_65c74c15a686187b",
+  "campaign_id": "c_2e7d2c03a9507ae2",
+  "unit_id": "u_0057d418c55cd806",
+  "engine_build_id": "toy@0.0.0-example",
+  "config_id": "k_8254c329a92850f6",
+  "query_index": 0,
+  "repeat_index": 1,
+  "op_cursor": 1,
+  "revision_token": null,
+  "clock_ns": 0,
+  "decision": {
+    "_example": true,
+    "api": "check",
+    "verdict": "DENY",
+    "error": null,
+    "raw_sha256": "d7439bee24773bcbfa2d0a97947ee36227b10d1022b1a55847e928965bb6bfde"
+  },
+  "latency_us": 12
+}
