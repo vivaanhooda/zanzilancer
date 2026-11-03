@@ -1,0 +1,31 @@
+commit 1f436dd32456ef41d2f9c5e3604ac66b96110512
+ZL_GEN_N=10000 go test ./core/generate/ -count=1 -v -run 'TestKnobContextPairs|TestHistorySwitch|TestStyleGrammar|TestKeyCollisions'
+    contexts_test.go:207: answers per shape: map[absent_empty:map[no no:104 yes yes:74] delimiter:map[yes no:176] json_type:map[no no:44 yes no:77 yes yes:44] key_count:map[no yes:73 yes no:86] key_order:map[no no:73 yes yes:92] nested_list:map[yes no:157]]
+--- PASS: TestKnobContextPairs (1.76s)
+--- PASS: TestHistorySwitch (26.51s)
+    contexts_test.go:339: 3348 styles, 3348 distinct texts
+--- PASS: TestStyleGrammar (0.00s)
+    contexts_test.go:438: 10000 pairs: delimiter 1712, key_count 1659, absent_empty 1676, key_order 1688, json_type 1570, nested_list 1695
+    contexts_test.go:445: json_unescaped         2343/10000 collide (delimiter 0/1712, key_count 0/1659, absent_empty 0/1676, key_order 1688/1688, json_type 531/1570, nested_list 124/1695); with different answers 124/5842
+    contexts_test.go:445: query_string           2343/10000 collide (delimiter 0/1712, key_count 0/1659, absent_empty 0/1676, key_order 1688/1688, json_type 531/1570, nested_list 124/1695); with different answers 124/5842
+    contexts_test.go:445: logfmt                 2343/10000 collide (delimiter 0/1712, key_count 0/1659, absent_empty 0/1676, key_order 1688/1688, json_type 531/1570, nested_list 124/1695); with different answers 124/5842
+    contexts_test.go:445: go_map_print           2344/10000 collide (delimiter 0/1712, key_count 1/1659, absent_empty 0/1676, key_order 1688/1688, json_type 531/1570, nested_list 124/1695); with different answers 125/5842
+    contexts_test.go:445: python_dict            2344/10000 collide (delimiter 0/1712, key_count 1/1659, absent_empty 0/1676, key_order 1688/1688, json_type 531/1570, nested_list 124/1695); with different answers 125/5842
+    contexts_test.go:445: pipe_flat              2343/10000 collide (delimiter 0/1712, key_count 0/1659, absent_empty 0/1676, key_order 1688/1688, json_type 531/1570, nested_list 124/1695); with different answers 124/5842
+    contexts_test.go:445: semicolon_terminated   2344/10000 collide (delimiter 0/1712, key_count 1/1659, absent_empty 0/1676, key_order 1688/1688, json_type 531/1570, nested_list 124/1695); with different answers 125/5842
+    contexts_test.go:445: values_only_comma      2467/10000 collide (delimiter 124/1712, key_count 0/1659, absent_empty 0/1676, key_order 1688/1688, json_type 531/1570, nested_list 124/1695); with different answers 248/5842
+    contexts_test.go:445: skip_empty_values      4022/10000 collide (delimiter 0/1712, key_count 3/1659, absent_empty 1676/1676, key_order 1688/1688, json_type 531/1570, nested_list 124/1695); with different answers 127/5842
+    contexts_test.go:445: canonical_json_control 1688/10000 collide (delimiter 0/1712, key_count 0/1659, absent_empty 0/1676, key_order 1688/1688, json_type 0/1570, nested_list 0/1695); with different answers 0/5842
+    contexts_test.go:466: json_unescaped         1 of 3348 styles collide on key_count
+    contexts_test.go:466: query_string           1 of 3348 styles collide on key_count
+    contexts_test.go:466: logfmt                 1 of 3348 styles collide on key_count
+    contexts_test.go:466: go_map_print           1 of 3348 styles collide on key_count
+    contexts_test.go:466: python_dict            1 of 3348 styles collide on key_count
+    contexts_test.go:466: pipe_flat              1 of 3348 styles collide on key_count
+    contexts_test.go:466: semicolon_terminated   1 of 3348 styles collide on key_count
+    contexts_test.go:466: values_only_comma      0 of 3348 styles collide on key_count
+    contexts_test.go:466: skip_empty_values      1 of 3348 styles collide on key_count
+    contexts_test.go:466: canonical_json_control 0 of 3348 styles collide on key_count
+--- PASS: TestKeyCollisions (15.26s)
+PASS
+ok  	github.com/zanzilancer/zanzilancer/core/generate	43.974s
