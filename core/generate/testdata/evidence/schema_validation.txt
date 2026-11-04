@@ -1,0 +1,12 @@
+full_nohist 10000/10000 schema-valid
+full 10000/10000 schema-valid
+naive_filtered 10000/10000 schema-valid
+naive 10000/10000 schema-valid
+shape_nohist 10000/10000 schema-valid
+shape_witness_nohist 10000/10000 schema-valid
+shape_witness 10000/10000 schema-valid
+shape 10000/10000 schema-valid
+state_seq_nohist 10000/10000 schema-valid
+state_seq 10000/10000 schema-valid
+witness_nohist 10000/10000 schema-valid
+witness 10000/10000 schema-valid
