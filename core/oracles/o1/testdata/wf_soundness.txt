@@ -1,0 +1,30 @@
+perfect engine, no relaxations
+units 5200, of them non-stratified 620, discrepancies 0
+  O1 skipped_not_admitted without RefWF  1444290
+change on non-stratified units with RefWF
+  comparisons_cycle_free                 +1100140
+  definite_equal                         +177370
+  skipped_not_admitted                   -1298020
+  skipped_wf_unsupported                 +28760
+  undefined_deny                         +3350
+
+deviating engine, all relaxations declared
+units 5200, of them non-stratified 620, discrepancies 0
+  O1 skipped_not_admitted without RefWF  1049653
+change on non-stratified units with RefWF
+  comparisons_cycle_free                 +823141
+  definite_equal                         +121887
+  skipped_not_admitted                   -961382
+  skipped_wf_unsupported                 +18349
+  undefined_deny                         +2694
+
+engine that never lists wildcards, all relaxations declared
+units 5200, of them non-stratified 620, discrepancies 0
+  O1 skipped_not_admitted without RefWF  1444290
+change on non-stratified units with RefWF
+  comparisons_cycle_free                 +1100140
+  definite_equal                         +177370
+  skipped_not_admitted                   -1298020
+  skipped_wf_unsupported                 +28760
+  undefined_deny                         +3350
+
