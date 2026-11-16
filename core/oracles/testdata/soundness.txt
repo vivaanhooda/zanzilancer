@@ -1,0 +1,146 @@
+perfect engine, no relaxations
+units 5200, observations 15596690, discrepancies 0
+  units with conditions                   1618
+  units with extended tier                1778
+  units with non-stratified               620
+  units with opseq                        1584
+  derived O3.cross_api                    5200
+  derived O4.add_subtract_tuple           4066
+  derived O4.add_tuple                    6931
+  derived O4.add_union_branch             10782
+  derived O4.alpha_rename                 5200
+  derived O4.commute                      9663
+  derived O4.dead_definition              5200
+  derived O4.drop_intersect_branch        6852
+  derived O4.drop_union_branch            9227
+  derived O4.duplicate_branch             9727
+  derived O4.extract_relation             10078
+  derived O4.inline_relation              4088
+  derived O4.limit_narrow                 5200
+  derived O4.limit_widen                  1547
+  derived O4.reassociate                  6055
+  derived O4.split_type_restriction       6908
+  derived O5.folded_state                 1579
+  measured O1 comparisons                 10874400
+  measured O1 skipped_condition           179100
+  measured O1 skipped_expand              1172730
+  measured O1 skipped_not_admitted        1444290
+  measured O1 skipped_stale_permitted     1373690
+  measured O2 comparisons                 26803910
+  measured O2 skipped_incomparable        1864980
+  measured O2 skipped_stale_permitted     748125
+  measured O3 comparisons                 5170970
+  measured O3 skipped_condition           21180
+  measured O3 skipped_expand_undecided    14925
+  measured O3 skipped_partial             2000
+  measured O3 skipped_stale_permitted     187995
+  measured O4 comparisons                 6853800
+  measured O4 skipped_incomparable        40420
+  measured O4 skipped_stale_permitted     398385
+  measured O5 comparisons                 95830
+  measured O5 skipped_condition           410
+  measured O5 skipped_freshness_not_demanded 68020
+  measured O5 skipped_incomparable        10810
+  measured O5 skipped_not_admitted        5080
+  measured O6 comparisons                 14982780
+
+deviating engine, all relaxations declared
+units 5200, observations 15596690, discrepancies 0
+  units with conditions                   1618
+  units with extended tier                1778
+  units with non-stratified               620
+  units with opseq                        1584
+  derived O3.cross_api                    5200
+  derived O4.add_subtract_tuple           4066
+  derived O4.add_tuple                    6931
+  derived O4.add_union_branch             10782
+  derived O4.alpha_rename                 5200
+  derived O4.commute                      9663
+  derived O4.dead_definition              5200
+  derived O4.drop_intersect_branch        6852
+  derived O4.drop_union_branch            9227
+  derived O4.duplicate_branch             9727
+  derived O4.extract_relation             10078
+  derived O4.inline_relation              4088
+  derived O4.limit_narrow                 5200
+  derived O4.limit_widen                  1547
+  derived O4.reassociate                  6055
+  derived O4.split_type_restriction       6908
+  derived O5.folded_state                 1579
+  measured O1 comparisons                 7905240
+  measured O1 error_vs_answer             3363019
+  measured O1 skipped_condition           81967
+  measured O1 skipped_engine_rejected     52929
+  measured O1 skipped_expand              1172730
+  measured O1 skipped_not_admitted        1049653
+  measured O1 skipped_stale_permitted     1373690
+  measured O2 comparisons                 22596574
+  measured O2 error_vs_answer             5579607
+  measured O2 skipped_incomparable        904915
+  measured O2 skipped_stale_permitted     748125
+  measured O3 comparisons                 2476833
+  measured O3 error_vs_answer             2037860
+  measured O3 skipped_condition           15716
+  measured O3 skipped_expand_undecided    84317
+  measured O3 skipped_partial             527648
+  measured O3 skipped_stale_permitted     187995
+  measured O4 comparisons                 6353668
+  measured O4 error_vs_answer             515728
+  measured O4 skipped_incomparable        24824
+  measured O4 skipped_stale_permitted     398385
+  measured O5 comparisons                 75753
+  measured O5 error_vs_answer             29748
+  measured O5 skipped_condition           200
+  measured O5 skipped_freshness_not_demanded 57663
+  measured O5 skipped_incomparable        5357
+  measured O5 skipped_not_admitted        3361
+  measured O6 comparisons                 14982780
+  measured O6 declared_limit_error        4180381
+  measured O6 limit_flip_relaxed          1325016
+
+engine that never lists wildcards, all relaxations declared
+units 5200, observations 15596690, discrepancies 0
+  units with conditions                   1618
+  units with extended tier                1778
+  units with non-stratified               620
+  units with opseq                        1584
+  derived O3.cross_api                    5200
+  derived O4.add_subtract_tuple           4066
+  derived O4.add_tuple                    6931
+  derived O4.add_union_branch             10782
+  derived O4.alpha_rename                 5200
+  derived O4.commute                      9663
+  derived O4.dead_definition              5200
+  derived O4.drop_intersect_branch        6852
+  derived O4.drop_union_branch            9227
+  derived O4.duplicate_branch             9727
+  derived O4.extract_relation             10078
+  derived O4.inline_relation              4088
+  derived O4.limit_narrow                 5200
+  derived O4.limit_widen                  1547
+  derived O4.reassociate                  6055
+  derived O4.split_type_restriction       6908
+  derived O5.folded_state                 1579
+  measured O1 comparisons                 10874400
+  measured O1 skipped_condition           179100
+  measured O1 skipped_expand              1172730
+  measured O1 skipped_not_admitted        1444290
+  measured O1 skipped_stale_permitted     1373690
+  measured O2 comparisons                 26807410
+  measured O2 skipped_incomparable        1861480
+  measured O2 skipped_stale_permitted     748125
+  measured O3 comparisons                 4005885
+  measured O3 skipped_condition           21180
+  measured O3 skipped_expand_undecided    141190
+  measured O3 skipped_partial             1040820
+  measured O3 skipped_stale_permitted     187995
+  measured O4 comparisons                 6853800
+  measured O4 skipped_incomparable        40420
+  measured O4 skipped_stale_permitted     398385
+  measured O5 comparisons                 95830
+  measured O5 skipped_condition           410
+  measured O5 skipped_freshness_not_demanded 68020
+  measured O5 skipped_incomparable        10810
+  measured O5 skipped_not_admitted        5080
+  measured O6 comparisons                 14982780
+
