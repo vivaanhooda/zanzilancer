@@ -1,0 +1,37 @@
+# Injection x family: discrepancies on the hand-written trigger unit(s), then units detected among the
+# generated ones. '*' marks a predicted detection, '!' a predicted non-detection (K2 memo or fault definition).
+injection                          modelled on                 O1       O2       O3       O4       O5       O6  invariants
+cache_key_collision                CVE-2026-33729              0!       6*      10*       0!        0        0  O2.config_equal O3.batch_vs_check O3.list_objects_vs_check O3.list_subjects_vs_check
+list_objects_skips_userset         GHSA-9m7r                   15       0!      20*       5*        0        0  O1.ref_enum_lattice O3.list_objects_vs_check O3.list_subjects_vs_check O4.monotone_down
+cycle_on_subtract_empty            CVE-2024-31452 t3           0!       0!       0!       0!       0!       0!  
+depth_error_fails_open_base        CVE-2024-31452 d1            9      10*      16*       8*        0        0  O1.ref_equal O2.config_equal O3.list_objects_vs_check O3.list_subjects_vs_check O4.preserve_inline_relation
+depth_error_fails_open_subtract    CVE-2024-31452 d2            7       8*       16       8*        0        0  O1.ref_equal O2.config_equal O3.list_objects_vs_check O3.list_subjects_vs_check O4.preserve_inline_relation
+exclude_ignores_subtract           reference mutant 1      68*/11      0/0     15/1      0/0      0/0      0/0  O1.ref_enum_lattice O1.ref_equal O3.expand_vs_list_subjects
+intersect_is_union                 reference mutant 2      21*/12      0/0      0/1      5/3      0/0      0/0  O1.ref_enum_lattice O1.ref_equal O4.monotone_up
+no_userset_expansion               reference mutant 3      70*/11      0/0     15/1      0/0      0/0      0/0  O1.ref_enum_lattice O1.ref_equal O3.expand_vs_list_subjects
+wildcard_matches_userset           reference mutant 4        5*/0      0/0      5/0      0/0      0/0      0/0  O1.ref_enum_lattice O1.ref_equal O3.list_subjects_vs_check
+partial_target_contributes         reference mutant 5       17*/1      0/0      0/0      0/0      0/0      0/0  O1.ref_enum_lattice O1.ref_equal
+one_round_fixpoint                 reference mutant 6       16*/4      0/0      0/0      0/3      0/0      0/0  O1.ref_enum_lattice O1.ref_equal
+subtract_over_cycle_is_empty       reference mutant 7       18*/1      0/0      0/1     10/0      0/0      0/0  O1.ref_enum_lattice O1.ref_equal O4.preserve_extract_relation
+userset_tupleset_expands           reference mutant 8        9*/0      0/0      0/0      0/0      0/0      0/0  O1.ref_enum_lattice O1.ref_equal
+list_objects_drops_arrow_operand   enumeration                12*       0!      20*      10*        0        0  O1.ref_enum_lattice O3.list_objects_vs_check O3.list_subjects_vs_check O4.monotone_down O4.preserve_extract_relation
+batch_drops_context                CVE-2026-34972 class         0       0!      30*        0        0        0  O3.batch_vs_check
+batch_dedup_ignores_context        CVE-2026-34972 class         0       0!      10*        0        0        0  O3.batch_vs_check
+cache_stale_after_write            state                       6*      12*       16        0       4*        0  O1.ref_equal O2.config_equal O3.batch_vs_check O3.list_objects_vs_check O3.list_subjects_vs_check O5.read_your_writes O5.revocation
+cached_answer_differs              first call vs cached      132*     288*     116*        8        0        0  O1.ref_equal O2.config_equal O2.repeat_stable O3.batch_vs_check O3.list_objects_vs_check O3.list_subjects_vs_check O4.monotone_down O4.monotone_up
+snapshot_token_ignored             state                        6        5       20        0       5*        0  O1.ref_enum_lattice O1.ref_equal O2.repeat_stable O3.batch_vs_check O3.list_objects_vs_check O3.list_subjects_vs_check O5.snapshot_stable
+plan_b_ignores_subtract            planner                    68*     138*        6        0        0        0  O1.ref_enum_lattice O1.ref_equal O2.config_equal O3.expand_vs_list_subjects
+stream_drops_item                  GHSA-5278 class              5        0      90*        0        0        0  O1.ref_enum_lattice O3.expand_vs_list_subjects O3.list_objects_vs_check O3.list_subjects_vs_check O3.stream_vs_unary
+page_boundary_drops_item           pagination                   5        0      90*        0        0        0  O1.ref_enum_lattice O3.expand_vs_list_subjects O3.list_objects_vs_check O3.list_subjects_vs_check O3.page_vs_unary O3.stream_vs_unary
+expand_drops_tuple                 expand                      0!        0      30*        0        0        0  O3.expand_vs_list_subjects
+list_subjects_no_exclusions        enumeration                 9*        0      30*        0        0        0  O1.ref_enum_lattice O3.expand_vs_list_subjects O3.list_subjects_vs_check
+union_first_two_operands           operand order              59*        0       15      55*        0        0  O1.ref_enum_lattice O1.ref_equal O3.expand_vs_list_subjects O4.monotone_down O4.preserve_commute O4.preserve_reassociate
+subtract_matches_cancel            reducer                  13*/1      0/0      0/0    10*/1      0/0      0/0  O1.ref_enum_lattice O1.ref_equal O4.monotone_down O4.preserve_split_type_restriction
+name_dependent_answer              shape-keyed plan             9        0        0      45*        0        0  O1.ref_enum_lattice O1.ref_equal O4.preserve_alpha_rename
+unused_type_changes_answer         shape-keyed plan             9        0        0      45*        0        0  O1.ref_enum_lattice O1.ref_equal O4.preserve_dead_definition
+split_restriction_changes_answer   shape-keyed plan             9        0        0      45*        0        0  O1.ref_enum_lattice O1.ref_equal O4.preserve_split_type_restriction
+duplicate_operand_changes_answer   shape-keyed plan            18        0        0      90*        0        0  O1.ref_enum_lattice O1.ref_equal O4.preserve_duplicate_branch
+limited_list_invents_item          limits                       1        0        0       5*        0        0  O1.ref_enum_lattice O4.limit_grow
+panic                              robustness                   0        0        0        0        0     350*  O6.panic
+unbounded                          robustness                   0        0        0        0        0     150*  O6.unbounded
+limit_flips                        robustness                   0      60*        0        0        0    1320*  O2.repeat_stable O6.limit_nondeterministic O6.unbounded
