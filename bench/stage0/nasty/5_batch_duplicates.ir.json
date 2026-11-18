@@ -1,0 +1,52 @@
+{
+ "ir_version": "zl-ir/2",
+ "types": [
+  {
+   "name": "user",
+   "relations": []
+  },
+  {
+   "name": "doc",
+   "relations": [
+    {
+     "name": "viewer",
+     "allowed": [
+      {
+       "type": "user",
+       "condition": "level_ok"
+      }
+     ],
+     "expr": {
+      "op": "this"
+     }
+    }
+   ]
+  }
+ ],
+ "conditions": [
+  {
+   "name": "level_ok",
+   "params": [
+    {
+     "name": "level",
+     "type": "int"
+    },
+    {
+     "name": "min_level",
+     "type": "int"
+    }
+   ],
+   "body": {
+    "op": ">=",
+    "args": [
+     {
+      "param": "level"
+     },
+     {
+      "param": "min_level"
+     }
+    ]
+   }
+  }
+ ]
+}

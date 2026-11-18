@@ -1,0 +1,71 @@
+{
+ "ir_version": "zl-ir/2",
+ "types": [
+  {
+   "name": "user",
+   "relations": []
+  },
+  {
+   "name": "group",
+   "relations": [
+    {
+     "name": "member",
+     "allowed": [
+      {
+       "type": "user"
+      },
+      {
+       "type": "group",
+       "relation": "member"
+      }
+     ],
+     "expr": {
+      "op": "this"
+     }
+    }
+   ]
+  },
+  {
+   "name": "folder",
+   "relations": [
+    {
+     "name": "parent",
+     "allowed": [
+      {
+       "type": "folder"
+      }
+     ],
+     "expr": {
+      "op": "this"
+     }
+    },
+    {
+     "name": "viewer",
+     "allowed": [
+      {
+       "type": "user"
+      },
+      {
+       "type": "group",
+       "relation": "member"
+      }
+     ],
+     "expr": {
+      "op": "union",
+      "args": [
+       {
+        "op": "this"
+       },
+       {
+        "op": "arrow",
+        "tupleset": "parent",
+        "relation": "viewer"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "conditions": []
+}

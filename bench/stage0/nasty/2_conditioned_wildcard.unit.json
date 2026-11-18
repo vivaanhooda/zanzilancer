@@ -1,0 +1,267 @@
+{
+ "unit_version": "zl-unit/3",
+ "unit_id": "u_9df59a7a979765d2",
+ "seed": 2002,
+ "module": {
+  "ir_version": "zl-ir/3",
+  "types": [
+   {
+    "name": "user",
+    "relations": []
+   },
+   {
+    "name": "group",
+    "relations": [
+     {
+      "name": "member",
+      "allowed": [
+       {
+        "type": "user"
+       }
+      ],
+      "expr": {
+       "op": "this"
+      }
+     }
+    ]
+   },
+   {
+    "name": "doc",
+    "relations": [
+     {
+      "name": "viewer",
+      "allowed": [
+       {
+        "type": "user"
+       },
+       {
+        "type": "user",
+        "wildcard": true,
+        "condition": "level_ok"
+       },
+       {
+        "type": "group",
+        "relation": "member"
+       }
+      ],
+      "expr": {
+       "op": "this"
+      }
+     }
+    ]
+   }
+  ],
+  "conditions": [
+   {
+    "name": "level_ok",
+    "params": [
+     {
+      "name": "level",
+      "type": "int"
+     },
+     {
+      "name": "min_level",
+      "type": "int"
+     }
+    ],
+    "body": {
+     "op": ">=",
+     "args": [
+      {
+       "param": "level"
+      },
+      {
+       "param": "min_level"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tuples": [
+  {
+   "object": {
+    "type": "doc",
+    "id": "d1"
+   },
+   "relation": "viewer",
+   "subject": {
+    "type": "user",
+    "wildcard": true
+   },
+   "origin": "handwritten",
+   "condition": {
+    "name": "level_ok",
+    "context": {
+     "min_level": 3
+    }
+   }
+  },
+  {
+   "object": {
+    "type": "doc",
+    "id": "d1"
+   },
+   "relation": "viewer",
+   "subject": {
+    "type": "group",
+    "id": "g1",
+    "relation": "member"
+   },
+   "origin": "handwritten"
+  },
+  {
+   "object": {
+    "type": "group",
+    "id": "g1"
+   },
+   "relation": "member",
+   "subject": {
+    "type": "user",
+    "id": "bob"
+   },
+   "origin": "handwritten"
+  },
+  {
+   "object": {
+    "type": "doc",
+    "id": "d2"
+   },
+   "relation": "viewer",
+   "subject": {
+    "type": "user",
+    "id": "alice"
+   },
+   "origin": "handwritten"
+  }
+ ],
+ "opseq": [],
+ "queries": [
+  {
+   "kind": "check",
+   "subject": {
+    "type": "user",
+    "id": "alice"
+   },
+   "relation": "viewer",
+   "object": {
+    "type": "doc",
+    "id": "d1"
+   },
+   "context": {
+    "level": 5
+   }
+  },
+  {
+   "kind": "check",
+   "subject": {
+    "type": "user",
+    "id": "alice"
+   },
+   "relation": "viewer",
+   "object": {
+    "type": "doc",
+    "id": "d1"
+   },
+   "context": {
+    "level": 1
+   }
+  },
+  {
+   "kind": "check",
+   "subject": {
+    "type": "user",
+    "id": "alice"
+   },
+   "relation": "viewer",
+   "object": {
+    "type": "doc",
+    "id": "d1"
+   }
+  },
+  {
+   "kind": "check",
+   "subject": {
+    "type": "user",
+    "id": "bob"
+   },
+   "relation": "viewer",
+   "object": {
+    "type": "doc",
+    "id": "d1"
+   }
+  },
+  {
+   "kind": "check",
+   "subject": {
+    "type": "user",
+    "id": "alice"
+   },
+   "relation": "viewer",
+   "object": {
+    "type": "doc",
+    "id": "d2"
+   }
+  },
+  {
+   "kind": "check",
+   "subject": {
+    "type": "user",
+    "id": "carol"
+   },
+   "relation": "viewer",
+   "object": {
+    "type": "doc",
+    "id": "d2"
+   }
+  },
+  {
+   "kind": "list_objects",
+   "subject": {
+    "type": "user",
+    "id": "alice"
+   },
+   "relation": "viewer",
+   "object_type": "doc",
+   "context": {
+    "level": 5
+   }
+  },
+  {
+   "kind": "list_objects",
+   "subject": {
+    "type": "user",
+    "id": "carol"
+   },
+   "relation": "viewer",
+   "object_type": "doc",
+   "context": {
+    "level": 1
+   }
+  }
+ ],
+ "admitted_stratified": true,
+ "provenance": {
+  "generator": "handwritten",
+  "generator_rules": [
+   "wp02c:nasty2:conditioned_wildcard",
+   "wildcard_with_condition_alongside_plain_and_userset"
+  ],
+  "shape_vector": {
+   "operators": {
+    "this": 2
+   },
+   "max_depth": 1,
+   "recursion": "none",
+   "wildcard": "conditioned",
+   "condition": "on_wildcard",
+   "fanout": "f2_4",
+   "query_class": [
+    "point",
+    "enumerate"
+   ]
+  },
+  "derived_from_bug": false
+ },
+ "ir_tier": "portable"
+}

@@ -1,0 +1,106 @@
+{
+ "ir_version": "zl-ir/2",
+ "types": [
+  {
+   "name": "special_user",
+   "relations": []
+  },
+  {
+   "name": "user",
+   "relations": [
+    {
+     "name": "special_user_mapping",
+     "allowed": [
+      {
+       "type": "special_user"
+      }
+     ],
+     "expr": {
+      "op": "this"
+     }
+    },
+    {
+     "name": "special_user",
+     "allowed": [],
+     "expr": {
+      "op": "computed",
+      "relation": "special_user_mapping"
+     }
+    }
+   ]
+  },
+  {
+   "name": "group",
+   "relations": [
+    {
+     "name": "member",
+     "allowed": [
+      {
+       "type": "user"
+      }
+     ],
+     "expr": {
+      "op": "this"
+     }
+    },
+    {
+     "name": "membership",
+     "allowed": [],
+     "expr": {
+      "op": "union",
+      "args": [
+       {
+        "op": "computed",
+        "relation": "member"
+       },
+       {
+        "op": "arrow",
+        "tupleset": "member",
+        "relation": "special_user"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "system",
+   "relations": [
+    {
+     "name": "viewer",
+     "allowed": [
+      {
+       "type": "user"
+      },
+      {
+       "type": "group",
+       "relation": "membership"
+      }
+     ],
+     "expr": {
+      "op": "this"
+     }
+    },
+    {
+     "name": "view",
+     "allowed": [],
+     "expr": {
+      "op": "union",
+      "args": [
+       {
+        "op": "computed",
+        "relation": "viewer"
+       },
+       {
+        "op": "arrow",
+        "tupleset": "viewer",
+        "relation": "special_user"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "conditions": []
+}

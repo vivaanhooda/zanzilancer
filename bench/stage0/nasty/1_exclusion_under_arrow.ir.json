@@ -1,0 +1,112 @@
+{
+ "ir_version": "zl-ir/2",
+ "types": [
+  {
+   "name": "user",
+   "relations": []
+  },
+  {
+   "name": "folder",
+   "relations": [
+    {
+     "name": "viewer",
+     "allowed": [
+      {
+       "type": "user"
+      }
+     ],
+     "expr": {
+      "op": "this"
+     }
+    },
+    {
+     "name": "blocked",
+     "allowed": [
+      {
+       "type": "user"
+      }
+     ],
+     "expr": {
+      "op": "this"
+     }
+    },
+    {
+     "name": "can_view",
+     "allowed": [],
+     "expr": {
+      "op": "exclude",
+      "base": {
+       "op": "computed",
+       "relation": "viewer"
+      },
+      "subtract": {
+       "op": "computed",
+       "relation": "blocked"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "doc",
+   "relations": [
+    {
+     "name": "parent",
+     "allowed": [
+      {
+       "type": "folder"
+      }
+     ],
+     "expr": {
+      "op": "this"
+     }
+    },
+    {
+     "name": "blocked",
+     "allowed": [
+      {
+       "type": "user"
+      }
+     ],
+     "expr": {
+      "op": "this"
+     }
+    },
+    {
+     "name": "can_view",
+     "allowed": [],
+     "expr": {
+      "op": "exclude",
+      "base": {
+       "op": "arrow",
+       "tupleset": "parent",
+       "relation": "can_view"
+      },
+      "subtract": {
+       "op": "computed",
+       "relation": "blocked"
+      }
+     }
+    },
+    {
+     "name": "audit",
+     "allowed": [],
+     "expr": {
+      "op": "exclude",
+      "base": {
+       "op": "arrow",
+       "tupleset": "parent",
+       "relation": "viewer"
+      },
+      "subtract": {
+       "op": "arrow",
+       "tupleset": "parent",
+       "relation": "blocked"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "conditions": []
+}

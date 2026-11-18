@@ -1,0 +1,76 @@
+{
+ "ir_version": "zl-ir/2",
+ "types": [
+  {
+   "name": "user",
+   "relations": []
+  },
+  {
+   "name": "group",
+   "relations": [
+    {
+     "name": "member",
+     "allowed": [
+      {
+       "type": "user"
+      }
+     ],
+     "expr": {
+      "op": "this"
+     }
+    }
+   ]
+  },
+  {
+   "name": "doc",
+   "relations": [
+    {
+     "name": "viewer",
+     "allowed": [
+      {
+       "type": "user"
+      },
+      {
+       "type": "user",
+       "wildcard": true,
+       "condition": "level_ok"
+      },
+      {
+       "type": "group",
+       "relation": "member"
+      }
+     ],
+     "expr": {
+      "op": "this"
+     }
+    }
+   ]
+  }
+ ],
+ "conditions": [
+  {
+   "name": "level_ok",
+   "params": [
+    {
+     "name": "level",
+     "type": "int"
+    },
+    {
+     "name": "min_level",
+     "type": "int"
+    }
+   ],
+   "body": {
+    "op": ">=",
+    "args": [
+     {
+      "param": "level"
+     },
+     {
+      "param": "min_level"
+     }
+    ]
+   }
+  }
+ ]
+}

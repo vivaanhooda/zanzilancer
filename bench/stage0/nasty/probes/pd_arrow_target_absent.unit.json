@@ -1,0 +1,105 @@
+{
+ "unit_version": "zl-unit/3",
+ "unit_id": "u_7144c54c2315a94c",
+ "seed": 3004,
+ "module": {
+  "ir_version": "zl-ir/3",
+  "types": [
+   {
+    "name": "user",
+    "relations": []
+   },
+   {
+    "name": "doc",
+    "relations": [
+     {
+      "name": "parent",
+      "allowed": [
+       {
+        "type": "user"
+       }
+      ],
+      "expr": {
+       "op": "this"
+      }
+     },
+     {
+      "name": "view",
+      "allowed": [],
+      "expr": {
+       "op": "arrow",
+       "tupleset": "parent",
+       "relation": "viewer"
+      }
+     }
+    ]
+   }
+  ],
+  "conditions": []
+ },
+ "tuples": [
+  {
+   "object": {
+    "type": "doc",
+    "id": "d1"
+   },
+   "relation": "parent",
+   "subject": {
+    "type": "user",
+    "id": "alice"
+   },
+   "origin": "handwritten"
+  }
+ ],
+ "opseq": [],
+ "queries": [
+  {
+   "kind": "check",
+   "subject": {
+    "type": "user",
+    "id": "alice"
+   },
+   "relation": "view",
+   "object": {
+    "type": "doc",
+    "id": "d1"
+   }
+  },
+  {
+   "kind": "list_objects",
+   "subject": {
+    "type": "user",
+    "id": "alice"
+   },
+   "relation": "view",
+   "object_type": "doc"
+  }
+ ],
+ "admitted_stratified": true,
+ "provenance": {
+  "generator": "handwritten",
+  "generator_rules": [
+   "wp02c:probe:arrow_target_absent_everywhere"
+  ],
+  "shape_vector": {
+   "operators": {
+    "arrow": 1,
+    "this": 1
+   },
+   "max_depth": 2,
+   "recursion": "none",
+   "wildcard": "none",
+   "condition": "none",
+   "fanout": "f1",
+   "query_class": [
+    "point",
+    "enumerate"
+   ]
+  },
+  "derived_from_bug": false,
+  "extended_features": [
+   "arrow_target_partial"
+  ]
+ },
+ "ir_tier": "extended"
+}

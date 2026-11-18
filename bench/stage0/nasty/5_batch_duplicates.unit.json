@@ -1,0 +1,223 @@
+{
+ "unit_version": "zl-unit/3",
+ "unit_id": "u_5d05d23788935862",
+ "seed": 2005,
+ "module": {
+  "ir_version": "zl-ir/3",
+  "types": [
+   {
+    "name": "user",
+    "relations": []
+   },
+   {
+    "name": "doc",
+    "relations": [
+     {
+      "name": "viewer",
+      "allowed": [
+       {
+        "type": "user",
+        "condition": "level_ok"
+       }
+      ],
+      "expr": {
+       "op": "this"
+      }
+     }
+    ]
+   }
+  ],
+  "conditions": [
+   {
+    "name": "level_ok",
+    "params": [
+     {
+      "name": "level",
+      "type": "int"
+     },
+     {
+      "name": "min_level",
+      "type": "int"
+     }
+    ],
+    "body": {
+     "op": ">=",
+     "args": [
+      {
+       "param": "level"
+      },
+      {
+       "param": "min_level"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tuples": [
+  {
+   "object": {
+    "type": "doc",
+    "id": "d1"
+   },
+   "relation": "viewer",
+   "subject": {
+    "type": "user",
+    "id": "alice"
+   },
+   "origin": "handwritten",
+   "condition": {
+    "name": "level_ok",
+    "context": {
+     "min_level": 3
+    }
+   }
+  }
+ ],
+ "opseq": [],
+ "queries": [
+  {
+   "kind": "batch_check",
+   "items": [
+    {
+     "kind": "check",
+     "subject": {
+      "type": "user",
+      "id": "alice"
+     },
+     "relation": "viewer",
+     "object": {
+      "type": "doc",
+      "id": "d1"
+     },
+     "context": {
+      "level": 5
+     }
+    },
+    {
+     "kind": "check",
+     "subject": {
+      "type": "user",
+      "id": "alice"
+     },
+     "relation": "viewer",
+     "object": {
+      "type": "doc",
+      "id": "d1"
+     },
+     "context": {
+      "level": 1
+     }
+    },
+    {
+     "kind": "check",
+     "subject": {
+      "type": "user",
+      "id": "alice"
+     },
+     "relation": "viewer",
+     "object": {
+      "type": "doc",
+      "id": "d1"
+     },
+     "context": {
+      "level": 5
+     }
+    },
+    {
+     "kind": "check",
+     "subject": {
+      "type": "user",
+      "id": "alice"
+     },
+     "relation": "viewer",
+     "object": {
+      "type": "doc",
+      "id": "d1"
+     }
+    },
+    {
+     "kind": "check",
+     "subject": {
+      "type": "user",
+      "id": "alice"
+     },
+     "relation": "viewer",
+     "object": {
+      "type": "doc",
+      "id": "d1"
+     },
+     "context": {
+      "level": 1
+     }
+    }
+   ]
+  },
+  {
+   "kind": "check",
+   "subject": {
+    "type": "user",
+    "id": "alice"
+   },
+   "relation": "viewer",
+   "object": {
+    "type": "doc",
+    "id": "d1"
+   },
+   "context": {
+    "level": 5
+   }
+  },
+  {
+   "kind": "check",
+   "subject": {
+    "type": "user",
+    "id": "alice"
+   },
+   "relation": "viewer",
+   "object": {
+    "type": "doc",
+    "id": "d1"
+   },
+   "context": {
+    "level": 1
+   }
+  },
+  {
+   "kind": "check",
+   "subject": {
+    "type": "user",
+    "id": "alice"
+   },
+   "relation": "viewer",
+   "object": {
+    "type": "doc",
+    "id": "d1"
+   }
+  }
+ ],
+ "admitted_stratified": true,
+ "provenance": {
+  "generator": "handwritten",
+  "generator_rules": [
+   "wp02c:nasty5:batch_duplicates",
+   "same_check_different_context"
+  ],
+  "shape_vector": {
+   "operators": {
+    "this": 1
+   },
+   "max_depth": 1,
+   "recursion": "none",
+   "wildcard": "none",
+   "condition": "on_direct",
+   "fanout": "f1",
+   "query_class": [
+    "point",
+    "batch"
+   ]
+  },
+  "derived_from_bug": false
+ },
+ "ir_tier": "portable"
+}

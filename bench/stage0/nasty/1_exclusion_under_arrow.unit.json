@@ -1,0 +1,322 @@
+{
+ "unit_version": "zl-unit/3",
+ "unit_id": "u_fb8aa3ae0315f8f8",
+ "seed": 2001,
+ "module": {
+  "ir_version": "zl-ir/3",
+  "types": [
+   {
+    "name": "user",
+    "relations": []
+   },
+   {
+    "name": "folder",
+    "relations": [
+     {
+      "name": "viewer",
+      "allowed": [
+       {
+        "type": "user"
+       }
+      ],
+      "expr": {
+       "op": "this"
+      }
+     },
+     {
+      "name": "blocked",
+      "allowed": [
+       {
+        "type": "user"
+       }
+      ],
+      "expr": {
+       "op": "this"
+      }
+     },
+     {
+      "name": "can_view",
+      "allowed": [],
+      "expr": {
+       "op": "exclude",
+       "base": {
+        "op": "computed",
+        "relation": "viewer"
+       },
+       "subtract": {
+        "op": "computed",
+        "relation": "blocked"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "doc",
+    "relations": [
+     {
+      "name": "parent",
+      "allowed": [
+       {
+        "type": "folder"
+       }
+      ],
+      "expr": {
+       "op": "this"
+      }
+     },
+     {
+      "name": "blocked",
+      "allowed": [
+       {
+        "type": "user"
+       }
+      ],
+      "expr": {
+       "op": "this"
+      }
+     },
+     {
+      "name": "can_view",
+      "allowed": [],
+      "expr": {
+       "op": "exclude",
+       "base": {
+        "op": "arrow",
+        "tupleset": "parent",
+        "relation": "can_view"
+       },
+       "subtract": {
+        "op": "computed",
+        "relation": "blocked"
+       }
+      }
+     },
+     {
+      "name": "audit",
+      "allowed": [],
+      "expr": {
+       "op": "exclude",
+       "base": {
+        "op": "arrow",
+        "tupleset": "parent",
+        "relation": "viewer"
+       },
+       "subtract": {
+        "op": "arrow",
+        "tupleset": "parent",
+        "relation": "blocked"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "conditions": []
+ },
+ "tuples": [
+  {
+   "object": {
+    "type": "folder",
+    "id": "f1"
+   },
+   "relation": "viewer",
+   "subject": {
+    "type": "user",
+    "id": "alice"
+   },
+   "origin": "handwritten"
+  },
+  {
+   "object": {
+    "type": "folder",
+    "id": "f1"
+   },
+   "relation": "viewer",
+   "subject": {
+    "type": "user",
+    "id": "bob"
+   },
+   "origin": "handwritten"
+  },
+  {
+   "object": {
+    "type": "folder",
+    "id": "f1"
+   },
+   "relation": "viewer",
+   "subject": {
+    "type": "user",
+    "id": "carol"
+   },
+   "origin": "handwritten"
+  },
+  {
+   "object": {
+    "type": "folder",
+    "id": "f1"
+   },
+   "relation": "blocked",
+   "subject": {
+    "type": "user",
+    "id": "bob"
+   },
+   "origin": "handwritten"
+  },
+  {
+   "object": {
+    "type": "doc",
+    "id": "d1"
+   },
+   "relation": "parent",
+   "subject": {
+    "type": "folder",
+    "id": "f1"
+   },
+   "origin": "handwritten"
+  },
+  {
+   "object": {
+    "type": "doc",
+    "id": "d1"
+   },
+   "relation": "blocked",
+   "subject": {
+    "type": "user",
+    "id": "carol"
+   },
+   "origin": "handwritten"
+  }
+ ],
+ "opseq": [],
+ "queries": [
+  {
+   "kind": "check",
+   "subject": {
+    "type": "user",
+    "id": "alice"
+   },
+   "relation": "can_view",
+   "object": {
+    "type": "doc",
+    "id": "d1"
+   }
+  },
+  {
+   "kind": "check",
+   "subject": {
+    "type": "user",
+    "id": "bob"
+   },
+   "relation": "can_view",
+   "object": {
+    "type": "doc",
+    "id": "d1"
+   }
+  },
+  {
+   "kind": "check",
+   "subject": {
+    "type": "user",
+    "id": "carol"
+   },
+   "relation": "can_view",
+   "object": {
+    "type": "doc",
+    "id": "d1"
+   }
+  },
+  {
+   "kind": "check",
+   "subject": {
+    "type": "user",
+    "id": "alice"
+   },
+   "relation": "audit",
+   "object": {
+    "type": "doc",
+    "id": "d1"
+   }
+  },
+  {
+   "kind": "check",
+   "subject": {
+    "type": "user",
+    "id": "bob"
+   },
+   "relation": "audit",
+   "object": {
+    "type": "doc",
+    "id": "d1"
+   }
+  },
+  {
+   "kind": "check",
+   "subject": {
+    "type": "user",
+    "id": "carol"
+   },
+   "relation": "audit",
+   "object": {
+    "type": "doc",
+    "id": "d1"
+   }
+  },
+  {
+   "kind": "list_objects",
+   "subject": {
+    "type": "user",
+    "id": "alice"
+   },
+   "relation": "can_view",
+   "object_type": "doc"
+  },
+  {
+   "kind": "list_objects",
+   "subject": {
+    "type": "user",
+    "id": "bob"
+   },
+   "relation": "can_view",
+   "object_type": "doc"
+  },
+  {
+   "kind": "list_subjects",
+   "object": {
+    "type": "doc",
+    "id": "d1"
+   },
+   "relation": "audit",
+   "subject_type": "user"
+  }
+ ],
+ "admitted_stratified": true,
+ "provenance": {
+  "generator": "handwritten",
+  "generator_rules": [
+   "wp02c:nasty1:exclusion_under_arrow",
+   "arrow_target_is_exclude",
+   "exclude_of_two_arrows"
+  ],
+  "shape_vector": {
+   "operators": {
+    "arrow": 3,
+    "computed": 3,
+    "exclude": 3,
+    "this": 4
+   },
+   "max_depth": 3,
+   "arrow_over_exclude": true,
+   "recursion": "none",
+   "wildcard": "none",
+   "condition": "none",
+   "fanout": "f2_4",
+   "query_class": [
+    "point",
+    "enumerate"
+   ]
+  },
+  "derived_from_bug": false
+ },
+ "ir_tier": "portable"
+}
