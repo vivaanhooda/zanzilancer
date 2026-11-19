@@ -1,0 +1,118 @@
+[
+ {
+  "unit": "pa_arrow_tupleset_userset",
+  "unit_id": "u_2be3b9c8c515a42d",
+  "ir_tier": "extended",
+  "engines": [
+   {
+    "engine": "openfga",
+    "emitted": "model\n  schema 1.1\n\ntype user\n\ntype folder\n  relations\n    define viewer: [user]\n\ntype group\n  relations\n    define member: [folder]\n    define viewer: [user]\n\ntype doc\n  relations\n    define parent: [folder, group#member]\n    define view: viewer from parent\n",
+    "engine_accepts": false,
+    "engine_error": "Code(2056): the relation type 'group#member' on 'parent' in object type 'doc' is not valid",
+    "strict_equal": true,
+    "normalised_equal": true,
+    "canon_in": "{\"conditions\":[],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[{\"type\":\"folder\"},{\"relation\":\"member\",\"type\":\"group\"}],\"expr\":{\"op\":\"this\"},\"name\":\"parent\"},{\"allowed\":[],\"expr\":{\"op\":\"arrow\",\"relation\":\"viewer\",\"tupleset\":\"parent\"},\"name\":\"view\"}]},{\"name\":\"folder\",\"relations\":[{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"group\",\"relations\":[{\"allowed\":[{\"type\":\"folder\"}],\"expr\":{\"op\":\"this\"},\"name\":\"member\"},{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "canon_back": "{\"conditions\":[],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[{\"type\":\"folder\"},{\"relation\":\"member\",\"type\":\"group\"}],\"expr\":{\"op\":\"this\"},\"name\":\"parent\"},{\"allowed\":[],\"expr\":{\"op\":\"arrow\",\"relation\":\"viewer\",\"tupleset\":\"parent\"},\"name\":\"view\"}]},{\"name\":\"folder\",\"relations\":[{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"group\",\"relations\":[{\"allowed\":[{\"type\":\"folder\"}],\"expr\":{\"op\":\"this\"},\"name\":\"member\"},{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "pass": false,
+    "failure_reason": "parser round trip equal, but the engine rejected the model: Code(2056): the relation type 'group#member' on 'parent' in object type 'doc' is not valid"
+   },
+   {
+    "engine": "spicedb",
+    "emitted": "definition user {\n}\n\ndefinition folder {\n  relation viewer: user\n}\n\ndefinition group {\n  relation member: folder\n  relation viewer: user\n}\n\ndefinition doc {\n  relation parent: folder | group#member\n  permission view = parent->viewer\n}\n\n",
+    "engine_accepts": true,
+    "strict_equal": true,
+    "normalised_equal": true,
+    "canon_in": "{\"conditions\":[],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[{\"type\":\"folder\"},{\"relation\":\"member\",\"type\":\"group\"}],\"expr\":{\"op\":\"this\"},\"name\":\"parent\"},{\"allowed\":[],\"expr\":{\"op\":\"arrow\",\"relation\":\"viewer\",\"tupleset\":\"parent\"},\"name\":\"view\"}]},{\"name\":\"folder\",\"relations\":[{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"group\",\"relations\":[{\"allowed\":[{\"type\":\"folder\"}],\"expr\":{\"op\":\"this\"},\"name\":\"member\"},{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "canon_back": "{\"conditions\":[],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[{\"type\":\"folder\"},{\"relation\":\"member\",\"type\":\"group\"}],\"expr\":{\"op\":\"this\"},\"name\":\"parent\"},{\"allowed\":[],\"expr\":{\"op\":\"arrow\",\"relation\":\"viewer\",\"tupleset\":\"parent\"},\"name\":\"view\"}]},{\"name\":\"folder\",\"relations\":[{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"group\",\"relations\":[{\"allowed\":[{\"type\":\"folder\"}],\"expr\":{\"op\":\"this\"},\"name\":\"member\"},{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "pass": true
+   }
+  ]
+ },
+ {
+  "unit": "pb_arrow_tupleset_wildcard",
+  "unit_id": "u_fb98cc917a81b141",
+  "ir_tier": "extended",
+  "engines": [
+   {
+    "engine": "openfga",
+    "emitted": "model\n  schema 1.1\n\ntype user\n\ntype folder\n  relations\n    define viewer: [user]\n\ntype doc\n  relations\n    define parent: [folder, folder:*]\n    define view: viewer from parent\n",
+    "engine_accepts": false,
+    "engine_error": "Code(2056): the relation type 'folder' on 'parent' in object type 'doc' is not valid",
+    "strict_equal": true,
+    "normalised_equal": true,
+    "canon_in": "{\"conditions\":[],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[{\"type\":\"folder\"},{\"type\":\"folder\",\"wildcard\":true}],\"expr\":{\"op\":\"this\"},\"name\":\"parent\"},{\"allowed\":[],\"expr\":{\"op\":\"arrow\",\"relation\":\"viewer\",\"tupleset\":\"parent\"},\"name\":\"view\"}]},{\"name\":\"folder\",\"relations\":[{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "canon_back": "{\"conditions\":[],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[{\"type\":\"folder\"},{\"type\":\"folder\",\"wildcard\":true}],\"expr\":{\"op\":\"this\"},\"name\":\"parent\"},{\"allowed\":[],\"expr\":{\"op\":\"arrow\",\"relation\":\"viewer\",\"tupleset\":\"parent\"},\"name\":\"view\"}]},{\"name\":\"folder\",\"relations\":[{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "pass": false,
+    "failure_reason": "parser round trip equal, but the engine rejected the model: Code(2056): the relation type 'folder' on 'parent' in object type 'doc' is not valid"
+   },
+   {
+    "engine": "spicedb",
+    "emitted": "definition user {\n}\n\ndefinition folder {\n  relation viewer: user\n}\n\ndefinition doc {\n  relation parent: folder | folder:*\n  permission view = parent->viewer\n}\n\n",
+    "engine_accepts": false,
+    "engine_error": "FailedPrecondition: for arrow under permission `view`: relation `doc#parent` includes wildcard type `folder` via relation `doc#parent`: wildcard relations cannot be used on the left side of arrows",
+    "strict_equal": true,
+    "normalised_equal": true,
+    "canon_in": "{\"conditions\":[],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[{\"type\":\"folder\"},{\"type\":\"folder\",\"wildcard\":true}],\"expr\":{\"op\":\"this\"},\"name\":\"parent\"},{\"allowed\":[],\"expr\":{\"op\":\"arrow\",\"relation\":\"viewer\",\"tupleset\":\"parent\"},\"name\":\"view\"}]},{\"name\":\"folder\",\"relations\":[{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "canon_back": "{\"conditions\":[],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[{\"type\":\"folder\"},{\"type\":\"folder\",\"wildcard\":true}],\"expr\":{\"op\":\"this\"},\"name\":\"parent\"},{\"allowed\":[],\"expr\":{\"op\":\"arrow\",\"relation\":\"viewer\",\"tupleset\":\"parent\"},\"name\":\"view\"}]},{\"name\":\"folder\",\"relations\":[{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "pass": false,
+    "failure_reason": "parser round trip equal, but the engine rejected the model: FailedPrecondition: for arrow under permission `view`: relation `doc#parent` includes wildcard type `folder` via relation `doc#parent`: wildcard relations cannot be used on the left side of arrows"
+   }
+  ]
+ },
+ {
+  "unit": "pc_arrow_target_partial",
+  "unit_id": "u_43bd93034b92c5bf",
+  "ir_tier": "extended",
+  "engines": [
+   {
+    "engine": "openfga",
+    "emitted": "model\n  schema 1.1\n\ntype user\n\ntype folder\n  relations\n    define viewer: [user]\n\ntype doc\n  relations\n    define parent: [folder, user]\n    define view: viewer from parent\n",
+    "engine_accepts": true,
+    "strict_equal": true,
+    "normalised_equal": true,
+    "canon_in": "{\"conditions\":[],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[{\"type\":\"folder\"},{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"parent\"},{\"allowed\":[],\"expr\":{\"op\":\"arrow\",\"relation\":\"viewer\",\"tupleset\":\"parent\"},\"name\":\"view\"}]},{\"name\":\"folder\",\"relations\":[{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "canon_back": "{\"conditions\":[],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[{\"type\":\"folder\"},{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"parent\"},{\"allowed\":[],\"expr\":{\"op\":\"arrow\",\"relation\":\"viewer\",\"tupleset\":\"parent\"},\"name\":\"view\"}]},{\"name\":\"folder\",\"relations\":[{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "pass": true
+   },
+   {
+    "engine": "spicedb",
+    "emitted": "definition user {\n}\n\ndefinition folder {\n  relation viewer: user\n}\n\ndefinition doc {\n  relation parent: folder | user\n  permission view = parent->viewer\n}\n\n",
+    "engine_accepts": true,
+    "strict_equal": true,
+    "normalised_equal": true,
+    "canon_in": "{\"conditions\":[],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[{\"type\":\"folder\"},{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"parent\"},{\"allowed\":[],\"expr\":{\"op\":\"arrow\",\"relation\":\"viewer\",\"tupleset\":\"parent\"},\"name\":\"view\"}]},{\"name\":\"folder\",\"relations\":[{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "canon_back": "{\"conditions\":[],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[{\"type\":\"folder\"},{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"parent\"},{\"allowed\":[],\"expr\":{\"op\":\"arrow\",\"relation\":\"viewer\",\"tupleset\":\"parent\"},\"name\":\"view\"}]},{\"name\":\"folder\",\"relations\":[{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "pass": true
+   }
+  ]
+ },
+ {
+  "unit": "pd_arrow_target_absent",
+  "unit_id": "u_b5114d0d7481f54f",
+  "ir_tier": "extended",
+  "engines": [
+   {
+    "engine": "openfga",
+    "emitted": "model\n  schema 1.1\n\ntype user\n\ntype doc\n  relations\n    define parent: [user]\n    define view: viewer from parent\n",
+    "engine_accepts": false,
+    "engine_error": "Code(2056): undefined relation: viewer does not appear as a relation in any of the directly related user types [type:\"user\"]",
+    "strict_equal": true,
+    "normalised_equal": true,
+    "canon_in": "{\"conditions\":[],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"parent\"},{\"allowed\":[],\"expr\":{\"op\":\"arrow\",\"relation\":\"viewer\",\"tupleset\":\"parent\"},\"name\":\"view\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "canon_back": "{\"conditions\":[],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"parent\"},{\"allowed\":[],\"expr\":{\"op\":\"arrow\",\"relation\":\"viewer\",\"tupleset\":\"parent\"},\"name\":\"view\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "pass": false,
+    "failure_reason": "parser round trip equal, but the engine rejected the model: Code(2056): undefined relation: viewer does not appear as a relation in any of the directly related user types [type:\"user\"]"
+   },
+   {
+    "engine": "spicedb",
+    "emitted": "definition user {\n}\n\ndefinition doc {\n  relation parent: user\n  permission view = parent->viewer\n}\n\n",
+    "engine_accepts": true,
+    "strict_equal": true,
+    "normalised_equal": true,
+    "canon_in": "{\"conditions\":[],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"parent\"},{\"allowed\":[],\"expr\":{\"op\":\"arrow\",\"relation\":\"viewer\",\"tupleset\":\"parent\"},\"name\":\"view\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "canon_back": "{\"conditions\":[],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"parent\"},{\"allowed\":[],\"expr\":{\"op\":\"arrow\",\"relation\":\"viewer\",\"tupleset\":\"parent\"},\"name\":\"view\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "pass": true
+   }
+  ]
+ }
+]

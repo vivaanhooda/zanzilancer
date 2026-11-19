@@ -1,0 +1,165 @@
+[
+ {
+  "unit": "pb_arrow_tupleset_wildcard",
+  "unit_id": "u_fb98cc917a81b141",
+  "engine": "openfga",
+  "engine_version": "v1.23.0",
+  "engine_commit": "d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+  "config": "default",
+  "config_detail": [
+   "`openfga run` defaults: experimentals=[pipeline_list_objects]",
+   "memory datastore"
+  ],
+  "load_policy": "one Write per tuple, in order, on_duplicate=error(default)",
+  "model_accepted": false,
+  "model_error": "Code(2056): the relation type 'folder' on 'parent' in object type 'doc' is not valid"
+ },
+ {
+  "unit": "pb_arrow_tupleset_wildcard",
+  "unit_id": "u_fb98cc917a81b141",
+  "engine": "openfga",
+  "engine_version": "v1.23.0",
+  "engine_commit": "d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+  "config": "library_default",
+  "config_detail": [
+   "NewServerWithOpts defaults: experimentals=[] (ListObjects pipeline off)"
+  ],
+  "load_policy": "one Write per tuple, in order, on_duplicate=error(default)",
+  "model_accepted": false,
+  "model_error": "Code(2056): the relation type 'folder' on 'parent' in object type 'doc' is not valid"
+ },
+ {
+  "unit": "pb_arrow_tupleset_wildcard",
+  "unit_id": "u_fb98cc917a81b141",
+  "engine": "openfga",
+  "engine_version": "v1.23.0",
+  "engine_commit": "d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+  "config": "caches_on",
+  "config_detail": [
+   "experimentals=[pipeline_list_objects]",
+   "check_query_cache=on",
+   "check_iterator_cache=on",
+   "list_objects_iterator_cache=on",
+   "shared_iterator=on",
+   "cache_controller=on"
+  ],
+  "load_policy": "one Write per tuple, in order, on_duplicate=error(default)",
+  "model_accepted": false,
+  "model_error": "Code(2056): the relation type 'folder' on 'parent' in object type 'doc' is not valid"
+ },
+ {
+  "unit": "pb_arrow_tupleset_wildcard",
+  "unit_id": "u_fb98cc917a81b141",
+  "engine": "openfga",
+  "engine_version": "v1.23.0",
+  "engine_commit": "d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+  "config": "experimentals_on",
+  "config_detail": [
+   "pipeline_list_objects",
+   "enable-check-optimizations",
+   "enable-list-objects-optimizations",
+   "pipeline_optimizations",
+   "shadow_check",
+   "shadow_weighted_graph_check"
+  ],
+  "load_policy": "one Write per tuple, in order, on_duplicate=error(default)",
+  "model_accepted": false,
+  "model_error": "Code(2056): the relation type 'folder' on 'parent' in object type 'doc' is not valid"
+ },
+ {
+  "unit": "pb_arrow_tupleset_wildcard",
+  "unit_id": "u_fb98cc917a81b141",
+  "engine": "openfga",
+  "engine_version": "v1.23.0",
+  "engine_commit": "d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+  "config": "weighted_graph_check",
+  "config_detail": [
+   "pipeline_list_objects",
+   "weighted_graph_check"
+  ],
+  "load_policy": "one Write per tuple, in order, on_duplicate=error(default)",
+  "model_accepted": false,
+  "model_error": "Code(2056): the relation type 'folder' on 'parent' in object type 'doc' is not valid"
+ },
+ {
+  "unit": "pb_arrow_tupleset_wildcard",
+  "unit_id": "u_fb98cc917a81b141",
+  "engine": "openfga",
+  "engine_version": "v1.23.0",
+  "engine_commit": "d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+  "config": "caches_on_higher_consistency",
+  "config_detail": [
+   "experimentals=[pipeline_list_objects]",
+   "check_query_cache=on",
+   "check_iterator_cache=on",
+   "list_objects_iterator_cache=on",
+   "shared_iterator=on",
+   "cache_controller=on",
+   "request consistency=HIGHER_CONSISTENCY"
+  ],
+  "load_policy": "one Write per tuple, in order, on_duplicate=error(default)",
+  "model_accepted": false,
+  "model_error": "Code(2056): the relation type 'folder' on 'parent' in object type 'doc' is not valid"
+ },
+ {
+  "unit": "pb_arrow_tupleset_wildcard",
+  "unit_id": "u_fb98cc917a81b141",
+  "engine": "spicedb",
+  "engine_version": "v1.57.1",
+  "engine_commit": "7074da7242e5aedfeb4586d93a403eca45388ada",
+  "config": "default",
+  "config_detail": [
+   "dispatch cache on (MaxCost 16MiB, not 30%)",
+   "cluster dispatch cache on",
+   "LookupResources default version",
+   "memory datastore",
+   "fully_consistent requests"
+  ],
+  "load_policy": "one WriteRelationships per tuple, in order, operation=OPERATION_TOUCH",
+  "model_accepted": false,
+  "model_error": "FailedPrecondition: for arrow under permission `view`: relation `doc#parent` includes wildcard type `folder` via relation `doc#parent`: wildcard relations cannot be used on the left side of arrows"
+ },
+ {
+  "unit": "pb_arrow_tupleset_wildcard",
+  "unit_id": "u_fb98cc917a81b141",
+  "engine": "spicedb",
+  "engine_version": "v1.57.1",
+  "engine_commit": "7074da7242e5aedfeb4586d93a403eca45388ada",
+  "config": "dispatch_cache_off",
+  "config_detail": [
+   "dispatch cache off",
+   "cluster dispatch cache off"
+  ],
+  "load_policy": "one WriteRelationships per tuple, in order, operation=OPERATION_TOUCH",
+  "model_accepted": false,
+  "model_error": "FailedPrecondition: for arrow under permission `view`: relation `doc#parent` includes wildcard type `folder` via relation `doc#parent`: wildcard relations cannot be used on the left side of arrows"
+ },
+ {
+  "unit": "pb_arrow_tupleset_wildcard",
+  "unit_id": "u_fb98cc917a81b141",
+  "engine": "spicedb",
+  "engine_version": "v1.57.1",
+  "engine_commit": "7074da7242e5aedfeb4586d93a403eca45388ada",
+  "config": "lr3",
+  "config_detail": [
+   "experimental-lookup-resources-version=lr3"
+  ],
+  "load_policy": "one WriteRelationships per tuple, in order, operation=OPERATION_TOUCH",
+  "model_accepted": false,
+  "model_error": "FailedPrecondition: for arrow under permission `view`: relation `doc#parent` includes wildcard type `folder` via relation `doc#parent`: wildcard relations cannot be used on the left side of arrows"
+ },
+ {
+  "unit": "pb_arrow_tupleset_wildcard",
+  "unit_id": "u_fb98cc917a81b141",
+  "engine": "spicedb",
+  "engine_version": "v1.57.1",
+  "engine_commit": "7074da7242e5aedfeb4586d93a403eca45388ada",
+  "config": "query_plan",
+  "config_detail": [
+   "experimental-query-plan=check,lr,ls"
+  ],
+  "load_policy": "one WriteRelationships per tuple, in order, operation=OPERATION_TOUCH",
+  "model_accepted": false,
+  "model_error": "FailedPrecondition: for arrow under permission `view`: relation `doc#parent` includes wildcard type `folder` via relation `doc#parent`: wildcard relations cannot be used on the left side of arrows"
+ }
+]
