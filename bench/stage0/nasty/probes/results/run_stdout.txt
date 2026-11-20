@@ -1,0 +1,15 @@
+pa_arrow_tupleset_userset          openfga: strict=true accept=false pass=false  spicedb: strict=true accept=true pass=true  
+pb_arrow_tupleset_wildcard         openfga: strict=true accept=false pass=false  spicedb: strict=true accept=false pass=false  
+pc_arrow_target_partial            openfga: strict=true accept=true pass=true  spicedb: strict=true accept=true pass=true  
+pd_arrow_target_absent             openfga: strict=true accept=false pass=false  spicedb: strict=true accept=true pass=true  
+
+9 divergence candidates (cross-engine + cross-config)
+  pa_arrow_tupleset_userset          q0  check         cross_engine           map[openfga:MODEL_REJECTED spicedb:ALLOW]
+  pa_arrow_tupleset_userset          q1  check         cross_engine           map[openfga:MODEL_REJECTED spicedb:DENY]
+  pa_arrow_tupleset_userset          q2  list_objects  cross_engine           map[openfga:MODEL_REJECTED spicedb:{doc:d1}]
+  pa_arrow_tupleset_userset          q3  list_objects  cross_engine           map[openfga:MODEL_REJECTED spicedb:{}]
+  pa_arrow_tupleset_userset          q4  list_subjects cross_engine           map[openfga:MODEL_REJECTED spicedb:{user:alice}]
+  pd_arrow_target_absent             q0  check         cross_config:spicedb   map[default:DENY dispatch_cache_off:DENY lr3:DENY query_plan:ERROR(Unknown)]
+  pd_arrow_target_absent             q0  check         cross_engine           map[openfga:MODEL_REJECTED spicedb:DENY]
+  pd_arrow_target_absent             q1  list_objects  cross_config:spicedb   map[default:{} dispatch_cache_off:{} lr3:{} query_plan:ERROR(Unknown)]
+  pd_arrow_target_absent             q1  list_objects  cross_engine           map[openfga:MODEL_REJECTED spicedb:{}]

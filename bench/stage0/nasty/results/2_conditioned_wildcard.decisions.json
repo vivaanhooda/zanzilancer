@@ -1,0 +1,787 @@
+[
+ {
+  "unit": "2_conditioned_wildcard",
+  "unit_id": "u_320ba8d239f4d633",
+  "engine": "openfga",
+  "engine_version": "v1.23.0",
+  "engine_commit": "d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+  "config": "default",
+  "config_detail": [
+   "`openfga run` defaults: experimentals=[pipeline_list_objects]",
+   "memory datastore"
+  ],
+  "load_policy": "one Write per tuple, in order, on_duplicate=error(default)",
+  "model_accepted": true,
+  "loads": [
+   {
+    "tuple_index": 0,
+    "ok": true
+   },
+   {
+    "tuple_index": 1,
+    "ok": true
+   },
+   {
+    "tuple_index": 2,
+    "ok": true
+   },
+   {
+    "tuple_index": 3,
+    "ok": true
+   }
+  ],
+  "decisions": [
+   {
+    "query_index": 0,
+    "kind": "check",
+    "verdict": "ALLOW"
+   },
+   {
+    "query_index": 1,
+    "kind": "check",
+    "verdict": "DENY"
+   },
+   {
+    "query_index": 2,
+    "kind": "check",
+    "verdict": "ERROR",
+    "error": "failed to evaluate relationship condition: 'level_ok' - tuple 'doc:d1#viewer@user:*' is missing context parameters '[level]'",
+    "error_code": "Code(2000)"
+   },
+   {
+    "query_index": 3,
+    "kind": "check",
+    "verdict": "ALLOW"
+   },
+   {
+    "query_index": 4,
+    "kind": "check",
+    "verdict": "ALLOW"
+   },
+   {
+    "query_index": 5,
+    "kind": "check",
+    "verdict": "DENY"
+   },
+   {
+    "query_index": 6,
+    "kind": "list_objects",
+    "items": [
+     "doc:d1",
+     "doc:d2"
+    ]
+   },
+   {
+    "query_index": 7,
+    "kind": "list_objects"
+   }
+  ]
+ },
+ {
+  "unit": "2_conditioned_wildcard",
+  "unit_id": "u_320ba8d239f4d633",
+  "engine": "openfga",
+  "engine_version": "v1.23.0",
+  "engine_commit": "d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+  "config": "library_default",
+  "config_detail": [
+   "NewServerWithOpts defaults: experimentals=[] (ListObjects pipeline off)"
+  ],
+  "load_policy": "one Write per tuple, in order, on_duplicate=error(default)",
+  "model_accepted": true,
+  "loads": [
+   {
+    "tuple_index": 0,
+    "ok": true
+   },
+   {
+    "tuple_index": 1,
+    "ok": true
+   },
+   {
+    "tuple_index": 2,
+    "ok": true
+   },
+   {
+    "tuple_index": 3,
+    "ok": true
+   }
+  ],
+  "decisions": [
+   {
+    "query_index": 0,
+    "kind": "check",
+    "verdict": "ALLOW"
+   },
+   {
+    "query_index": 1,
+    "kind": "check",
+    "verdict": "DENY"
+   },
+   {
+    "query_index": 2,
+    "kind": "check",
+    "verdict": "ERROR",
+    "error": "failed to evaluate relationship condition: 'level_ok' - tuple 'doc:d1#viewer@user:*' is missing context parameters '[level]'",
+    "error_code": "Code(2000)"
+   },
+   {
+    "query_index": 3,
+    "kind": "check",
+    "verdict": "ALLOW"
+   },
+   {
+    "query_index": 4,
+    "kind": "check",
+    "verdict": "ALLOW"
+   },
+   {
+    "query_index": 5,
+    "kind": "check",
+    "verdict": "DENY"
+   },
+   {
+    "query_index": 6,
+    "kind": "list_objects",
+    "items": [
+     "doc:d1",
+     "doc:d2"
+    ]
+   },
+   {
+    "query_index": 7,
+    "kind": "list_objects"
+   }
+  ]
+ },
+ {
+  "unit": "2_conditioned_wildcard",
+  "unit_id": "u_320ba8d239f4d633",
+  "engine": "openfga",
+  "engine_version": "v1.23.0",
+  "engine_commit": "d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+  "config": "caches_on",
+  "config_detail": [
+   "experimentals=[pipeline_list_objects]",
+   "check_query_cache=on",
+   "check_iterator_cache=on",
+   "list_objects_iterator_cache=on",
+   "shared_iterator=on",
+   "cache_controller=on"
+  ],
+  "load_policy": "one Write per tuple, in order, on_duplicate=error(default)",
+  "model_accepted": true,
+  "loads": [
+   {
+    "tuple_index": 0,
+    "ok": true
+   },
+   {
+    "tuple_index": 1,
+    "ok": true
+   },
+   {
+    "tuple_index": 2,
+    "ok": true
+   },
+   {
+    "tuple_index": 3,
+    "ok": true
+   }
+  ],
+  "decisions": [
+   {
+    "query_index": 0,
+    "kind": "check",
+    "verdict": "ALLOW"
+   },
+   {
+    "query_index": 1,
+    "kind": "check",
+    "verdict": "DENY"
+   },
+   {
+    "query_index": 2,
+    "kind": "check",
+    "verdict": "ERROR",
+    "error": "failed to evaluate relationship condition: 'level_ok' - tuple 'doc:d1#viewer@user:*' is missing context parameters '[level]'",
+    "error_code": "Code(2000)"
+   },
+   {
+    "query_index": 3,
+    "kind": "check",
+    "verdict": "ALLOW"
+   },
+   {
+    "query_index": 4,
+    "kind": "check",
+    "verdict": "ALLOW"
+   },
+   {
+    "query_index": 5,
+    "kind": "check",
+    "verdict": "DENY"
+   },
+   {
+    "query_index": 6,
+    "kind": "list_objects",
+    "items": [
+     "doc:d1",
+     "doc:d2"
+    ]
+   },
+   {
+    "query_index": 7,
+    "kind": "list_objects"
+   }
+  ]
+ },
+ {
+  "unit": "2_conditioned_wildcard",
+  "unit_id": "u_320ba8d239f4d633",
+  "engine": "openfga",
+  "engine_version": "v1.23.0",
+  "engine_commit": "d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+  "config": "experimentals_on",
+  "config_detail": [
+   "pipeline_list_objects",
+   "enable-check-optimizations",
+   "enable-list-objects-optimizations",
+   "pipeline_optimizations",
+   "shadow_check",
+   "shadow_weighted_graph_check"
+  ],
+  "load_policy": "one Write per tuple, in order, on_duplicate=error(default)",
+  "model_accepted": true,
+  "loads": [
+   {
+    "tuple_index": 0,
+    "ok": true
+   },
+   {
+    "tuple_index": 1,
+    "ok": true
+   },
+   {
+    "tuple_index": 2,
+    "ok": true
+   },
+   {
+    "tuple_index": 3,
+    "ok": true
+   }
+  ],
+  "decisions": [
+   {
+    "query_index": 0,
+    "kind": "check",
+    "verdict": "ALLOW"
+   },
+   {
+    "query_index": 1,
+    "kind": "check",
+    "verdict": "DENY"
+   },
+   {
+    "query_index": 2,
+    "kind": "check",
+    "verdict": "ERROR",
+    "error": "failed to evaluate relationship condition: 'level_ok' - tuple 'doc:d1#viewer@user:*' is missing context parameters '[level]'",
+    "error_code": "Code(2000)"
+   },
+   {
+    "query_index": 3,
+    "kind": "check",
+    "verdict": "ALLOW"
+   },
+   {
+    "query_index": 4,
+    "kind": "check",
+    "verdict": "ALLOW"
+   },
+   {
+    "query_index": 5,
+    "kind": "check",
+    "verdict": "DENY"
+   },
+   {
+    "query_index": 6,
+    "kind": "list_objects",
+    "items": [
+     "doc:d1",
+     "doc:d2"
+    ]
+   },
+   {
+    "query_index": 7,
+    "kind": "list_objects"
+   }
+  ]
+ },
+ {
+  "unit": "2_conditioned_wildcard",
+  "unit_id": "u_320ba8d239f4d633",
+  "engine": "openfga",
+  "engine_version": "v1.23.0",
+  "engine_commit": "d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+  "config": "weighted_graph_check",
+  "config_detail": [
+   "pipeline_list_objects",
+   "weighted_graph_check"
+  ],
+  "load_policy": "one Write per tuple, in order, on_duplicate=error(default)",
+  "model_accepted": true,
+  "loads": [
+   {
+    "tuple_index": 0,
+    "ok": true
+   },
+   {
+    "tuple_index": 1,
+    "ok": true
+   },
+   {
+    "tuple_index": 2,
+    "ok": true
+   },
+   {
+    "tuple_index": 3,
+    "ok": true
+   }
+  ],
+  "decisions": [
+   {
+    "query_index": 0,
+    "kind": "check",
+    "verdict": "ALLOW"
+   },
+   {
+    "query_index": 1,
+    "kind": "check",
+    "verdict": "DENY"
+   },
+   {
+    "query_index": 2,
+    "kind": "check",
+    "verdict": "ERROR",
+    "error": "failed to evaluate relationship condition: 'level_ok' - tuple 'doc:d1#viewer@user:*' is missing context parameters '[level]'",
+    "error_code": "Code(2000)"
+   },
+   {
+    "query_index": 3,
+    "kind": "check",
+    "verdict": "ALLOW"
+   },
+   {
+    "query_index": 4,
+    "kind": "check",
+    "verdict": "ALLOW"
+   },
+   {
+    "query_index": 5,
+    "kind": "check",
+    "verdict": "DENY"
+   },
+   {
+    "query_index": 6,
+    "kind": "list_objects",
+    "items": [
+     "doc:d1",
+     "doc:d2"
+    ]
+   },
+   {
+    "query_index": 7,
+    "kind": "list_objects"
+   }
+  ]
+ },
+ {
+  "unit": "2_conditioned_wildcard",
+  "unit_id": "u_320ba8d239f4d633",
+  "engine": "openfga",
+  "engine_version": "v1.23.0",
+  "engine_commit": "d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+  "config": "caches_on_higher_consistency",
+  "config_detail": [
+   "experimentals=[pipeline_list_objects]",
+   "check_query_cache=on",
+   "check_iterator_cache=on",
+   "list_objects_iterator_cache=on",
+   "shared_iterator=on",
+   "cache_controller=on",
+   "request consistency=HIGHER_CONSISTENCY"
+  ],
+  "load_policy": "one Write per tuple, in order, on_duplicate=error(default)",
+  "model_accepted": true,
+  "loads": [
+   {
+    "tuple_index": 0,
+    "ok": true
+   },
+   {
+    "tuple_index": 1,
+    "ok": true
+   },
+   {
+    "tuple_index": 2,
+    "ok": true
+   },
+   {
+    "tuple_index": 3,
+    "ok": true
+   }
+  ],
+  "decisions": [
+   {
+    "query_index": 0,
+    "kind": "check",
+    "verdict": "ALLOW"
+   },
+   {
+    "query_index": 1,
+    "kind": "check",
+    "verdict": "DENY"
+   },
+   {
+    "query_index": 2,
+    "kind": "check",
+    "verdict": "ERROR",
+    "error": "failed to evaluate relationship condition: 'level_ok' - tuple 'doc:d1#viewer@user:*' is missing context parameters '[level]'",
+    "error_code": "Code(2000)"
+   },
+   {
+    "query_index": 3,
+    "kind": "check",
+    "verdict": "ALLOW"
+   },
+   {
+    "query_index": 4,
+    "kind": "check",
+    "verdict": "ALLOW"
+   },
+   {
+    "query_index": 5,
+    "kind": "check",
+    "verdict": "DENY"
+   },
+   {
+    "query_index": 6,
+    "kind": "list_objects",
+    "items": [
+     "doc:d1",
+     "doc:d2"
+    ]
+   },
+   {
+    "query_index": 7,
+    "kind": "list_objects"
+   }
+  ]
+ },
+ {
+  "unit": "2_conditioned_wildcard",
+  "unit_id": "u_320ba8d239f4d633",
+  "engine": "spicedb",
+  "engine_version": "v1.57.1",
+  "engine_commit": "7074da7242e5aedfeb4586d93a403eca45388ada",
+  "config": "default",
+  "config_detail": [
+   "dispatch cache on (MaxCost 16MiB, not 30%)",
+   "cluster dispatch cache on",
+   "LookupResources default version",
+   "memory datastore",
+   "fully_consistent requests"
+  ],
+  "load_policy": "one WriteRelationships per tuple, in order, operation=OPERATION_TOUCH",
+  "model_accepted": true,
+  "loads": [
+   {
+    "tuple_index": 0,
+    "ok": true
+   },
+   {
+    "tuple_index": 1,
+    "ok": true
+   },
+   {
+    "tuple_index": 2,
+    "ok": true
+   },
+   {
+    "tuple_index": 3,
+    "ok": true
+   }
+  ],
+  "decisions": [
+   {
+    "query_index": 0,
+    "kind": "check",
+    "verdict": "ALLOW"
+   },
+   {
+    "query_index": 1,
+    "kind": "check",
+    "verdict": "DENY"
+   },
+   {
+    "query_index": 2,
+    "kind": "check",
+    "verdict": "COND"
+   },
+   {
+    "query_index": 3,
+    "kind": "check",
+    "verdict": "ALLOW"
+   },
+   {
+    "query_index": 4,
+    "kind": "check",
+    "verdict": "ALLOW"
+   },
+   {
+    "query_index": 5,
+    "kind": "check",
+    "verdict": "DENY"
+   },
+   {
+    "query_index": 6,
+    "kind": "list_objects",
+    "items": [
+     "doc:d1",
+     "doc:d2"
+    ]
+   },
+   {
+    "query_index": 7,
+    "kind": "list_objects"
+   }
+  ]
+ },
+ {
+  "unit": "2_conditioned_wildcard",
+  "unit_id": "u_320ba8d239f4d633",
+  "engine": "spicedb",
+  "engine_version": "v1.57.1",
+  "engine_commit": "7074da7242e5aedfeb4586d93a403eca45388ada",
+  "config": "dispatch_cache_off",
+  "config_detail": [
+   "dispatch cache off",
+   "cluster dispatch cache off"
+  ],
+  "load_policy": "one WriteRelationships per tuple, in order, operation=OPERATION_TOUCH",
+  "model_accepted": true,
+  "loads": [
+   {
+    "tuple_index": 0,
+    "ok": true
+   },
+   {
+    "tuple_index": 1,
+    "ok": true
+   },
+   {
+    "tuple_index": 2,
+    "ok": true
+   },
+   {
+    "tuple_index": 3,
+    "ok": true
+   }
+  ],
+  "decisions": [
+   {
+    "query_index": 0,
+    "kind": "check",
+    "verdict": "ALLOW"
+   },
+   {
+    "query_index": 1,
+    "kind": "check",
+    "verdict": "DENY"
+   },
+   {
+    "query_index": 2,
+    "kind": "check",
+    "verdict": "COND"
+   },
+   {
+    "query_index": 3,
+    "kind": "check",
+    "verdict": "ALLOW"
+   },
+   {
+    "query_index": 4,
+    "kind": "check",
+    "verdict": "ALLOW"
+   },
+   {
+    "query_index": 5,
+    "kind": "check",
+    "verdict": "DENY"
+   },
+   {
+    "query_index": 6,
+    "kind": "list_objects",
+    "items": [
+     "doc:d1",
+     "doc:d2"
+    ]
+   },
+   {
+    "query_index": 7,
+    "kind": "list_objects"
+   }
+  ]
+ },
+ {
+  "unit": "2_conditioned_wildcard",
+  "unit_id": "u_320ba8d239f4d633",
+  "engine": "spicedb",
+  "engine_version": "v1.57.1",
+  "engine_commit": "7074da7242e5aedfeb4586d93a403eca45388ada",
+  "config": "lr3",
+  "config_detail": [
+   "experimental-lookup-resources-version=lr3"
+  ],
+  "load_policy": "one WriteRelationships per tuple, in order, operation=OPERATION_TOUCH",
+  "model_accepted": true,
+  "loads": [
+   {
+    "tuple_index": 0,
+    "ok": true
+   },
+   {
+    "tuple_index": 1,
+    "ok": true
+   },
+   {
+    "tuple_index": 2,
+    "ok": true
+   },
+   {
+    "tuple_index": 3,
+    "ok": true
+   }
+  ],
+  "decisions": [
+   {
+    "query_index": 0,
+    "kind": "check",
+    "verdict": "ALLOW"
+   },
+   {
+    "query_index": 1,
+    "kind": "check",
+    "verdict": "DENY"
+   },
+   {
+    "query_index": 2,
+    "kind": "check",
+    "verdict": "COND"
+   },
+   {
+    "query_index": 3,
+    "kind": "check",
+    "verdict": "ALLOW"
+   },
+   {
+    "query_index": 4,
+    "kind": "check",
+    "verdict": "ALLOW"
+   },
+   {
+    "query_index": 5,
+    "kind": "check",
+    "verdict": "DENY"
+   },
+   {
+    "query_index": 6,
+    "kind": "list_objects",
+    "items": [
+     "doc:d1",
+     "doc:d2"
+    ]
+   },
+   {
+    "query_index": 7,
+    "kind": "list_objects"
+   }
+  ]
+ },
+ {
+  "unit": "2_conditioned_wildcard",
+  "unit_id": "u_320ba8d239f4d633",
+  "engine": "spicedb",
+  "engine_version": "v1.57.1",
+  "engine_commit": "7074da7242e5aedfeb4586d93a403eca45388ada",
+  "config": "query_plan",
+  "config_detail": [
+   "experimental-query-plan=check,lr,ls"
+  ],
+  "load_policy": "one WriteRelationships per tuple, in order, operation=OPERATION_TOUCH",
+  "model_accepted": true,
+  "loads": [
+   {
+    "tuple_index": 0,
+    "ok": true
+   },
+   {
+    "tuple_index": 1,
+    "ok": true
+   },
+   {
+    "tuple_index": 2,
+    "ok": true
+   },
+   {
+    "tuple_index": 3,
+    "ok": true
+   }
+  ],
+  "decisions": [
+   {
+    "query_index": 0,
+    "kind": "check",
+    "verdict": "ALLOW"
+   },
+   {
+    "query_index": 1,
+    "kind": "check",
+    "verdict": "DENY"
+   },
+   {
+    "query_index": 2,
+    "kind": "check",
+    "verdict": "COND"
+   },
+   {
+    "query_index": 3,
+    "kind": "check",
+    "verdict": "ALLOW"
+   },
+   {
+    "query_index": 4,
+    "kind": "check",
+    "verdict": "ALLOW"
+   },
+   {
+    "query_index": 5,
+    "kind": "check",
+    "verdict": "DENY"
+   },
+   {
+    "query_index": 6,
+    "kind": "list_objects",
+    "items": [
+     "doc:d1",
+     "doc:d2"
+    ]
+   },
+   {
+    "query_index": 7,
+    "kind": "list_objects"
+   }
+  ]
+ }
+]

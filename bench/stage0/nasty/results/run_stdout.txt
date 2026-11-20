@@ -1,0 +1,29 @@
+1_exclusion_under_arrow            openfga: strict=true accept=true pass=true  spicedb: strict=true accept=true pass=true  
+2_conditioned_wildcard             openfga: strict=true accept=true pass=true  spicedb: strict=true accept=true pass=true  
+3_recursion_depth3                 openfga: strict=true accept=true pass=true  spicedb: strict=true accept=true pass=true  
+4_duplicate_contradictory_tuples   openfga: strict=true accept=true pass=true  spicedb: strict=true accept=true pass=true  
+5_batch_duplicates                 openfga: strict=true accept=true pass=true  spicedb: strict=true accept=true pass=true  
+6_ghsa_9m7r_shape                  openfga: strict=true accept=false pass=false  spicedb: strict=true accept=true pass=true  
+
+21 divergence candidates (cross-engine + cross-config)
+  2_conditioned_wildcard             q2  check         cross_engine           map[openfga:ERROR(Code(2000)) spicedb:COND]
+  3_recursion_depth3                 q1  check         cross_config:spicedb   map[default:ERROR(FailedPrecondition) dispatch_cache_off:ERROR(FailedPrecondition) lr3:ERROR(FailedPrecondition) query_plan:DENY]
+  3_recursion_depth3                 q1  check         cross_engine           map[openfga:DENY spicedb:ERROR(FailedPrecondition)]
+  3_recursion_depth3                 q3  check         cross_config:spicedb   map[default:ERROR(FailedPrecondition) dispatch_cache_off:ERROR(FailedPrecondition) lr3:ERROR(FailedPrecondition) query_plan:DENY]
+  3_recursion_depth3                 q3  check         cross_engine           map[openfga:DENY spicedb:ERROR(FailedPrecondition)]
+  3_recursion_depth3                 q4  list_objects  cross_config:spicedb   map[default:ERROR(FailedPrecondition) dispatch_cache_off:ERROR(FailedPrecondition) lr3:ERROR(FailedPrecondition) query_plan:{folder:f1,folder:f2,folder:f3}]
+  3_recursion_depth3                 q4  list_objects  cross_engine           map[openfga:{folder:f1,folder:f2,folder:f3} spicedb:ERROR(FailedPrecondition)]
+  3_recursion_depth3                 q6  list_subjects cross_config:spicedb   map[default:ERROR(FailedPrecondition) dispatch_cache_off:ERROR(FailedPrecondition) lr3:ERROR(FailedPrecondition) query_plan:{user:alice}]
+  3_recursion_depth3                 q6  list_subjects cross_engine           map[openfga:{user:alice} spicedb:ERROR(FailedPrecondition)]
+  4_duplicate_contradictory_tuples   q0  check         cross_engine           map[openfga:ALLOW spicedb:COND]
+  4_duplicate_contradictory_tuples   q1  check         cross_engine           map[openfga:ALLOW spicedb:DENY]
+  4_duplicate_contradictory_tuples   q3  check         cross_engine           map[openfga:ERROR(Code(2000)) spicedb:ALLOW]
+  4_duplicate_contradictory_tuples   q4  check         cross_engine           map[openfga:DENY spicedb:ALLOW]
+  4_duplicate_contradictory_tuples   q5  list_objects  cross_engine           map[openfga:{doc:d1} spicedb:{}]
+  5_batch_duplicates                 q0  batch_check   cross_engine           map[openfga:[ALLOW,DENY,ALLOW,ERROR(validation_error),DENY] spicedb:[ALLOW,DENY,ALLOW,COND,DENY]]
+  5_batch_duplicates                 q3  check         cross_engine           map[openfga:ERROR(Code(2000)) spicedb:COND]
+  6_ghsa_9m7r_shape                  q0  check         cross_engine           map[openfga:MODEL_REJECTED spicedb:ALLOW]
+  6_ghsa_9m7r_shape                  q1  list_objects  cross_engine           map[openfga:MODEL_REJECTED spicedb:{system:somesystem}]
+  6_ghsa_9m7r_shape                  q2  check         cross_engine           map[openfga:MODEL_REJECTED spicedb:ALLOW]
+  6_ghsa_9m7r_shape                  q3  list_objects  cross_engine           map[openfga:MODEL_REJECTED spicedb:{system:somesystem}]
+  6_ghsa_9m7r_shape                  q4  list_subjects cross_engine           map[openfga:MODEL_REJECTED spicedb:{special_user:specialuser}]

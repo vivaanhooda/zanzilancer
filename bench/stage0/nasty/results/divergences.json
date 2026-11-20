@@ -1,0 +1,220 @@
+[
+ {
+  "unit": "2_conditioned_wildcard",
+  "query_index": 2,
+  "kind": "check",
+  "scope": "cross_engine",
+  "values": {
+   "openfga": "ERROR(Code(2000))",
+   "spicedb": "COND"
+  }
+ },
+ {
+  "unit": "3_recursion_depth3",
+  "query_index": 1,
+  "kind": "check",
+  "scope": "cross_config:spicedb",
+  "values": {
+   "default": "ERROR(FailedPrecondition)",
+   "dispatch_cache_off": "ERROR(FailedPrecondition)",
+   "lr3": "ERROR(FailedPrecondition)",
+   "query_plan": "DENY"
+  }
+ },
+ {
+  "unit": "3_recursion_depth3",
+  "query_index": 1,
+  "kind": "check",
+  "scope": "cross_engine",
+  "values": {
+   "openfga": "DENY",
+   "spicedb": "ERROR(FailedPrecondition)"
+  }
+ },
+ {
+  "unit": "3_recursion_depth3",
+  "query_index": 3,
+  "kind": "check",
+  "scope": "cross_config:spicedb",
+  "values": {
+   "default": "ERROR(FailedPrecondition)",
+   "dispatch_cache_off": "ERROR(FailedPrecondition)",
+   "lr3": "ERROR(FailedPrecondition)",
+   "query_plan": "DENY"
+  }
+ },
+ {
+  "unit": "3_recursion_depth3",
+  "query_index": 3,
+  "kind": "check",
+  "scope": "cross_engine",
+  "values": {
+   "openfga": "DENY",
+   "spicedb": "ERROR(FailedPrecondition)"
+  }
+ },
+ {
+  "unit": "3_recursion_depth3",
+  "query_index": 4,
+  "kind": "list_objects",
+  "scope": "cross_config:spicedb",
+  "values": {
+   "default": "ERROR(FailedPrecondition)",
+   "dispatch_cache_off": "ERROR(FailedPrecondition)",
+   "lr3": "ERROR(FailedPrecondition)",
+   "query_plan": "{folder:f1,folder:f2,folder:f3}"
+  }
+ },
+ {
+  "unit": "3_recursion_depth3",
+  "query_index": 4,
+  "kind": "list_objects",
+  "scope": "cross_engine",
+  "values": {
+   "openfga": "{folder:f1,folder:f2,folder:f3}",
+   "spicedb": "ERROR(FailedPrecondition)"
+  }
+ },
+ {
+  "unit": "3_recursion_depth3",
+  "query_index": 6,
+  "kind": "list_subjects",
+  "scope": "cross_config:spicedb",
+  "values": {
+   "default": "ERROR(FailedPrecondition)",
+   "dispatch_cache_off": "ERROR(FailedPrecondition)",
+   "lr3": "ERROR(FailedPrecondition)",
+   "query_plan": "{user:alice}"
+  }
+ },
+ {
+  "unit": "3_recursion_depth3",
+  "query_index": 6,
+  "kind": "list_subjects",
+  "scope": "cross_engine",
+  "values": {
+   "openfga": "{user:alice}",
+   "spicedb": "ERROR(FailedPrecondition)"
+  }
+ },
+ {
+  "unit": "4_duplicate_contradictory_tuples",
+  "query_index": 0,
+  "kind": "check",
+  "scope": "cross_engine",
+  "values": {
+   "openfga": "ALLOW",
+   "spicedb": "COND"
+  }
+ },
+ {
+  "unit": "4_duplicate_contradictory_tuples",
+  "query_index": 1,
+  "kind": "check",
+  "scope": "cross_engine",
+  "values": {
+   "openfga": "ALLOW",
+   "spicedb": "DENY"
+  }
+ },
+ {
+  "unit": "4_duplicate_contradictory_tuples",
+  "query_index": 3,
+  "kind": "check",
+  "scope": "cross_engine",
+  "values": {
+   "openfga": "ERROR(Code(2000))",
+   "spicedb": "ALLOW"
+  }
+ },
+ {
+  "unit": "4_duplicate_contradictory_tuples",
+  "query_index": 4,
+  "kind": "check",
+  "scope": "cross_engine",
+  "values": {
+   "openfga": "DENY",
+   "spicedb": "ALLOW"
+  }
+ },
+ {
+  "unit": "4_duplicate_contradictory_tuples",
+  "query_index": 5,
+  "kind": "list_objects",
+  "scope": "cross_engine",
+  "values": {
+   "openfga": "{doc:d1}",
+   "spicedb": "{}"
+  }
+ },
+ {
+  "unit": "5_batch_duplicates",
+  "query_index": 0,
+  "kind": "batch_check",
+  "scope": "cross_engine",
+  "values": {
+   "openfga": "[ALLOW,DENY,ALLOW,ERROR(validation_error),DENY]",
+   "spicedb": "[ALLOW,DENY,ALLOW,COND,DENY]"
+  }
+ },
+ {
+  "unit": "5_batch_duplicates",
+  "query_index": 3,
+  "kind": "check",
+  "scope": "cross_engine",
+  "values": {
+   "openfga": "ERROR(Code(2000))",
+   "spicedb": "COND"
+  }
+ },
+ {
+  "unit": "6_ghsa_9m7r_shape",
+  "query_index": 0,
+  "kind": "check",
+  "scope": "cross_engine",
+  "values": {
+   "openfga": "MODEL_REJECTED",
+   "spicedb": "ALLOW"
+  }
+ },
+ {
+  "unit": "6_ghsa_9m7r_shape",
+  "query_index": 1,
+  "kind": "list_objects",
+  "scope": "cross_engine",
+  "values": {
+   "openfga": "MODEL_REJECTED",
+   "spicedb": "{system:somesystem}"
+  }
+ },
+ {
+  "unit": "6_ghsa_9m7r_shape",
+  "query_index": 2,
+  "kind": "check",
+  "scope": "cross_engine",
+  "values": {
+   "openfga": "MODEL_REJECTED",
+   "spicedb": "ALLOW"
+  }
+ },
+ {
+  "unit": "6_ghsa_9m7r_shape",
+  "query_index": 3,
+  "kind": "list_objects",
+  "scope": "cross_engine",
+  "values": {
+   "openfga": "MODEL_REJECTED",
+   "spicedb": "{system:somesystem}"
+  }
+ },
+ {
+  "unit": "6_ghsa_9m7r_shape",
+  "query_index": 4,
+  "kind": "list_subjects",
+  "scope": "cross_engine",
+  "values": {
+   "openfga": "MODEL_REJECTED",
+   "spicedb": "{special_user:specialuser}"
+  }
+ }
+]

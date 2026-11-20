@@ -1,0 +1,166 @@
+[
+ {
+  "unit": "1_exclusion_under_arrow",
+  "unit_id": "u_ce953cb522343680",
+  "ir_tier": "portable",
+  "engines": [
+   {
+    "engine": "openfga",
+    "emitted": "model\n  schema 1.1\n\ntype user\n\ntype folder\n  relations\n    define viewer: [user]\n    define blocked: [user]\n    define can_view: viewer but not blocked\n\ntype doc\n  relations\n    define parent: [folder]\n    define blocked: [user]\n    define can_view: can_view from parent but not blocked\n    define audit: viewer from parent but not blocked from parent\n",
+    "engine_accepts": true,
+    "strict_equal": true,
+    "normalised_equal": true,
+    "canon_in": "{\"conditions\":[],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[],\"expr\":{\"base\":{\"op\":\"arrow\",\"relation\":\"viewer\",\"tupleset\":\"parent\"},\"op\":\"exclude\",\"subtract\":{\"op\":\"arrow\",\"relation\":\"blocked\",\"tupleset\":\"parent\"}},\"name\":\"audit\"},{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"blocked\"},{\"allowed\":[],\"expr\":{\"base\":{\"op\":\"arrow\",\"relation\":\"can_view\",\"tupleset\":\"parent\"},\"op\":\"exclude\",\"subtract\":{\"op\":\"computed\",\"relation\":\"blocked\"}},\"name\":\"can_view\"},{\"allowed\":[{\"type\":\"folder\"}],\"expr\":{\"op\":\"this\"},\"name\":\"parent\"}]},{\"name\":\"folder\",\"relations\":[{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"blocked\"},{\"allowed\":[],\"expr\":{\"base\":{\"op\":\"computed\",\"relation\":\"viewer\"},\"op\":\"exclude\",\"subtract\":{\"op\":\"computed\",\"relation\":\"blocked\"}},\"name\":\"can_view\"},{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "canon_back": "{\"conditions\":[],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[],\"expr\":{\"base\":{\"op\":\"arrow\",\"relation\":\"viewer\",\"tupleset\":\"parent\"},\"op\":\"exclude\",\"subtract\":{\"op\":\"arrow\",\"relation\":\"blocked\",\"tupleset\":\"parent\"}},\"name\":\"audit\"},{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"blocked\"},{\"allowed\":[],\"expr\":{\"base\":{\"op\":\"arrow\",\"relation\":\"can_view\",\"tupleset\":\"parent\"},\"op\":\"exclude\",\"subtract\":{\"op\":\"computed\",\"relation\":\"blocked\"}},\"name\":\"can_view\"},{\"allowed\":[{\"type\":\"folder\"}],\"expr\":{\"op\":\"this\"},\"name\":\"parent\"}]},{\"name\":\"folder\",\"relations\":[{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"blocked\"},{\"allowed\":[],\"expr\":{\"base\":{\"op\":\"computed\",\"relation\":\"viewer\"},\"op\":\"exclude\",\"subtract\":{\"op\":\"computed\",\"relation\":\"blocked\"}},\"name\":\"can_view\"},{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "pass": true
+   },
+   {
+    "engine": "spicedb",
+    "emitted": "definition user {\n}\n\ndefinition folder {\n  relation viewer: user\n  relation blocked: user\n  permission can_view = viewer - blocked\n}\n\ndefinition doc {\n  relation parent: folder\n  relation blocked: user\n  permission can_view = parent->can_view - blocked\n  permission audit = parent->viewer - parent->blocked\n}\n\n",
+    "engine_accepts": true,
+    "strict_equal": true,
+    "normalised_equal": true,
+    "canon_in": "{\"conditions\":[],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[],\"expr\":{\"base\":{\"op\":\"arrow\",\"relation\":\"viewer\",\"tupleset\":\"parent\"},\"op\":\"exclude\",\"subtract\":{\"op\":\"arrow\",\"relation\":\"blocked\",\"tupleset\":\"parent\"}},\"name\":\"audit\"},{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"blocked\"},{\"allowed\":[],\"expr\":{\"base\":{\"op\":\"arrow\",\"relation\":\"can_view\",\"tupleset\":\"parent\"},\"op\":\"exclude\",\"subtract\":{\"op\":\"computed\",\"relation\":\"blocked\"}},\"name\":\"can_view\"},{\"allowed\":[{\"type\":\"folder\"}],\"expr\":{\"op\":\"this\"},\"name\":\"parent\"}]},{\"name\":\"folder\",\"relations\":[{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"blocked\"},{\"allowed\":[],\"expr\":{\"base\":{\"op\":\"computed\",\"relation\":\"viewer\"},\"op\":\"exclude\",\"subtract\":{\"op\":\"computed\",\"relation\":\"blocked\"}},\"name\":\"can_view\"},{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "canon_back": "{\"conditions\":[],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[],\"expr\":{\"base\":{\"op\":\"arrow\",\"relation\":\"viewer\",\"tupleset\":\"parent\"},\"op\":\"exclude\",\"subtract\":{\"op\":\"arrow\",\"relation\":\"blocked\",\"tupleset\":\"parent\"}},\"name\":\"audit\"},{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"blocked\"},{\"allowed\":[],\"expr\":{\"base\":{\"op\":\"arrow\",\"relation\":\"can_view\",\"tupleset\":\"parent\"},\"op\":\"exclude\",\"subtract\":{\"op\":\"computed\",\"relation\":\"blocked\"}},\"name\":\"can_view\"},{\"allowed\":[{\"type\":\"folder\"}],\"expr\":{\"op\":\"this\"},\"name\":\"parent\"}]},{\"name\":\"folder\",\"relations\":[{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"blocked\"},{\"allowed\":[],\"expr\":{\"base\":{\"op\":\"computed\",\"relation\":\"viewer\"},\"op\":\"exclude\",\"subtract\":{\"op\":\"computed\",\"relation\":\"blocked\"}},\"name\":\"can_view\"},{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "pass": true
+   }
+  ]
+ },
+ {
+  "unit": "2_conditioned_wildcard",
+  "unit_id": "u_320ba8d239f4d633",
+  "ir_tier": "portable",
+  "engines": [
+   {
+    "engine": "openfga",
+    "emitted": "model\n  schema 1.1\n\ntype user\n\ntype group\n  relations\n    define member: [user]\n\ntype doc\n  relations\n    define viewer: [user, user:* with level_ok, group#member]\n\ncondition level_ok(level: int, min_level: int) {\n  (level >= min_level)\n}\n",
+    "engine_accepts": true,
+    "strict_equal": true,
+    "normalised_equal": true,
+    "canon_in": "{\"conditions\":[{\"body\":{\"args\":[{\"param\":\"level\"},{\"param\":\"min_level\"}],\"op\":\">=\"},\"name\":\"level_ok\",\"params\":[{\"name\":\"level\",\"type\":\"int\"},{\"name\":\"min_level\",\"type\":\"int\"}]}],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[{\"relation\":\"member\",\"type\":\"group\"},{\"type\":\"user\"},{\"condition\":\"level_ok\",\"type\":\"user\",\"wildcard\":true}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"group\",\"relations\":[{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"member\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "canon_back": "{\"conditions\":[{\"body\":{\"args\":[{\"param\":\"level\"},{\"param\":\"min_level\"}],\"op\":\">=\"},\"name\":\"level_ok\",\"params\":[{\"name\":\"level\",\"type\":\"int\"},{\"name\":\"min_level\",\"type\":\"int\"}]}],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[{\"relation\":\"member\",\"type\":\"group\"},{\"type\":\"user\"},{\"condition\":\"level_ok\",\"type\":\"user\",\"wildcard\":true}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"group\",\"relations\":[{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"member\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "pass": true
+   },
+   {
+    "engine": "spicedb",
+    "emitted": "caveat level_ok(level int, min_level int) {\n  (level >= min_level)\n}\n\ndefinition user {\n}\n\ndefinition group {\n  relation member: user\n}\n\ndefinition doc {\n  relation viewer: user | user:* with level_ok | group#member\n}\n\n",
+    "engine_accepts": true,
+    "strict_equal": true,
+    "normalised_equal": true,
+    "canon_in": "{\"conditions\":[{\"body\":{\"args\":[{\"param\":\"level\"},{\"param\":\"min_level\"}],\"op\":\">=\"},\"name\":\"level_ok\",\"params\":[{\"name\":\"level\",\"type\":\"int\"},{\"name\":\"min_level\",\"type\":\"int\"}]}],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[{\"relation\":\"member\",\"type\":\"group\"},{\"type\":\"user\"},{\"condition\":\"level_ok\",\"type\":\"user\",\"wildcard\":true}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"group\",\"relations\":[{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"member\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "canon_back": "{\"conditions\":[{\"body\":{\"args\":[{\"param\":\"level\"},{\"param\":\"min_level\"}],\"op\":\">=\"},\"name\":\"level_ok\",\"params\":[{\"name\":\"level\",\"type\":\"int\"},{\"name\":\"min_level\",\"type\":\"int\"}]}],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[{\"relation\":\"member\",\"type\":\"group\"},{\"type\":\"user\"},{\"condition\":\"level_ok\",\"type\":\"user\",\"wildcard\":true}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"group\",\"relations\":[{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"member\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "pass": true
+   }
+  ]
+ },
+ {
+  "unit": "3_recursion_depth3",
+  "unit_id": "u_12799488eaa258cc",
+  "ir_tier": "portable",
+  "engines": [
+   {
+    "engine": "openfga",
+    "emitted": "model\n  schema 1.1\n\ntype user\n\ntype group\n  relations\n    define member: [user, group#member]\n\ntype folder\n  relations\n    define parent: [folder]\n    define viewer: [user, group#member] or viewer from parent\n",
+    "engine_accepts": true,
+    "strict_equal": true,
+    "normalised_equal": true,
+    "canon_in": "{\"conditions\":[],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"folder\",\"relations\":[{\"allowed\":[{\"type\":\"folder\"}],\"expr\":{\"op\":\"this\"},\"name\":\"parent\"},{\"allowed\":[{\"relation\":\"member\",\"type\":\"group\"},{\"type\":\"user\"}],\"expr\":{\"args\":[{\"op\":\"arrow\",\"relation\":\"viewer\",\"tupleset\":\"parent\"},{\"op\":\"this\"}],\"op\":\"union\"},\"name\":\"viewer\"}]},{\"name\":\"group\",\"relations\":[{\"allowed\":[{\"relation\":\"member\",\"type\":\"group\"},{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"member\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "canon_back": "{\"conditions\":[],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"folder\",\"relations\":[{\"allowed\":[{\"type\":\"folder\"}],\"expr\":{\"op\":\"this\"},\"name\":\"parent\"},{\"allowed\":[{\"relation\":\"member\",\"type\":\"group\"},{\"type\":\"user\"}],\"expr\":{\"args\":[{\"op\":\"arrow\",\"relation\":\"viewer\",\"tupleset\":\"parent\"},{\"op\":\"this\"}],\"op\":\"union\"},\"name\":\"viewer\"}]},{\"name\":\"group\",\"relations\":[{\"allowed\":[{\"relation\":\"member\",\"type\":\"group\"},{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"member\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "pass": true
+   },
+   {
+    "engine": "spicedb",
+    "emitted": "definition user {\n}\n\ndefinition group {\n  relation member: user | group#member\n}\n\ndefinition folder {\n  relation parent: folder\n  relation zlt_viewer: user | group#member\n  permission viewer = zlt_viewer + parent->viewer\n}\n\n",
+    "engine_accepts": true,
+    "strict_equal": true,
+    "normalised_equal": true,
+    "canon_in": "{\"conditions\":[],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"folder\",\"relations\":[{\"allowed\":[{\"type\":\"folder\"}],\"expr\":{\"op\":\"this\"},\"name\":\"parent\"},{\"allowed\":[{\"relation\":\"member\",\"type\":\"group\"},{\"type\":\"user\"}],\"expr\":{\"args\":[{\"op\":\"arrow\",\"relation\":\"viewer\",\"tupleset\":\"parent\"},{\"op\":\"this\"}],\"op\":\"union\"},\"name\":\"viewer\"}]},{\"name\":\"group\",\"relations\":[{\"allowed\":[{\"relation\":\"member\",\"type\":\"group\"},{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"member\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "canon_back": "{\"conditions\":[],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"folder\",\"relations\":[{\"allowed\":[{\"type\":\"folder\"}],\"expr\":{\"op\":\"this\"},\"name\":\"parent\"},{\"allowed\":[{\"relation\":\"member\",\"type\":\"group\"},{\"type\":\"user\"}],\"expr\":{\"args\":[{\"op\":\"arrow\",\"relation\":\"viewer\",\"tupleset\":\"parent\"},{\"op\":\"this\"}],\"op\":\"union\"},\"name\":\"viewer\"}]},{\"name\":\"group\",\"relations\":[{\"allowed\":[{\"relation\":\"member\",\"type\":\"group\"},{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"member\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "pass": true
+   }
+  ]
+ },
+ {
+  "unit": "4_duplicate_contradictory_tuples",
+  "unit_id": "u_3da5881477d690d7",
+  "ir_tier": "portable",
+  "engines": [
+   {
+    "engine": "openfga",
+    "emitted": "model\n  schema 1.1\n\ntype user\n\ntype doc\n  relations\n    define viewer: [user, user with flag_on]\n\ncondition flag_on(flag: bool) {\n  (flag == true)\n}\n",
+    "engine_accepts": true,
+    "strict_equal": true,
+    "normalised_equal": true,
+    "canon_in": "{\"conditions\":[{\"body\":{\"args\":[{\"param\":\"flag\"},{\"lit\":true}],\"op\":\"==\"},\"name\":\"flag_on\",\"params\":[{\"name\":\"flag\",\"type\":\"bool\"}]}],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[{\"type\":\"user\"},{\"condition\":\"flag_on\",\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "canon_back": "{\"conditions\":[{\"body\":{\"args\":[{\"param\":\"flag\"},{\"lit\":true}],\"op\":\"==\"},\"name\":\"flag_on\",\"params\":[{\"name\":\"flag\",\"type\":\"bool\"}]}],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[{\"type\":\"user\"},{\"condition\":\"flag_on\",\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "pass": true
+   },
+   {
+    "engine": "spicedb",
+    "emitted": "caveat flag_on(flag bool) {\n  (flag == true)\n}\n\ndefinition user {\n}\n\ndefinition doc {\n  relation viewer: user | user with flag_on\n}\n\n",
+    "engine_accepts": true,
+    "strict_equal": true,
+    "normalised_equal": true,
+    "canon_in": "{\"conditions\":[{\"body\":{\"args\":[{\"param\":\"flag\"},{\"lit\":true}],\"op\":\"==\"},\"name\":\"flag_on\",\"params\":[{\"name\":\"flag\",\"type\":\"bool\"}]}],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[{\"type\":\"user\"},{\"condition\":\"flag_on\",\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "canon_back": "{\"conditions\":[{\"body\":{\"args\":[{\"param\":\"flag\"},{\"lit\":true}],\"op\":\"==\"},\"name\":\"flag_on\",\"params\":[{\"name\":\"flag\",\"type\":\"bool\"}]}],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[{\"type\":\"user\"},{\"condition\":\"flag_on\",\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "pass": true
+   }
+  ]
+ },
+ {
+  "unit": "5_batch_duplicates",
+  "unit_id": "u_609849aa658073ce",
+  "ir_tier": "portable",
+  "engines": [
+   {
+    "engine": "openfga",
+    "emitted": "model\n  schema 1.1\n\ntype user\n\ntype doc\n  relations\n    define viewer: [user with level_ok]\n\ncondition level_ok(level: int, min_level: int) {\n  (level >= min_level)\n}\n",
+    "engine_accepts": true,
+    "strict_equal": true,
+    "normalised_equal": true,
+    "canon_in": "{\"conditions\":[{\"body\":{\"args\":[{\"param\":\"level\"},{\"param\":\"min_level\"}],\"op\":\">=\"},\"name\":\"level_ok\",\"params\":[{\"name\":\"level\",\"type\":\"int\"},{\"name\":\"min_level\",\"type\":\"int\"}]}],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[{\"condition\":\"level_ok\",\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "canon_back": "{\"conditions\":[{\"body\":{\"args\":[{\"param\":\"level\"},{\"param\":\"min_level\"}],\"op\":\">=\"},\"name\":\"level_ok\",\"params\":[{\"name\":\"level\",\"type\":\"int\"},{\"name\":\"min_level\",\"type\":\"int\"}]}],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[{\"condition\":\"level_ok\",\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "pass": true
+   },
+   {
+    "engine": "spicedb",
+    "emitted": "caveat level_ok(level int, min_level int) {\n  (level >= min_level)\n}\n\ndefinition user {\n}\n\ndefinition doc {\n  relation viewer: user with level_ok\n}\n\n",
+    "engine_accepts": true,
+    "strict_equal": true,
+    "normalised_equal": true,
+    "canon_in": "{\"conditions\":[{\"body\":{\"args\":[{\"param\":\"level\"},{\"param\":\"min_level\"}],\"op\":\">=\"},\"name\":\"level_ok\",\"params\":[{\"name\":\"level\",\"type\":\"int\"},{\"name\":\"min_level\",\"type\":\"int\"}]}],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[{\"condition\":\"level_ok\",\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "canon_back": "{\"conditions\":[{\"body\":{\"args\":[{\"param\":\"level\"},{\"param\":\"min_level\"}],\"op\":\">=\"},\"name\":\"level_ok\",\"params\":[{\"name\":\"level\",\"type\":\"int\"},{\"name\":\"min_level\",\"type\":\"int\"}]}],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"doc\",\"relations\":[{\"allowed\":[{\"condition\":\"level_ok\",\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"user\",\"relations\":[]}]}",
+    "pass": true
+   }
+  ]
+ },
+ {
+  "unit": "6_ghsa_9m7r_shape",
+  "unit_id": "u_ed1f5657e02e9bdb",
+  "ir_tier": "extended",
+  "engines": [
+   {
+    "engine": "openfga",
+    "emitted": "model\n  schema 1.1\n\ntype special_user\n\ntype user\n  relations\n    define special_user_mapping: [special_user]\n    define special_user: special_user_mapping\n\ntype group\n  relations\n    define member: [user]\n    define membership: member or special_user from member\n\ntype system\n  relations\n    define viewer: [user, group#membership]\n    define view: viewer or special_user from viewer\n",
+    "engine_accepts": false,
+    "engine_error": "Code(2056): the relation type 'group#membership' on 'viewer' in object type 'system' is not valid",
+    "strict_equal": true,
+    "normalised_equal": true,
+    "canon_in": "{\"conditions\":[],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"group\",\"relations\":[{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"member\"},{\"allowed\":[],\"expr\":{\"args\":[{\"op\":\"arrow\",\"relation\":\"special_user\",\"tupleset\":\"member\"},{\"op\":\"computed\",\"relation\":\"member\"}],\"op\":\"union\"},\"name\":\"membership\"}]},{\"name\":\"special_user\",\"relations\":[]},{\"name\":\"system\",\"relations\":[{\"allowed\":[],\"expr\":{\"args\":[{\"op\":\"arrow\",\"relation\":\"special_user\",\"tupleset\":\"viewer\"},{\"op\":\"computed\",\"relation\":\"viewer\"}],\"op\":\"union\"},\"name\":\"view\"},{\"allowed\":[{\"relation\":\"membership\",\"type\":\"group\"},{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"user\",\"relations\":[{\"allowed\":[],\"expr\":{\"op\":\"computed\",\"relation\":\"special_user_mapping\"},\"name\":\"special_user\"},{\"allowed\":[{\"type\":\"special_user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"special_user_mapping\"}]}]}",
+    "canon_back": "{\"conditions\":[],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"group\",\"relations\":[{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"member\"},{\"allowed\":[],\"expr\":{\"args\":[{\"op\":\"arrow\",\"relation\":\"special_user\",\"tupleset\":\"member\"},{\"op\":\"computed\",\"relation\":\"member\"}],\"op\":\"union\"},\"name\":\"membership\"}]},{\"name\":\"special_user\",\"relations\":[]},{\"name\":\"system\",\"relations\":[{\"allowed\":[],\"expr\":{\"args\":[{\"op\":\"arrow\",\"relation\":\"special_user\",\"tupleset\":\"viewer\"},{\"op\":\"computed\",\"relation\":\"viewer\"}],\"op\":\"union\"},\"name\":\"view\"},{\"allowed\":[{\"relation\":\"membership\",\"type\":\"group\"},{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"user\",\"relations\":[{\"allowed\":[],\"expr\":{\"op\":\"computed\",\"relation\":\"special_user_mapping\"},\"name\":\"special_user\"},{\"allowed\":[{\"type\":\"special_user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"special_user_mapping\"}]}]}",
+    "pass": false,
+    "failure_reason": "parser round trip equal, but the engine rejected the model: Code(2056): the relation type 'group#membership' on 'viewer' in object type 'system' is not valid"
+   },
+   {
+    "engine": "spicedb",
+    "emitted": "definition special_user {\n}\n\ndefinition user {\n  relation special_user_mapping: special_user\n  permission special_user = special_user_mapping\n}\n\ndefinition group {\n  relation member: user\n  permission membership = member + member->special_user\n}\n\ndefinition system {\n  relation viewer: user | group#membership\n  permission view = viewer + viewer->special_user\n}\n\n",
+    "engine_accepts": true,
+    "strict_equal": true,
+    "normalised_equal": true,
+    "canon_in": "{\"conditions\":[],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"group\",\"relations\":[{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"member\"},{\"allowed\":[],\"expr\":{\"args\":[{\"op\":\"arrow\",\"relation\":\"special_user\",\"tupleset\":\"member\"},{\"op\":\"computed\",\"relation\":\"member\"}],\"op\":\"union\"},\"name\":\"membership\"}]},{\"name\":\"special_user\",\"relations\":[]},{\"name\":\"system\",\"relations\":[{\"allowed\":[],\"expr\":{\"args\":[{\"op\":\"arrow\",\"relation\":\"special_user\",\"tupleset\":\"viewer\"},{\"op\":\"computed\",\"relation\":\"viewer\"}],\"op\":\"union\"},\"name\":\"view\"},{\"allowed\":[{\"relation\":\"membership\",\"type\":\"group\"},{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"user\",\"relations\":[{\"allowed\":[],\"expr\":{\"op\":\"computed\",\"relation\":\"special_user_mapping\"},\"name\":\"special_user\"},{\"allowed\":[{\"type\":\"special_user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"special_user_mapping\"}]}]}",
+    "canon_back": "{\"conditions\":[],\"ir_version\":\"zl-ir/2\",\"types\":[{\"name\":\"group\",\"relations\":[{\"allowed\":[{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"member\"},{\"allowed\":[],\"expr\":{\"args\":[{\"op\":\"arrow\",\"relation\":\"special_user\",\"tupleset\":\"member\"},{\"op\":\"computed\",\"relation\":\"member\"}],\"op\":\"union\"},\"name\":\"membership\"}]},{\"name\":\"special_user\",\"relations\":[]},{\"name\":\"system\",\"relations\":[{\"allowed\":[],\"expr\":{\"args\":[{\"op\":\"arrow\",\"relation\":\"special_user\",\"tupleset\":\"viewer\"},{\"op\":\"computed\",\"relation\":\"viewer\"}],\"op\":\"union\"},\"name\":\"view\"},{\"allowed\":[{\"relation\":\"membership\",\"type\":\"group\"},{\"type\":\"user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"viewer\"}]},{\"name\":\"user\",\"relations\":[{\"allowed\":[],\"expr\":{\"op\":\"computed\",\"relation\":\"special_user_mapping\"},\"name\":\"special_user\"},{\"allowed\":[{\"type\":\"special_user\"}],\"expr\":{\"op\":\"this\"},\"name\":\"special_user_mapping\"}]}]}",
+    "pass": true
+   }
+  ]
+ }
+]
