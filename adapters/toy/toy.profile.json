@@ -1,0 +1,258 @@
+{
+ "profile_version": "zl-profile/3",
+ "engine": "toy",
+ "version_range": ">=0.0.0",
+ "pinned_commit": "de9924882e15076736120fd6752f67da68b7b0a7",
+ "features": {
+  "this": {
+   "level": "supported"
+  },
+  "computed": {
+   "level": "supported"
+  },
+  "arrow": {
+   "level": "supported"
+  },
+  "union": {
+   "level": "supported"
+  },
+  "intersect": {
+   "level": "supported"
+  },
+  "exclude": {
+   "level": "supported"
+  },
+  "userset_restriction": {
+   "level": "supported"
+  },
+  "wildcard": {
+   "level": "supported"
+  },
+  "conditions": {
+   "level": "supported",
+   "note": "CEL subset of the IR. An unbound parameter is COND; a context value of the wrong type answers CONDITION_EVAL.",
+   "evidence": [
+    "adapters/toy/condition.go@de9924882e15076736120fd6752f67da68b7b0a7"
+   ]
+  },
+  "conditioned_wildcard": {
+   "level": "supported"
+  },
+  "contextual_tuples": {
+   "level": "supported"
+  },
+  "cycles": {
+   "level": "supported",
+   "note": "Positive data cycles are least fixpoints. A cycle through an exclusion (non-stratified data) answers NEGATION_CYCLE.",
+   "evidence": [
+    "adapters/toy/resolve.go@de9924882e15076736120fd6752f67da68b7b0a7"
+   ]
+  },
+  "batch_check": {
+   "level": "supported"
+  },
+  "list_objects": {
+   "level": "supported"
+  },
+  "list_subjects": {
+   "level": "supported"
+  },
+  "expand": {
+   "level": "supported"
+  },
+  "streaming_list": {
+   "level": "supported"
+  },
+  "pagination": {
+   "level": "supported"
+  },
+  "revision_tokens": {
+   "level": "supported"
+  },
+  "nil": {
+   "level": "supported"
+  },
+  "wildcard_query_subject": {
+   "level": "supported"
+  },
+  "arrow_tupleset_userset": {
+   "level": "supported"
+  },
+  "arrow_target_partial": {
+   "level": "supported"
+  },
+  "unbound_condition_param": {
+   "level": "supported",
+   "note": "cond",
+   "evidence": [
+    "adapters/toy/condition.go@de9924882e15076736120fd6752f67da68b7b0a7"
+   ]
+  },
+  "duplicate_tuple_write": {
+   "level": "relaxed",
+   "note": "last",
+   "evidence": [
+    "adapters/toy/store.go@de9924882e15076736120fd6752f67da68b7b0a7"
+   ]
+  },
+  "reflexive_userset": {
+   "level": "unsupported",
+   "note": "check(o#r, r, o) is DENY unless a tuple says otherwise, as in the reference",
+   "evidence": [
+    "adapters/toy/reader.go@de9924882e15076736120fd6752f67da68b7b0a7"
+   ]
+  }
+ },
+ "relaxations": [],
+ "axes": [
+  {
+   "id": "cache.enabled",
+   "values": [
+    false,
+    true
+   ],
+   "default": false,
+   "equivalence_class": "cache",
+   "preserving": "preserving",
+   "inproc_settable": true,
+   "evidence": [
+    "adapters/toy/cache.go@de9924882e15076736120fd6752f67da68b7b0a7"
+   ],
+   "verified_by": "the seeded-fault engine no-fault agreement test (bench/seeded_faults/evidence/no_fault_agreement.json)"
+  },
+  {
+   "id": "planner.strategy",
+   "values": [
+    "auto",
+    "A",
+    "B"
+   ],
+   "default": "auto",
+   "equivalence_class": "planner",
+   "preserving": "preserving",
+   "inproc_settable": true,
+   "evidence": [
+    "adapters/toy/planner.go@de9924882e15076736120fd6752f67da68b7b0a7",
+    "adapters/toy/topdown.go@de9924882e15076736120fd6752f67da68b7b0a7",
+    "adapters/toy/fixpoint.go@de9924882e15076736120fd6752f67da68b7b0a7"
+   ],
+   "verified_by": "the seeded-fault engine no-fault agreement test (bench/seeded_faults/evidence/no_fault_agreement.json)"
+  },
+  {
+   "id": "batch.dedupe",
+   "values": [
+    false,
+    true
+   ],
+   "default": true,
+   "equivalence_class": "batch",
+   "preserving": "preserving",
+   "inproc_settable": true,
+   "evidence": [
+    "adapters/toy/batch.go@de9924882e15076736120fd6752f67da68b7b0a7"
+   ],
+   "verified_by": "the seeded-fault engine no-fault agreement test (bench/seeded_faults/evidence/no_fault_agreement.json)"
+  },
+  {
+   "id": "list.page_size",
+   "values": [
+    1,
+    2,
+    100
+   ],
+   "default": 100,
+   "equivalence_class": "list",
+   "preserving": "preserving",
+   "inproc_settable": true,
+   "evidence": [
+    "adapters/toy/listobjects.go@de9924882e15076736120fd6752f67da68b7b0a7"
+   ],
+   "verified_by": "the seeded-fault engine no-fault agreement test (bench/seeded_faults/evidence/no_fault_agreement.json)"
+  },
+  {
+   "id": "list.streaming",
+   "values": [
+    false,
+    true
+   ],
+   "default": false,
+   "equivalence_class": "list",
+   "preserving": "preserving",
+   "inproc_settable": true,
+   "evidence": [
+    "adapters/toy/listobjects.go@de9924882e15076736120fd6752f67da68b7b0a7"
+   ],
+   "verified_by": "the seeded-fault engine no-fault agreement test (bench/seeded_faults/evidence/no_fault_agreement.json)"
+  },
+  {
+   "id": "resolve_limit",
+   "values": [
+    25,
+    100
+   ],
+   "default": 25,
+   "equivalence_class": "limits",
+   "preserving": "preserving_modulo_errors",
+   "inproc_settable": true,
+   "evidence": [
+    "adapters/toy/resolve.go@de9924882e15076736120fd6752f67da68b7b0a7"
+   ],
+   "verified_by": "the seeded-fault engine no-fault agreement test (bench/seeded_faults/evidence/no_fault_agreement.json)"
+  }
+ ],
+ "consistency_modes": [
+  {
+   "mode": "minimize_latency",
+   "promise": "may_be_stale",
+   "evidence": [
+    "adapters/toy/engine.go@de9924882e15076736120fd6752f67da68b7b0a7"
+   ]
+  },
+  {
+   "mode": "at_least_as_fresh",
+   "promise": "read_your_writes_at_token",
+   "evidence": [
+    "adapters/toy/engine.go@de9924882e15076736120fd6752f67da68b7b0a7"
+   ]
+  },
+  {
+   "mode": "at_exact_snapshot",
+   "promise": "exact_snapshot",
+   "evidence": [
+    "adapters/toy/engine.go@de9924882e15076736120fd6752f67da68b7b0a7"
+   ]
+  },
+  {
+   "mode": "fully_consistent",
+   "promise": "linearizable_reads",
+   "evidence": [
+    "adapters/toy/engine.go@de9924882e15076736120fd6752f67da68b7b0a7"
+   ]
+  }
+ ],
+ "limits": {
+  "max_resolution_depth": 25
+ },
+ "error_map": [
+  {
+   "engine_code": "DEPTH",
+   "class": "resource_exhausted"
+  },
+  {
+   "engine_code": "NEGATION_CYCLE",
+   "class": "unsupported_feature"
+  },
+  {
+   "engine_code": "CONDITION_EVAL",
+   "class": "invalid_input"
+  },
+  {
+   "engine_code": "INVALID_QUERY",
+   "class": "invalid_input"
+  },
+  {
+   "engine_code": "INVALID_TOKEN",
+   "class": "invalid_input"
+  }
+ ]
+}
