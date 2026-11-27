@@ -1,0 +1,31 @@
+{
+  "run_mode": "dev",
+  "units_admitted": 2500,
+  "units_not_stratified": 1875,
+  "seed_range": [
+    1,
+    4375
+  ],
+  "units_extended_tier": 437,
+  "units_with_conditions": 1202,
+  "configs": 144,
+  "repeats_per_query": 3,
+  "configs_per_unit": 144,
+  "queries_by_kind": {
+    "batch_check": 3585,
+    "check": 10724,
+    "expand": 3498,
+    "list_objects": 3626,
+    "list_subjects": 3567
+  },
+  "reference_point_verdicts": {
+    "ALLOW": 10132,
+    "COND": 979,
+    "DENY": 12978
+  },
+  "comparisons": 10800000,
+  "disagreements": 0,
+  "not_stratified_cross_config_comparisons": 8100000,
+  "not_stratified_cross_config_differences": 0,
+  "not_stratified_negation_cycle_answers": 178848
+}

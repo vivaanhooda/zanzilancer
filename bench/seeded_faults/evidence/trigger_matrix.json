@@ -1,0 +1,409 @@
+{
+  "derived_from_bug": true,
+  "faults": 30,
+  "rows": [
+    {
+      "number": "SF-01",
+      "id": "cache_key_omits_context",
+      "fault_off": "DENY",
+      "fault_on": "ALLOW",
+      "axes_sensitive": [
+        "cache.enabled"
+      ],
+      "repeat_unstable": false,
+      "expected_families": [
+        "O2",
+        "O3"
+      ]
+    },
+    {
+      "number": "SF-02",
+      "id": "cache_key_narrows_context",
+      "fault_off": "ALLOW",
+      "fault_on": "DENY",
+      "axes_sensitive": [
+        "cache.enabled"
+      ],
+      "repeat_unstable": false,
+      "expected_families": [
+        "O2",
+        "O3"
+      ]
+    },
+    {
+      "number": "SF-03",
+      "id": "cache_key_delimiter_collision",
+      "fault_off": "ALLOW",
+      "fault_on": "COND",
+      "axes_sensitive": [
+        "cache.enabled"
+      ],
+      "repeat_unstable": false,
+      "expected_families": [
+        "O2",
+        "O3"
+      ]
+    },
+    {
+      "number": "SF-04",
+      "id": "cache_partial_cycle_result",
+      "fault_off": "ALLOW",
+      "fault_on": "DENY",
+      "axes_sensitive": [
+        "cache.enabled",
+        "planner.strategy"
+      ],
+      "repeat_unstable": false,
+      "expected_families": [
+        "O1",
+        "O2",
+        "O3"
+      ]
+    },
+    {
+      "number": "SF-05",
+      "id": "cache_key_omits_contextual_condition",
+      "fault_off": "DENY",
+      "fault_on": "ALLOW",
+      "axes_sensitive": [
+        "cache.enabled"
+      ],
+      "repeat_unstable": false,
+      "expected_families": [
+        "O2",
+        "O3"
+      ]
+    },
+    {
+      "number": "SF-06",
+      "id": "cache_key_list_structure_lost",
+      "fault_off": "ALLOW",
+      "fault_on": "DENY",
+      "axes_sensitive": [
+        "cache.enabled"
+      ],
+      "repeat_unstable": false,
+      "expected_families": [
+        "O2",
+        "O3"
+      ]
+    },
+    {
+      "number": "SF-07",
+      "id": "cache_key_omits_revision",
+      "fault_off": "DENY",
+      "fault_on": "ALLOW",
+      "axes_sensitive": [
+        "cache.enabled"
+      ],
+      "repeat_unstable": false,
+      "expected_families": [
+        "O1",
+        "O2",
+        "O5"
+      ]
+    },
+    {
+      "number": "SF-08",
+      "id": "cache_key_drops_subject_relation",
+      "fault_off": "DENY",
+      "fault_on": "ALLOW",
+      "axes_sensitive": [
+        "cache.enabled"
+      ],
+      "repeat_unstable": false,
+      "expected_families": [
+        "O1",
+        "O2",
+        "O3"
+      ]
+    },
+    {
+      "number": "SF-09",
+      "id": "contextual_restriction_ignored",
+      "fault_off": "DENY",
+      "fault_on": "ALLOW",
+      "axes_sensitive": [],
+      "repeat_unstable": false,
+      "expected_families": [
+        "O1",
+        "O3"
+      ]
+    },
+    {
+      "number": "SF-10",
+      "id": "unconditioned_wildcard_honoured",
+      "fault_off": "DENY",
+      "fault_on": "ALLOW",
+      "axes_sensitive": [],
+      "repeat_unstable": false,
+      "expected_families": [
+        "O3"
+      ]
+    },
+    {
+      "number": "SF-11",
+      "id": "case_insensitive_subject_id",
+      "fault_off": "DENY",
+      "fault_on": "ALLOW",
+      "axes_sensitive": [],
+      "repeat_unstable": false,
+      "expected_families": [
+        "O1",
+        "O3"
+      ]
+    },
+    {
+      "number": "SF-12",
+      "id": "wildcard_matches_userset_subject",
+      "fault_off": "DENY",
+      "fault_on": "ALLOW",
+      "axes_sensitive": [],
+      "repeat_unstable": false,
+      "expected_families": [
+        "O1",
+        "O3"
+      ]
+    },
+    {
+      "number": "SF-13",
+      "id": "reverse_index_ignores_delete",
+      "fault_off": "",
+      "fault_on": "1",
+      "axes_sensitive": [],
+      "repeat_unstable": false,
+      "expected_families": [
+        "O1",
+        "O3",
+        "O5"
+      ]
+    },
+    {
+      "number": "SF-14",
+      "id": "subtract_cycle_is_empty",
+      "fault_off": "DENY",
+      "fault_on": "ALLOW",
+      "axes_sensitive": [
+        "planner.strategy"
+      ],
+      "repeat_unstable": false,
+      "expected_families": [
+        "O1",
+        "O2"
+      ]
+    },
+    {
+      "number": "SF-15",
+      "id": "subtract_depth_error_is_empty",
+      "fault_off": "error:resource_exhausted",
+      "fault_on": "ALLOW",
+      "axes_sensitive": [
+        "resolve_limit"
+      ],
+      "repeat_unstable": false,
+      "expected_families": [
+        "O1",
+        "O2",
+        "O4"
+      ]
+    },
+    {
+      "number": "SF-16",
+      "id": "caveated_arrow_branch_lost",
+      "fault_off": "ALLOW",
+      "fault_on": "DENY",
+      "axes_sensitive": [
+        "planner.strategy"
+      ],
+      "repeat_unstable": false,
+      "expected_families": [
+        "O2"
+      ]
+    },
+    {
+      "number": "SF-17",
+      "id": "strategy_b_inlines_exclusion_base",
+      "fault_off": "DENY",
+      "fault_on": "ALLOW",
+      "axes_sensitive": [
+        "planner.strategy"
+      ],
+      "repeat_unstable": false,
+      "expected_families": [
+        "O1",
+        "O2"
+      ]
+    },
+    {
+      "number": "SF-18",
+      "id": "strategy_b_single_pass",
+      "fault_off": "ALLOW",
+      "fault_on": "DENY",
+      "axes_sensitive": [
+        "planner.strategy"
+      ],
+      "repeat_unstable": false,
+      "expected_families": [
+        "O1",
+        "O2"
+      ]
+    },
+    {
+      "number": "SF-19",
+      "id": "planner_shape_key_omits_type",
+      "fault_off": "ALLOW",
+      "fault_on": "DENY",
+      "axes_sensitive": [
+        "planner.strategy"
+      ],
+      "repeat_unstable": false,
+      "expected_families": [
+        "O1",
+        "O2"
+      ]
+    },
+    {
+      "number": "SF-20",
+      "id": "batch_drops_item_context",
+      "fault_off": "ALLOW",
+      "fault_on": "COND",
+      "axes_sensitive": [],
+      "repeat_unstable": false,
+      "expected_families": [
+        "O3"
+      ]
+    },
+    {
+      "number": "SF-21",
+      "id": "batch_dedupe_list_collision",
+      "fault_off": "ALLOW",
+      "fault_on": "DENY",
+      "axes_sensitive": [
+        "batch.dedupe"
+      ],
+      "repeat_unstable": false,
+      "expected_families": [
+        "O2",
+        "O3"
+      ]
+    },
+    {
+      "number": "SF-22",
+      "id": "batch_dedupe_misaligned_fanout",
+      "fault_off": "ALLOW",
+      "fault_on": "DENY",
+      "axes_sensitive": [
+        "batch.dedupe"
+      ],
+      "repeat_unstable": false,
+      "expected_families": [
+        "O1",
+        "O2",
+        "O3"
+      ]
+    },
+    {
+      "number": "SF-23",
+      "id": "list_objects_first_entrypoint_only",
+      "fault_off": "1,2",
+      "fault_on": "1",
+      "axes_sensitive": [],
+      "repeat_unstable": false,
+      "expected_families": [
+        "O1",
+        "O3",
+        "O4"
+      ]
+    },
+    {
+      "number": "SF-24",
+      "id": "list_objects_intersection_unverified",
+      "fault_off": "",
+      "fault_on": "1",
+      "axes_sensitive": [],
+      "repeat_unstable": false,
+      "expected_families": [
+        "O1",
+        "O3"
+      ]
+    },
+    {
+      "number": "SF-25",
+      "id": "list_objects_stream_fail_open",
+      "fault_off": "error:resource_exhausted",
+      "fault_on": "1",
+      "axes_sensitive": [
+        "resolve_limit"
+      ],
+      "repeat_unstable": false,
+      "expected_families": [
+        "O1",
+        "O2",
+        "O3"
+      ]
+    },
+    {
+      "number": "SF-26",
+      "id": "list_objects_page_boundary_drop",
+      "fault_off": "1,2,3",
+      "fault_on": "1,3",
+      "axes_sensitive": [
+        "list.page_size",
+        "list.streaming"
+      ],
+      "repeat_unstable": false,
+      "expected_families": [
+        "O1",
+        "O2",
+        "O3"
+      ]
+    },
+    {
+      "number": "SF-27",
+      "id": "list_subjects_wildcard_exclusion_lost",
+      "fault_off": "*",
+      "fault_on": "*,bo",
+      "axes_sensitive": [],
+      "repeat_unstable": false,
+      "expected_families": [
+        "O1",
+        "O3"
+      ]
+    },
+    {
+      "number": "SF-28",
+      "id": "list_subjects_visited_key_omits_object",
+      "fault_off": "al,bo",
+      "fault_on": "al",
+      "axes_sensitive": [],
+      "repeat_unstable": false,
+      "expected_families": [
+        "O1",
+        "O3"
+      ]
+    },
+    {
+      "number": "SF-29",
+      "id": "revision_token_ignored",
+      "fault_off": "ALLOW",
+      "fault_on": "DENY",
+      "axes_sensitive": [],
+      "repeat_unstable": false,
+      "expected_families": [
+        "O5"
+      ]
+    },
+    {
+      "number": "SF-30",
+      "id": "exact_snapshot_reads_head",
+      "fault_off": "ALLOW",
+      "fault_on": "DENY",
+      "axes_sensitive": [],
+      "repeat_unstable": false,
+      "expected_families": [
+        "O5"
+      ]
+    }
+  ],
+  "run_mode": "validation"
+}
