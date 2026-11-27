@@ -1,0 +1,123 @@
+{
+  "unit_version": "zl-unit/3",
+  "unit_id": "u_86c230542613a206",
+  "seed": 0,
+  "module": {
+    "ir_version": "zl-ir/3",
+    "types": [
+      {
+        "name": "user",
+        "relations": []
+      },
+      {
+        "name": "doc",
+        "relations": [
+          {
+            "name": "parent",
+            "allowed": [
+              {
+                "type": "doc"
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          },
+          {
+            "name": "viewer",
+            "allowed": [
+              {
+                "type": "user"
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          },
+          {
+            "name": "view",
+            "allowed": [],
+            "expr": {
+              "op": "union",
+              "args": [
+                {
+                  "op": "computed",
+                  "relation": "viewer"
+                },
+                {
+                  "op": "arrow",
+                  "relation": "viewer",
+                  "tupleset": "parent"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "conditions": []
+  },
+  "tuples": [
+    {
+      "object": {
+        "type": "doc",
+        "id": "1"
+      },
+      "relation": "viewer",
+      "subject": {
+        "type": "user",
+        "id": "al"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "doc",
+        "id": "2"
+      },
+      "relation": "parent",
+      "subject": {
+        "type": "doc",
+        "id": "1"
+      },
+      "origin": "handwritten"
+    }
+  ],
+  "opseq": [],
+  "queries": [
+    {
+      "kind": "list_objects",
+      "subject": {
+        "type": "user",
+        "id": "al"
+      },
+      "relation": "view",
+      "object_type": "doc"
+    }
+  ],
+  "admitted_stratified": true,
+  "provenance": {
+    "generator": "seeded_fault_probe",
+    "generator_rules": [
+      "list_objects_first_entrypoint_only"
+    ],
+    "shape_vector": {
+      "operators": {
+        "arrow": 1,
+        "computed": 1,
+        "this": 2,
+        "union": 1
+      },
+      "max_depth": 2,
+      "recursion": "none",
+      "wildcard": "none",
+      "condition": "none",
+      "fanout": "f1",
+      "query_class": [
+        "enumerate"
+      ]
+    },
+    "derived_from_bug": true
+  },
+  "ir_tier": "portable"
+}

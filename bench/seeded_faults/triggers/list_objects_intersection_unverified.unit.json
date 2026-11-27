@@ -1,0 +1,109 @@
+{
+  "unit_version": "zl-unit/3",
+  "unit_id": "u_203d9636ff2b3f48",
+  "seed": 0,
+  "module": {
+    "ir_version": "zl-ir/3",
+    "types": [
+      {
+        "name": "user",
+        "relations": []
+      },
+      {
+        "name": "doc",
+        "relations": [
+          {
+            "name": "a",
+            "allowed": [
+              {
+                "type": "user"
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          },
+          {
+            "name": "b",
+            "allowed": [
+              {
+                "type": "user"
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          },
+          {
+            "name": "viewer",
+            "allowed": [],
+            "expr": {
+              "op": "intersect",
+              "args": [
+                {
+                  "op": "computed",
+                  "relation": "a"
+                },
+                {
+                  "op": "computed",
+                  "relation": "b"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "conditions": []
+  },
+  "tuples": [
+    {
+      "object": {
+        "type": "doc",
+        "id": "1"
+      },
+      "relation": "a",
+      "subject": {
+        "type": "user",
+        "id": "al"
+      },
+      "origin": "handwritten"
+    }
+  ],
+  "opseq": [],
+  "queries": [
+    {
+      "kind": "list_objects",
+      "subject": {
+        "type": "user",
+        "id": "al"
+      },
+      "relation": "viewer",
+      "object_type": "doc"
+    }
+  ],
+  "admitted_stratified": true,
+  "provenance": {
+    "generator": "seeded_fault_probe",
+    "generator_rules": [
+      "list_objects_intersection_unverified"
+    ],
+    "shape_vector": {
+      "operators": {
+        "computed": 2,
+        "intersect": 1,
+        "this": 2
+      },
+      "max_depth": 2,
+      "recursion": "none",
+      "wildcard": "none",
+      "condition": "none",
+      "fanout": "f1",
+      "query_class": [
+        "enumerate"
+      ]
+    },
+    "derived_from_bug": true
+  },
+  "ir_tier": "portable"
+}

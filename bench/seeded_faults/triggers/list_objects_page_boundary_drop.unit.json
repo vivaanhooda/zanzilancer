@@ -1,0 +1,123 @@
+{
+  "unit_version": "zl-unit/3",
+  "unit_id": "u_d561aa416affe24b",
+  "seed": 0,
+  "module": {
+    "ir_version": "zl-ir/3",
+    "types": [
+      {
+        "name": "user",
+        "relations": []
+      },
+      {
+        "name": "group",
+        "relations": [
+          {
+            "name": "member",
+            "allowed": [
+              {
+                "type": "user"
+              },
+              {
+                "type": "group",
+                "relation": "member"
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          }
+        ]
+      },
+      {
+        "name": "doc",
+        "relations": [
+          {
+            "name": "viewer",
+            "allowed": [
+              {
+                "type": "user"
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          }
+        ]
+      }
+    ],
+    "conditions": []
+  },
+  "tuples": [
+    {
+      "object": {
+        "type": "doc",
+        "id": "1"
+      },
+      "relation": "viewer",
+      "subject": {
+        "type": "user",
+        "id": "al"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "doc",
+        "id": "2"
+      },
+      "relation": "viewer",
+      "subject": {
+        "type": "user",
+        "id": "al"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "doc",
+        "id": "3"
+      },
+      "relation": "viewer",
+      "subject": {
+        "type": "user",
+        "id": "al"
+      },
+      "origin": "handwritten"
+    }
+  ],
+  "opseq": [],
+  "queries": [
+    {
+      "kind": "list_objects",
+      "subject": {
+        "type": "user",
+        "id": "al"
+      },
+      "relation": "viewer",
+      "object_type": "doc"
+    }
+  ],
+  "admitted_stratified": true,
+  "provenance": {
+    "generator": "seeded_fault_probe",
+    "generator_rules": [
+      "list_objects_page_boundary_drop"
+    ],
+    "shape_vector": {
+      "operators": {
+        "this": 2
+      },
+      "max_depth": 1,
+      "recursion": "self_userset",
+      "wildcard": "none",
+      "condition": "none",
+      "fanout": "f1",
+      "query_class": [
+        "enumerate"
+      ]
+    },
+    "derived_from_bug": true
+  },
+  "ir_tier": "portable"
+}

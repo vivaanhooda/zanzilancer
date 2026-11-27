@@ -1,0 +1,186 @@
+{
+  "unit_version": "zl-unit/3",
+  "unit_id": "u_bc320e81a9218a7d",
+  "seed": 0,
+  "module": {
+    "ir_version": "zl-ir/3",
+    "types": [
+      {
+        "name": "user",
+        "relations": []
+      },
+      {
+        "name": "group",
+        "relations": [
+          {
+            "name": "member",
+            "allowed": [
+              {
+                "type": "user"
+              },
+              {
+                "type": "group",
+                "relation": "member"
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          }
+        ]
+      },
+      {
+        "name": "doc",
+        "relations": [
+          {
+            "name": "staff",
+            "allowed": [
+              {
+                "type": "group",
+                "relation": "member"
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          },
+          {
+            "name": "cleared",
+            "allowed": [
+              {
+                "type": "group",
+                "relation": "member"
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          },
+          {
+            "name": "viewer",
+            "allowed": [],
+            "expr": {
+              "op": "intersect",
+              "args": [
+                {
+                  "op": "computed",
+                  "relation": "staff"
+                },
+                {
+                  "op": "computed",
+                  "relation": "cleared"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "conditions": []
+  },
+  "tuples": [
+    {
+      "object": {
+        "type": "doc",
+        "id": "1"
+      },
+      "relation": "staff",
+      "subject": {
+        "type": "group",
+        "id": "g1",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "doc",
+        "id": "1"
+      },
+      "relation": "cleared",
+      "subject": {
+        "type": "group",
+        "id": "g2",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g1"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "user",
+        "id": "al"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g1"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g2",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g2"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g1",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    }
+  ],
+  "opseq": [],
+  "queries": [
+    {
+      "kind": "check",
+      "subject": {
+        "type": "user",
+        "id": "al"
+      },
+      "relation": "viewer",
+      "object": {
+        "type": "doc",
+        "id": "1"
+      }
+    }
+  ],
+  "admitted_stratified": true,
+  "provenance": {
+    "generator": "seeded_fault_probe",
+    "generator_rules": [
+      "strategy_b_single_pass"
+    ],
+    "shape_vector": {
+      "operators": {
+        "computed": 2,
+        "intersect": 1,
+        "this": 3
+      },
+      "max_depth": 2,
+      "recursion": "self_userset",
+      "wildcard": "none",
+      "condition": "none",
+      "fanout": "f1",
+      "query_class": [
+        "point"
+      ]
+    },
+    "derived_from_bug": true
+  },
+  "ir_tier": "portable"
+}

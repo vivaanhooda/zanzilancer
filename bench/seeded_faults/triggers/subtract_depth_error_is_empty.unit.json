@@ -1,0 +1,525 @@
+{
+  "unit_version": "zl-unit/3",
+  "unit_id": "u_6e2a8046d906fed3",
+  "seed": 0,
+  "module": {
+    "ir_version": "zl-ir/3",
+    "types": [
+      {
+        "name": "user",
+        "relations": []
+      },
+      {
+        "name": "group",
+        "relations": [
+          {
+            "name": "member",
+            "allowed": [
+              {
+                "type": "user"
+              },
+              {
+                "type": "group",
+                "relation": "member"
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          }
+        ]
+      },
+      {
+        "name": "doc",
+        "relations": [
+          {
+            "name": "blocked",
+            "allowed": [
+              {
+                "type": "group",
+                "relation": "member"
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          },
+          {
+            "name": "viewer",
+            "allowed": [
+              {
+                "type": "user"
+              }
+            ],
+            "expr": {
+              "op": "exclude",
+              "base": {
+                "op": "this"
+              },
+              "subtract": {
+                "op": "computed",
+                "relation": "blocked"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "conditions": []
+  },
+  "tuples": [
+    {
+      "object": {
+        "type": "group",
+        "id": "g0"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g1",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g1"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g2",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g2"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g3",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g3"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g4",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g4"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g5",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g5"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g6",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g6"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g7",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g7"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g8",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g8"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g9",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g9"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g10",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g10"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g11",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g11"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g12",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g12"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g13",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g13"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g14",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g14"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g15",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g15"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g16",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g16"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g17",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g17"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g18",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g18"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g19",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g19"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g20",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g20"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g21",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g21"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g22",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g22"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g23",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g23"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g24",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g24"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g25",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g25"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g26",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g26"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g27",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g27"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g28",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g28"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g29",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g29"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "user",
+        "id": "al"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "doc",
+        "id": "1"
+      },
+      "relation": "viewer",
+      "subject": {
+        "type": "user",
+        "id": "al"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "doc",
+        "id": "1"
+      },
+      "relation": "blocked",
+      "subject": {
+        "type": "group",
+        "id": "g0",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    }
+  ],
+  "opseq": [],
+  "queries": [
+    {
+      "kind": "check",
+      "subject": {
+        "type": "user",
+        "id": "al"
+      },
+      "relation": "viewer",
+      "object": {
+        "type": "doc",
+        "id": "1"
+      }
+    }
+  ],
+  "admitted_stratified": true,
+  "provenance": {
+    "generator": "seeded_fault_probe",
+    "generator_rules": [
+      "subtract_depth_error_is_empty"
+    ],
+    "shape_vector": {
+      "operators": {
+        "computed": 1,
+        "exclude": 1,
+        "this": 3
+      },
+      "max_depth": 2,
+      "recursion": "self_userset",
+      "wildcard": "none",
+      "condition": "none",
+      "fanout": "f1",
+      "query_class": [
+        "point"
+      ]
+    },
+    "derived_from_bug": true
+  },
+  "ir_tier": "portable"
+}

@@ -1,0 +1,128 @@
+{
+  "unit_version": "zl-unit/3",
+  "unit_id": "u_a665a165d1a5ebc1",
+  "seed": 0,
+  "module": {
+    "ir_version": "zl-ir/3",
+    "types": [
+      {
+        "name": "user",
+        "relations": []
+      },
+      {
+        "name": "group",
+        "relations": [
+          {
+            "name": "member",
+            "allowed": [
+              {
+                "type": "user"
+              },
+              {
+                "type": "group",
+                "relation": "member"
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          }
+        ]
+      },
+      {
+        "name": "doc",
+        "relations": [
+          {
+            "name": "viewer",
+            "allowed": [
+              {
+                "type": "user"
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          }
+        ]
+      }
+    ],
+    "conditions": []
+  },
+  "tuples": [],
+  "opseq": [
+    {
+      "op": "write",
+      "tuples": [
+        {
+          "object": {
+            "type": "doc",
+            "id": "1"
+          },
+          "relation": "viewer",
+          "subject": {
+            "type": "user",
+            "id": "al"
+          },
+          "origin": "handwritten"
+        }
+      ]
+    },
+    {
+      "op": "delete",
+      "tuples": [
+        {
+          "object": {
+            "type": "doc",
+            "id": "1"
+          },
+          "relation": "viewer",
+          "subject": {
+            "type": "user",
+            "id": "al"
+          },
+          "origin": "handwritten"
+        }
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "kind": "check",
+      "subject": {
+        "type": "user",
+        "id": "al"
+      },
+      "relation": "viewer",
+      "object": {
+        "type": "doc",
+        "id": "1"
+      },
+      "consistency": {
+        "mode": "at_exact_snapshot",
+        "token_ref": "op:0"
+      }
+    }
+  ],
+  "admitted_stratified": true,
+  "provenance": {
+    "generator": "seeded_fault_probe",
+    "generator_rules": [
+      "exact_snapshot_reads_head"
+    ],
+    "shape_vector": {
+      "operators": {
+        "this": 2
+      },
+      "max_depth": 1,
+      "recursion": "self_userset",
+      "wildcard": "none",
+      "condition": "none",
+      "fanout": "f1",
+      "query_class": [
+        "point"
+      ]
+    },
+    "derived_from_bug": true
+  },
+  "ir_tier": "portable"
+}

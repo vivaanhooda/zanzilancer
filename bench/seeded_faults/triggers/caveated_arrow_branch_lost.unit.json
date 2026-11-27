@@ -1,0 +1,179 @@
+{
+  "unit_version": "zl-unit/3",
+  "unit_id": "u_778e8a05204d6718",
+  "seed": 0,
+  "module": {
+    "ir_version": "zl-ir/3",
+    "types": [
+      {
+        "name": "user",
+        "relations": []
+      },
+      {
+        "name": "folder",
+        "relations": [
+          {
+            "name": "viewer",
+            "allowed": [
+              {
+                "type": "user"
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          }
+        ]
+      },
+      {
+        "name": "doc",
+        "relations": [
+          {
+            "name": "owner",
+            "allowed": [
+              {
+                "type": "folder",
+                "condition": "is_ok"
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          },
+          {
+            "name": "viewer",
+            "allowed": [],
+            "expr": {
+              "op": "arrow",
+              "relation": "viewer",
+              "tupleset": "owner"
+            }
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "name": "is_ok",
+        "params": [
+          {
+            "name": "x",
+            "type": "string"
+          }
+        ],
+        "body": {
+          "op": "==",
+          "args": [
+            {
+              "param": "x"
+            },
+            {
+              "lit": "ok",
+              "kind": "string"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "tuples": [
+    {
+      "object": {
+        "type": "doc",
+        "id": "1"
+      },
+      "relation": "owner",
+      "subject": {
+        "type": "folder",
+        "id": "f1"
+      },
+      "condition": {
+        "name": "is_ok",
+        "context": {
+          "x": "no"
+        }
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "doc",
+        "id": "1"
+      },
+      "relation": "owner",
+      "subject": {
+        "type": "folder",
+        "id": "f2"
+      },
+      "condition": {
+        "name": "is_ok",
+        "context": {
+          "x": "ok"
+        }
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "folder",
+        "id": "f1"
+      },
+      "relation": "viewer",
+      "subject": {
+        "type": "user",
+        "id": "al"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "folder",
+        "id": "f2"
+      },
+      "relation": "viewer",
+      "subject": {
+        "type": "user",
+        "id": "al"
+      },
+      "origin": "handwritten"
+    }
+  ],
+  "opseq": [],
+  "queries": [
+    {
+      "kind": "check",
+      "subject": {
+        "type": "user",
+        "id": "al"
+      },
+      "relation": "viewer",
+      "object": {
+        "type": "doc",
+        "id": "1"
+      }
+    }
+  ],
+  "admitted_stratified": true,
+  "provenance": {
+    "generator": "seeded_fault_probe",
+    "generator_rules": [
+      "caveated_arrow_branch_lost"
+    ],
+    "shape_vector": {
+      "operators": {
+        "arrow": 1,
+        "this": 2
+      },
+      "max_depth": 1,
+      "recursion": "none",
+      "wildcard": "none",
+      "condition": "on_direct",
+      "fanout": "f1",
+      "query_class": [
+        "point"
+      ]
+    },
+    "derived_from_bug": true
+  },
+  "ir_tier": "portable"
+}

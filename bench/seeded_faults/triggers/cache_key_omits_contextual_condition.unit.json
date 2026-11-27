@@ -1,0 +1,203 @@
+{
+  "unit_version": "zl-unit/3",
+  "unit_id": "u_5fac1d2559fda96b",
+  "seed": 0,
+  "module": {
+    "ir_version": "zl-ir/3",
+    "types": [
+      {
+        "name": "user",
+        "relations": []
+      },
+      {
+        "name": "group",
+        "relations": [
+          {
+            "name": "member",
+            "allowed": [
+              {
+                "type": "user"
+              },
+              {
+                "type": "group",
+                "relation": "member"
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          }
+        ]
+      },
+      {
+        "name": "folder",
+        "relations": [
+          {
+            "name": "viewer",
+            "allowed": [
+              {
+                "type": "user",
+                "condition": "is_ok"
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          }
+        ]
+      },
+      {
+        "name": "doc",
+        "relations": [
+          {
+            "name": "parent",
+            "allowed": [
+              {
+                "type": "folder"
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          },
+          {
+            "name": "viewer",
+            "allowed": [],
+            "expr": {
+              "op": "arrow",
+              "relation": "viewer",
+              "tupleset": "parent"
+            }
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "name": "is_ok",
+        "params": [
+          {
+            "name": "x",
+            "type": "string"
+          }
+        ],
+        "body": {
+          "op": "==",
+          "args": [
+            {
+              "param": "x"
+            },
+            {
+              "lit": "ok",
+              "kind": "string"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "tuples": [
+    {
+      "object": {
+        "type": "doc",
+        "id": "1"
+      },
+      "relation": "parent",
+      "subject": {
+        "type": "folder",
+        "id": "f"
+      },
+      "origin": "handwritten"
+    }
+  ],
+  "opseq": [],
+  "queries": [
+    {
+      "kind": "check",
+      "subject": {
+        "type": "user",
+        "id": "al"
+      },
+      "relation": "viewer",
+      "object": {
+        "type": "doc",
+        "id": "1"
+      },
+      "contextual_tuples": [
+        {
+          "object": {
+            "type": "folder",
+            "id": "f"
+          },
+          "relation": "viewer",
+          "subject": {
+            "type": "user",
+            "id": "al"
+          },
+          "condition": {
+            "name": "is_ok",
+            "context": {
+              "x": "ok"
+            }
+          },
+          "origin": "handwritten"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "subject": {
+        "type": "user",
+        "id": "al"
+      },
+      "relation": "viewer",
+      "object": {
+        "type": "doc",
+        "id": "1"
+      },
+      "contextual_tuples": [
+        {
+          "object": {
+            "type": "folder",
+            "id": "f"
+          },
+          "relation": "viewer",
+          "subject": {
+            "type": "user",
+            "id": "al"
+          },
+          "condition": {
+            "name": "is_ok",
+            "context": {
+              "x": "no"
+            }
+          },
+          "origin": "handwritten"
+        }
+      ]
+    }
+  ],
+  "admitted_stratified": true,
+  "provenance": {
+    "generator": "seeded_fault_probe",
+    "generator_rules": [
+      "cache_key_omits_contextual_condition"
+    ],
+    "shape_vector": {
+      "operators": {
+        "arrow": 1,
+        "this": 3
+      },
+      "max_depth": 1,
+      "recursion": "self_userset",
+      "wildcard": "none",
+      "condition": "on_direct",
+      "fanout": "f1",
+      "query_class": [
+        "point"
+      ]
+    },
+    "derived_from_bug": true
+  },
+  "ir_tier": "portable"
+}

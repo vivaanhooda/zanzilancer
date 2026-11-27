@@ -1,0 +1,637 @@
+{
+  "engine": "toy",
+  "config_key_prefix": "fault.",
+  "run_mode": "validation",
+  "faults": [
+    {
+      "id": "cache_key_omits_context",
+      "number": "SF-01",
+      "mechanism": "the decision-cache key leaves out the request context",
+      "modelled_on": "CVE-2026-33729",
+      "fidelity": "variant",
+      "site": "adapters/toy/cache.go:contextKey",
+      "expected_families": [
+        "O2",
+        "O3"
+      ],
+      "trigger": {
+        "unit": "triggers/cache_key_omits_context.unit.json",
+        "config": {
+          "cache.enabled": true
+        },
+        "probe_query": 1,
+        "probe_item": 0,
+        "fault_off": "DENY",
+        "fault_on": "ALLOW"
+      }
+    },
+    {
+      "id": "cache_key_narrows_context",
+      "number": "SF-02",
+      "mechanism": "the key keeps only the context fields of the node's own conditions and forgets those reached through usersets and arrows",
+      "modelled_on": "CVE-2026-33729",
+      "fidelity": "variant",
+      "site": "adapters/toy/cache.go:cacheKey",
+      "expected_families": [
+        "O2",
+        "O3"
+      ],
+      "trigger": {
+        "unit": "triggers/cache_key_narrows_context.unit.json",
+        "config": {
+          "cache.enabled": true
+        },
+        "probe_query": 1,
+        "probe_item": 0,
+        "fault_off": "ALLOW",
+        "fault_on": "DENY"
+      }
+    },
+    {
+      "id": "cache_key_delimiter_collision",
+      "number": "SF-03",
+      "mechanism": "context strings enter the key unescaped, so a value can imitate the next field",
+      "modelled_on": "CVE-2026-33729",
+      "fidelity": "direct",
+      "site": "adapters/toy/cache.go:contextKey",
+      "expected_families": [
+        "O2",
+        "O3"
+      ],
+      "trigger": {
+        "unit": "triggers/cache_key_delimiter_collision.unit.json",
+        "config": {
+          "cache.enabled": true
+        },
+        "probe_query": 1,
+        "probe_item": 0,
+        "fault_off": "ALLOW",
+        "fault_on": "COND"
+      }
+    },
+    {
+      "id": "cache_partial_cycle_result",
+      "number": "SF-04",
+      "mechanism": "the provisional result of a subproblem inside a data cycle is cached",
+      "modelled_on": "CVE-2025-46331",
+      "fidelity": "direct",
+      "site": "adapters/toy/topdown.go:eval",
+      "expected_families": [
+        "O1",
+        "O2",
+        "O3"
+      ],
+      "trigger": {
+        "unit": "triggers/cache_partial_cycle_result.unit.json",
+        "config": {
+          "cache.enabled": true
+        },
+        "probe_query": 1,
+        "probe_item": 0,
+        "fault_off": "ALLOW",
+        "fault_on": "DENY"
+      }
+    },
+    {
+      "id": "cache_key_omits_contextual_condition",
+      "number": "SF-05",
+      "mechanism": "contextual tuples enter the key without their condition and its context",
+      "modelled_on": "CVE-2024-56323",
+      "fidelity": "direct",
+      "site": "adapters/toy/cache.go:contextualKey",
+      "expected_families": [
+        "O2",
+        "O3"
+      ],
+      "trigger": {
+        "unit": "triggers/cache_key_omits_contextual_condition.unit.json",
+        "config": {
+          "cache.enabled": true
+        },
+        "probe_query": 1,
+        "probe_item": 0,
+        "fault_off": "DENY",
+        "fault_on": "ALLOW"
+      }
+    },
+    {
+      "id": "cache_key_list_structure_lost",
+      "number": "SF-06",
+      "mechanism": "the context hash of batch and list requests flattens lists, so list boundaries are lost",
+      "modelled_on": "CVE-2026-46668",
+      "fidelity": "variant",
+      "site": "adapters/toy/cache.go:contextKey",
+      "expected_families": [
+        "O2",
+        "O3"
+      ],
+      "trigger": {
+        "unit": "triggers/cache_key_list_structure_lost.unit.json",
+        "config": {
+          "cache.enabled": true
+        },
+        "probe_query": 0,
+        "probe_item": 1,
+        "fault_off": "ALLOW",
+        "fault_on": "DENY"
+      }
+    },
+    {
+      "id": "cache_key_omits_revision",
+      "number": "SF-07",
+      "mechanism": "the key leaves out the revision, so a decision outlives a write within the cache TTL",
+      "modelled_on": "none",
+      "fidelity": "class",
+      "site": "adapters/toy/cache.go:cacheKey",
+      "expected_families": [
+        "O1",
+        "O2",
+        "O5"
+      ],
+      "trigger": {
+        "unit": "triggers/cache_key_omits_revision.unit.json",
+        "config": {
+          "cache.enabled": true
+        },
+        "probe_query": 0,
+        "probe_item": 0,
+        "fault_off": "DENY",
+        "fault_on": "ALLOW"
+      }
+    },
+    {
+      "id": "cache_key_drops_subject_relation",
+      "number": "SF-08",
+      "mechanism": "the key renders a userset subject T:id#r like the object subject T:id",
+      "modelled_on": "CVE-2026-33729",
+      "fidelity": "analogue",
+      "site": "adapters/toy/cache.go:subject",
+      "expected_families": [
+        "O1",
+        "O2",
+        "O3"
+      ],
+      "trigger": {
+        "unit": "triggers/cache_key_drops_subject_relation.unit.json",
+        "config": {
+          "cache.enabled": true
+        },
+        "probe_query": 1,
+        "probe_item": 0,
+        "fault_off": "DENY",
+        "fault_on": "ALLOW"
+      }
+    },
+    {
+      "id": "contextual_restriction_ignored",
+      "number": "SF-09",
+      "mechanism": "the contextual-tuple reader does not apply the subject restriction of the wildcard read, so a contextual userset tuple passes as T:*",
+      "modelled_on": "CVE-2025-48371",
+      "fidelity": "direct",
+      "site": "adapters/toy/reader.go:readWildcard",
+      "expected_families": [
+        "O1",
+        "O3"
+      ],
+      "trigger": {
+        "unit": "triggers/contextual_restriction_ignored.unit.json",
+        "config": {},
+        "probe_query": 0,
+        "probe_item": 0,
+        "fault_off": "DENY",
+        "fault_on": "ALLOW"
+      }
+    },
+    {
+      "id": "unconditioned_wildcard_honoured",
+      "number": "SF-10",
+      "mechanism": "a stored unconditioned T:* is honoured although the relation now admits T:* only with a condition",
+      "modelled_on": "CVE-2025-64751",
+      "fidelity": "direct",
+      "site": "adapters/toy/reader.go:readWildcard",
+      "expected_families": [
+        "O3"
+      ],
+      "trigger": {
+        "unit": "triggers/unconditioned_wildcard_honoured.unit.json",
+        "config": {},
+        "probe_query": 0,
+        "probe_item": 0,
+        "fault_off": "DENY",
+        "fault_on": "ALLOW"
+      }
+    },
+    {
+      "id": "case_insensitive_subject_id",
+      "number": "SF-11",
+      "mechanism": "the point-lookup path compares subject ids case-insensitively",
+      "modelled_on": "CVE-2026-55170",
+      "fidelity": "direct",
+      "site": "adapters/toy/store.go:tuplesFor",
+      "expected_families": [
+        "O1",
+        "O3"
+      ],
+      "trigger": {
+        "unit": "triggers/case_insensitive_subject_id.unit.json",
+        "config": {},
+        "probe_query": 0,
+        "probe_item": 0,
+        "fault_off": "DENY",
+        "fault_on": "ALLOW"
+      }
+    },
+    {
+      "id": "wildcard_matches_userset_subject",
+      "number": "SF-12",
+      "mechanism": "T:* also matches a userset subject T:id#r",
+      "modelled_on": "CVE-2025-48371",
+      "fidelity": "analogue",
+      "site": "adapters/toy/reader.go:readWildcard",
+      "expected_families": [
+        "O1",
+        "O3"
+      ],
+      "trigger": {
+        "unit": "triggers/wildcard_matches_userset_subject.unit.json",
+        "config": {},
+        "probe_query": 0,
+        "probe_item": 0,
+        "fault_off": "DENY",
+        "fault_on": "ALLOW"
+      }
+    },
+    {
+      "id": "reverse_index_ignores_delete",
+      "number": "SF-13",
+      "mechanism": "deletes do not reach the reverse index that feeds ListObjects",
+      "modelled_on": "none",
+      "fidelity": "class",
+      "site": "adapters/toy/store.go:reverseLive",
+      "expected_families": [
+        "O1",
+        "O3",
+        "O5"
+      ],
+      "trigger": {
+        "unit": "triggers/reverse_index_ignores_delete.unit.json",
+        "config": {},
+        "probe_query": 0,
+        "probe_item": 0,
+        "fault_off": "",
+        "fault_on": "1"
+      }
+    },
+    {
+      "id": "subtract_cycle_is_empty",
+      "number": "SF-14",
+      "mechanism": "a cycle met below a subtract operand makes the operand empty",
+      "modelled_on": "CVE-2024-31452",
+      "fidelity": "direct",
+      "site": "adapters/toy/topdown.go:expr",
+      "expected_families": [
+        "O1",
+        "O2"
+      ],
+      "trigger": {
+        "unit": "triggers/subtract_cycle_is_empty.unit.json",
+        "config": {
+          "planner.strategy": "A"
+        },
+        "probe_query": 0,
+        "probe_item": 0,
+        "fault_off": "DENY",
+        "fault_on": "ALLOW"
+      }
+    },
+    {
+      "id": "subtract_depth_error_is_empty",
+      "number": "SF-15",
+      "mechanism": "a depth-limit error below a subtract operand is dropped (the d-triggers of the Stage-0 reproduction)",
+      "modelled_on": "CVE-2024-31452",
+      "fidelity": "variant",
+      "site": "adapters/toy/resolve.go:resolve",
+      "expected_families": [
+        "O1",
+        "O2",
+        "O4"
+      ],
+      "trigger": {
+        "unit": "triggers/subtract_depth_error_is_empty.unit.json",
+        "config": {},
+        "probe_query": 0,
+        "probe_item": 0,
+        "fault_off": "error:resource_exhausted",
+        "fault_on": "ALLOW"
+      }
+    },
+    {
+      "id": "caveated_arrow_branch_lost",
+      "number": "SF-16",
+      "mechanism": "an arrow stops after its first caveated tupleset tuple",
+      "modelled_on": "CVE-2025-49011",
+      "fidelity": "direct",
+      "site": "adapters/toy/topdown.go:expr",
+      "expected_families": [
+        "O2"
+      ],
+      "trigger": {
+        "unit": "triggers/caveated_arrow_branch_lost.unit.json",
+        "config": {
+          "planner.strategy": "A"
+        },
+        "probe_query": 0,
+        "probe_item": 0,
+        "fault_off": "ALLOW",
+        "fault_on": "DENY"
+      }
+    },
+    {
+      "id": "strategy_b_inlines_exclusion_base",
+      "number": "SF-17",
+      "mechanism": "strategy B inlines an arrow target's exclusion and keeps only the base operand",
+      "modelled_on": "CVE-2024-42473",
+      "fidelity": "direct",
+      "site": "adapters/toy/fixpoint.go:equation",
+      "expected_families": [
+        "O1",
+        "O2"
+      ],
+      "trigger": {
+        "unit": "triggers/strategy_b_inlines_exclusion_base.unit.json",
+        "config": {
+          "planner.strategy": "B"
+        },
+        "probe_query": 0,
+        "probe_item": 0,
+        "fault_off": "DENY",
+        "fault_on": "ALLOW"
+      }
+    },
+    {
+      "id": "strategy_b_single_pass",
+      "number": "SF-18",
+      "mechanism": "strategy B evaluates a cyclic component once instead of to convergence",
+      "modelled_on": "CVE-2025-46331",
+      "fidelity": "analogue",
+      "site": "adapters/toy/fixpoint.go:evalFixpoint",
+      "expected_families": [
+        "O1",
+        "O2"
+      ],
+      "trigger": {
+        "unit": "triggers/strategy_b_single_pass.unit.json",
+        "config": {
+          "planner.strategy": "B"
+        },
+        "probe_query": 0,
+        "probe_item": 0,
+        "fault_off": "ALLOW",
+        "fault_on": "DENY"
+      }
+    },
+    {
+      "id": "planner_shape_key_omits_type",
+      "number": "SF-19",
+      "mechanism": "plans are shared between equally named relations of different types, so a direct-lookup plan is used where it does not apply",
+      "modelled_on": "CVE-2024-42473",
+      "fidelity": "analogue",
+      "site": "adapters/toy/planner.go:shape",
+      "expected_families": [
+        "O1",
+        "O2"
+      ],
+      "trigger": {
+        "unit": "triggers/planner_shape_key_omits_type.unit.json",
+        "config": {},
+        "probe_query": 1,
+        "probe_item": 0,
+        "fault_off": "ALLOW",
+        "fault_on": "DENY"
+      }
+    },
+    {
+      "id": "batch_drops_item_context",
+      "number": "SF-20",
+      "mechanism": "BatchCheck evaluates items under the batch context only",
+      "modelled_on": "CVE-2026-34972",
+      "fidelity": "variant",
+      "site": "adapters/toy/batch.go:batchItemQuery",
+      "expected_families": [
+        "O3"
+      ],
+      "trigger": {
+        "unit": "triggers/batch_drops_item_context.unit.json",
+        "config": {},
+        "probe_query": 0,
+        "probe_item": 0,
+        "fault_off": "ALLOW",
+        "fault_on": "COND"
+      }
+    },
+    {
+      "id": "batch_dedupe_list_collision",
+      "number": "SF-21",
+      "mechanism": "the within-batch dedupe key renders list elements unquoted, so [\"p,q\"] equals [\"p\",\"q\"]",
+      "modelled_on": "CVE-2026-34972",
+      "fidelity": "direct",
+      "site": "adapters/toy/batch.go:batchKey",
+      "expected_families": [
+        "O2",
+        "O3"
+      ],
+      "trigger": {
+        "unit": "triggers/batch_dedupe_list_collision.unit.json",
+        "config": {},
+        "probe_query": 0,
+        "probe_item": 1,
+        "fault_off": "ALLOW",
+        "fault_on": "DENY"
+      }
+    },
+    {
+      "id": "batch_dedupe_misaligned_fanout",
+      "number": "SF-22",
+      "mechanism": "a duplicate batch item is given the result at its first occurrence's request position",
+      "modelled_on": "CVE-2026-34972",
+      "fidelity": "variant",
+      "site": "adapters/toy/batch.go:batchCheck",
+      "expected_families": [
+        "O1",
+        "O2",
+        "O3"
+      ],
+      "trigger": {
+        "unit": "triggers/batch_dedupe_misaligned_fanout.unit.json",
+        "config": {},
+        "probe_query": 0,
+        "probe_item": 3,
+        "fault_off": "ALLOW",
+        "fault_on": "DENY"
+      }
+    },
+    {
+      "id": "list_objects_first_entrypoint_only",
+      "number": "SF-23",
+      "mechanism": "reverse expansion follows one entry point per target relation and drops the arrow branch that reaches it again",
+      "modelled_on": "GHSA-9m7r-g8hg-x3vr",
+      "fidelity": "direct",
+      "site": "adapters/toy/listobjects.go:reverseExpand",
+      "expected_families": [
+        "O1",
+        "O3",
+        "O4"
+      ],
+      "trigger": {
+        "unit": "triggers/list_objects_first_entrypoint_only.unit.json",
+        "config": {},
+        "probe_query": 0,
+        "probe_item": 0,
+        "fault_off": "1,2",
+        "fault_on": "1"
+      }
+    },
+    {
+      "id": "list_objects_intersection_unverified",
+      "number": "SF-24",
+      "mechanism": "candidates of an intersection are returned without the Check they need",
+      "modelled_on": "GHSA-5278-rrxc-mgf7",
+      "fidelity": "analogue",
+      "site": "adapters/toy/listobjects.go:listObjects",
+      "expected_families": [
+        "O1",
+        "O3"
+      ],
+      "trigger": {
+        "unit": "triggers/list_objects_intersection_unverified.unit.json",
+        "config": {},
+        "probe_query": 0,
+        "probe_item": 0,
+        "fault_off": "",
+        "fault_on": "1"
+      }
+    },
+    {
+      "id": "list_objects_stream_fail_open",
+      "number": "SF-25",
+      "mechanism": "the streaming pipeline returns the base value when the subtract stage fails",
+      "modelled_on": "GHSA-5278-rrxc-mgf7",
+      "fidelity": "direct",
+      "site": "adapters/toy/listobjects.go:verifyStaged",
+      "expected_families": [
+        "O1",
+        "O2",
+        "O3"
+      ],
+      "trigger": {
+        "unit": "triggers/list_objects_stream_fail_open.unit.json",
+        "config": {},
+        "probe_query": 0,
+        "probe_item": 0,
+        "fault_off": "error:resource_exhausted",
+        "fault_on": "1"
+      }
+    },
+    {
+      "id": "list_objects_page_boundary_drop",
+      "number": "SF-26",
+      "mechanism": "the next page starts after the candidate named by the continuation token",
+      "modelled_on": "GHSA-9m7r-g8hg-x3vr",
+      "fidelity": "analogue",
+      "site": "adapters/toy/listobjects.go:listObjects",
+      "expected_families": [
+        "O1",
+        "O2",
+        "O3"
+      ],
+      "trigger": {
+        "unit": "triggers/list_objects_page_boundary_drop.unit.json",
+        "config": {
+          "list.page_size": 1
+        },
+        "probe_query": 0,
+        "probe_item": 0,
+        "fault_off": "1,2,3",
+        "fault_on": "1,3"
+      }
+    },
+    {
+      "id": "list_subjects_wildcard_exclusion_lost",
+      "number": "SF-27",
+      "mechanism": "concrete subjects covered by a wildcard are not checked again, so exclusions do not apply to them",
+      "modelled_on": "GHSA-5278-rrxc-mgf7",
+      "fidelity": "analogue",
+      "site": "adapters/toy/listsubjects.go:listSubjects",
+      "expected_families": [
+        "O1",
+        "O3"
+      ],
+      "trigger": {
+        "unit": "triggers/list_subjects_wildcard_exclusion_lost.unit.json",
+        "config": {},
+        "probe_query": 0,
+        "probe_item": 0,
+        "fault_off": "*",
+        "fault_on": "*,bo"
+      }
+    },
+    {
+      "id": "list_subjects_visited_key_omits_object",
+      "number": "SF-28",
+      "mechanism": "forward expansion visits each relation for one object only",
+      "modelled_on": "GHSA-9m7r-g8hg-x3vr",
+      "fidelity": "analogue",
+      "site": "adapters/toy/listsubjects.go:forwardExpand",
+      "expected_families": [
+        "O1",
+        "O3"
+      ],
+      "trigger": {
+        "unit": "triggers/list_subjects_visited_key_omits_object.unit.json",
+        "config": {},
+        "probe_query": 0,
+        "probe_item": 0,
+        "fault_off": "al,bo",
+        "fault_on": "al"
+      }
+    },
+    {
+      "id": "revision_token_ignored",
+      "number": "SF-29",
+      "mechanism": "an at_least_as_fresh read is served by a replica that has not caught up with the token",
+      "modelled_on": "none",
+      "fidelity": "class",
+      "site": "adapters/toy/engine.go:revisionFor",
+      "expected_families": [
+        "O5"
+      ],
+      "trigger": {
+        "unit": "triggers/revision_token_ignored.unit.json",
+        "config": {},
+        "probe_query": 0,
+        "probe_item": 0,
+        "fault_off": "ALLOW",
+        "fault_on": "DENY"
+      }
+    },
+    {
+      "id": "exact_snapshot_reads_head",
+      "number": "SF-30",
+      "mechanism": "an at_exact_snapshot read runs at the head revision",
+      "modelled_on": "none",
+      "fidelity": "class",
+      "site": "adapters/toy/engine.go:revisionFor",
+      "expected_families": [
+        "O5"
+      ],
+      "trigger": {
+        "unit": "triggers/exact_snapshot_reads_head.unit.json",
+        "config": {},
+        "probe_query": 0,
+        "probe_item": 0,
+        "fault_off": "ALLOW",
+        "fault_on": "DENY"
+      }
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "unit_version": "zl-unit/3",
+  "unit_id": "u_dea624a67b060857",
+  "seed": 0,
+  "module": {
+    "ir_version": "zl-ir/3",
+    "types": [
+      {
+        "name": "user",
+        "relations": []
+      },
+      {
+        "name": "group",
+        "relations": [
+          {
+            "name": "member",
+            "allowed": [
+              {
+                "type": "user"
+              },
+              {
+                "type": "group",
+                "relation": "member"
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          }
+        ]
+      },
+      {
+        "name": "folder",
+        "relations": [
+          {
+            "name": "viewer",
+            "allowed": [
+              {
+                "type": "user"
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          }
+        ]
+      },
+      {
+        "name": "doc",
+        "relations": [
+          {
+            "name": "parent",
+            "allowed": [
+              {
+                "type": "folder"
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          },
+          {
+            "name": "viewer",
+            "allowed": [],
+            "expr": {
+              "op": "arrow",
+              "relation": "viewer",
+              "tupleset": "parent"
+            }
+          }
+        ]
+      }
+    ],
+    "conditions": []
+  },
+  "tuples": [
+    {
+      "object": {
+        "type": "doc",
+        "id": "1"
+      },
+      "relation": "parent",
+      "subject": {
+        "type": "folder",
+        "id": "f"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "folder",
+        "id": "f"
+      },
+      "relation": "viewer",
+      "subject": {
+        "type": "user",
+        "id": "al"
+      },
+      "origin": "handwritten"
+    }
+  ],
+  "opseq": [
+    {
+      "op": "query",
+      "query": {
+        "kind": "check",
+        "subject": {
+          "type": "user",
+          "id": "al"
+        },
+        "relation": "viewer",
+        "object": {
+          "type": "doc",
+          "id": "1"
+        }
+      }
+    },
+    {
+      "op": "delete",
+      "tuples": [
+        {
+          "object": {
+            "type": "folder",
+            "id": "f"
+          },
+          "relation": "viewer",
+          "subject": {
+            "type": "user",
+            "id": "al"
+          },
+          "origin": "handwritten"
+        }
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "kind": "check",
+      "subject": {
+        "type": "user",
+        "id": "al"
+      },
+      "relation": "viewer",
+      "object": {
+        "type": "doc",
+        "id": "1"
+      },
+      "consistency": {
+        "mode": "fully_consistent"
+      }
+    }
+  ],
+  "admitted_stratified": true,
+  "provenance": {
+    "generator": "seeded_fault_probe",
+    "generator_rules": [
+      "cache_key_omits_revision"
+    ],
+    "shape_vector": {
+      "operators": {
+        "arrow": 1,
+        "this": 3
+      },
+      "max_depth": 1,
+      "recursion": "self_userset",
+      "wildcard": "none",
+      "condition": "none",
+      "fanout": "f1",
+      "query_class": [
+        "point"
+      ]
+    },
+    "derived_from_bug": true
+  },
+  "ir_tier": "portable"
+}

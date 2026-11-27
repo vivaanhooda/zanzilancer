@@ -1,0 +1,109 @@
+{
+  "unit_version": "zl-unit/3",
+  "unit_id": "u_a9898c102beee404",
+  "seed": 0,
+  "module": {
+    "ir_version": "zl-ir/3",
+    "types": [
+      {
+        "name": "user",
+        "relations": []
+      },
+      {
+        "name": "group",
+        "relations": [
+          {
+            "name": "member",
+            "allowed": [
+              {
+                "type": "user"
+              },
+              {
+                "type": "group",
+                "relation": "member"
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          }
+        ]
+      },
+      {
+        "name": "doc",
+        "relations": [
+          {
+            "name": "viewer",
+            "allowed": [
+              {
+                "type": "user",
+                "wildcard": true
+              },
+              {
+                "type": "group",
+                "relation": "member"
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          }
+        ]
+      }
+    ],
+    "conditions": []
+  },
+  "tuples": [],
+  "opseq": [],
+  "queries": [
+    {
+      "kind": "check",
+      "subject": {
+        "type": "user",
+        "id": "al"
+      },
+      "relation": "viewer",
+      "object": {
+        "type": "doc",
+        "id": "1"
+      },
+      "contextual_tuples": [
+        {
+          "object": {
+            "type": "doc",
+            "id": "1"
+          },
+          "relation": "viewer",
+          "subject": {
+            "type": "group",
+            "id": "g",
+            "relation": "member"
+          },
+          "origin": "handwritten"
+        }
+      ]
+    }
+  ],
+  "admitted_stratified": true,
+  "provenance": {
+    "generator": "seeded_fault_probe",
+    "generator_rules": [
+      "contextual_restriction_ignored"
+    ],
+    "shape_vector": {
+      "operators": {
+        "this": 2
+      },
+      "max_depth": 1,
+      "recursion": "self_userset",
+      "wildcard": "plain",
+      "condition": "none",
+      "fanout": "f1",
+      "query_class": [
+        "point"
+      ]
+    },
+    "derived_from_bug": true
+  },
+  "ir_tier": "portable"
+}

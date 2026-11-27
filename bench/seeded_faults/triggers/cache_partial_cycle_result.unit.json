@@ -1,0 +1,141 @@
+{
+  "unit_version": "zl-unit/3",
+  "unit_id": "u_bdb2fff843d05b00",
+  "seed": 0,
+  "module": {
+    "ir_version": "zl-ir/3",
+    "types": [
+      {
+        "name": "user",
+        "relations": []
+      },
+      {
+        "name": "group",
+        "relations": [
+          {
+            "name": "member",
+            "allowed": [
+              {
+                "type": "user"
+              },
+              {
+                "type": "group",
+                "relation": "member"
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          }
+        ]
+      },
+      {
+        "name": "doc",
+        "relations": []
+      }
+    ],
+    "conditions": []
+  },
+  "tuples": [
+    {
+      "object": {
+        "type": "group",
+        "id": "g1"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g2",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g1"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g3",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g2"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "group",
+        "id": "g1",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g3"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "user",
+        "id": "al"
+      },
+      "origin": "handwritten"
+    }
+  ],
+  "opseq": [],
+  "queries": [
+    {
+      "kind": "check",
+      "subject": {
+        "type": "user",
+        "id": "al"
+      },
+      "relation": "member",
+      "object": {
+        "type": "group",
+        "id": "g1"
+      }
+    },
+    {
+      "kind": "check",
+      "subject": {
+        "type": "user",
+        "id": "al"
+      },
+      "relation": "member",
+      "object": {
+        "type": "group",
+        "id": "g2"
+      }
+    }
+  ],
+  "admitted_stratified": true,
+  "provenance": {
+    "generator": "seeded_fault_probe",
+    "generator_rules": [
+      "cache_partial_cycle_result"
+    ],
+    "shape_vector": {
+      "operators": {
+        "this": 1
+      },
+      "max_depth": 1,
+      "recursion": "self_userset",
+      "wildcard": "none",
+      "condition": "none",
+      "fanout": "f1",
+      "query_class": [
+        "point"
+      ]
+    },
+    "derived_from_bug": true
+  },
+  "ir_tier": "portable"
+}

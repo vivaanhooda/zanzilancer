@@ -1,0 +1,132 @@
+{
+  "unit_version": "zl-unit/3",
+  "unit_id": "u_78fd9560e8987051",
+  "seed": 0,
+  "module": {
+    "ir_version": "zl-ir/3",
+    "types": [
+      {
+        "name": "user",
+        "relations": []
+      },
+      {
+        "name": "group",
+        "relations": [
+          {
+            "name": "member",
+            "allowed": [
+              {
+                "type": "user"
+              },
+              {
+                "type": "group",
+                "relation": "member"
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          }
+        ]
+      },
+      {
+        "name": "doc",
+        "relations": [
+          {
+            "name": "blocked",
+            "allowed": [
+              {
+                "type": "user"
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          },
+          {
+            "name": "viewer",
+            "allowed": [
+              {
+                "type": "user",
+                "wildcard": true
+              }
+            ],
+            "expr": {
+              "op": "exclude",
+              "base": {
+                "op": "this"
+              },
+              "subtract": {
+                "op": "computed",
+                "relation": "blocked"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "conditions": []
+  },
+  "tuples": [
+    {
+      "object": {
+        "type": "doc",
+        "id": "1"
+      },
+      "relation": "viewer",
+      "subject": {
+        "type": "user",
+        "wildcard": true
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "doc",
+        "id": "1"
+      },
+      "relation": "blocked",
+      "subject": {
+        "type": "user",
+        "id": "bo"
+      },
+      "origin": "handwritten"
+    }
+  ],
+  "opseq": [],
+  "queries": [
+    {
+      "kind": "list_subjects",
+      "relation": "viewer",
+      "object": {
+        "type": "doc",
+        "id": "1"
+      },
+      "subject_type": "user"
+    }
+  ],
+  "admitted_stratified": true,
+  "provenance": {
+    "generator": "seeded_fault_probe",
+    "generator_rules": [
+      "list_subjects_wildcard_exclusion_lost"
+    ],
+    "shape_vector": {
+      "operators": {
+        "computed": 1,
+        "exclude": 1,
+        "this": 3
+      },
+      "max_depth": 2,
+      "recursion": "self_userset",
+      "wildcard": "plain",
+      "condition": "none",
+      "fanout": "f1",
+      "query_class": [
+        "enumerate"
+      ]
+    },
+    "derived_from_bug": true
+  },
+  "ir_tier": "portable"
+}

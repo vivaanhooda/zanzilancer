@@ -1,0 +1,138 @@
+{
+  "unit_version": "zl-unit/3",
+  "unit_id": "u_39d5482921996260",
+  "seed": 0,
+  "module": {
+    "ir_version": "zl-ir/3",
+    "types": [
+      {
+        "name": "user",
+        "relations": []
+      },
+      {
+        "name": "group",
+        "relations": [
+          {
+            "name": "member",
+            "allowed": [
+              {
+                "type": "user"
+              },
+              {
+                "type": "group",
+                "relation": "member"
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          }
+        ]
+      },
+      {
+        "name": "doc",
+        "relations": [
+          {
+            "name": "viewer",
+            "allowed": [
+              {
+                "type": "group",
+                "relation": "member"
+              }
+            ],
+            "expr": {
+              "op": "this"
+            }
+          }
+        ]
+      }
+    ],
+    "conditions": []
+  },
+  "tuples": [
+    {
+      "object": {
+        "type": "doc",
+        "id": "1"
+      },
+      "relation": "viewer",
+      "subject": {
+        "type": "group",
+        "id": "g1",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "doc",
+        "id": "1"
+      },
+      "relation": "viewer",
+      "subject": {
+        "type": "group",
+        "id": "g2",
+        "relation": "member"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g1"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "user",
+        "id": "al"
+      },
+      "origin": "handwritten"
+    },
+    {
+      "object": {
+        "type": "group",
+        "id": "g2"
+      },
+      "relation": "member",
+      "subject": {
+        "type": "user",
+        "id": "bo"
+      },
+      "origin": "handwritten"
+    }
+  ],
+  "opseq": [],
+  "queries": [
+    {
+      "kind": "list_subjects",
+      "relation": "viewer",
+      "object": {
+        "type": "doc",
+        "id": "1"
+      },
+      "subject_type": "user"
+    }
+  ],
+  "admitted_stratified": true,
+  "provenance": {
+    "generator": "seeded_fault_probe",
+    "generator_rules": [
+      "list_subjects_visited_key_omits_object"
+    ],
+    "shape_vector": {
+      "operators": {
+        "this": 2
+      },
+      "max_depth": 1,
+      "recursion": "self_userset",
+      "wildcard": "none",
+      "condition": "none",
+      "fanout": "f1",
+      "query_class": [
+        "enumerate"
+      ]
+    },
+    "derived_from_bug": true
+  },
+  "ir_tier": "portable"
+}
