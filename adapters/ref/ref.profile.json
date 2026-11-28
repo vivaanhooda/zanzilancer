@@ -1,0 +1,140 @@
+{
+ "profile_version": "zl-profile/3",
+ "engine": "toy",
+ "version_range": ">=0.0.0",
+ "pinned_commit": "8a46c9a8393885753945e8c70c1947b36f06dd8a",
+ "features": {
+  "this": {
+   "level": "supported"
+  },
+  "computed": {
+   "level": "supported"
+  },
+  "arrow": {
+   "level": "supported"
+  },
+  "union": {
+   "level": "supported"
+  },
+  "intersect": {
+   "level": "supported"
+  },
+  "exclude": {
+   "level": "supported"
+  },
+  "userset_restriction": {
+   "level": "supported"
+  },
+  "wildcard": {
+   "level": "supported"
+  },
+  "contextual_tuples": {
+   "level": "supported"
+  },
+  "cycles": {
+   "level": "supported"
+  },
+  "batch_check": {
+   "level": "supported"
+  },
+  "list_objects": {
+   "level": "supported"
+  },
+  "list_subjects": {
+   "level": "supported"
+  },
+  "expand": {
+   "level": "supported"
+  },
+  "streaming_list": {
+   "level": "supported"
+  },
+  "pagination": {
+   "level": "supported"
+  },
+  "revision_tokens": {
+   "level": "supported"
+  },
+  "nil": {
+   "level": "supported"
+  },
+  "wildcard_query_subject": {
+   "level": "supported"
+  },
+  "arrow_tupleset_userset": {
+   "level": "supported"
+  },
+  "arrow_target_partial": {
+   "level": "supported"
+  },
+  "conditions": {
+   "level": "supported",
+   "note": "core/semantics does not evaluate conditions yet: every conditioned tuple contributes COND.",
+   "evidence": [
+    "core/semantics/doc.go@8a46c9a"
+   ]
+  },
+  "conditioned_wildcard": {
+   "level": "supported"
+  }
+ },
+ "relaxations": [],
+ "axes": [
+  {
+   "id": "evaluator.mode",
+   "values": [
+    "fresh",
+    "shared",
+    "shared_nowitness"
+   ],
+   "default": "fresh",
+   "equivalence_class": "ref.evaluator",
+   "preserving": "preserving",
+   "inproc_settable": true,
+   "evidence": [
+    "core/semantics/eval.go@8a46c9a"
+   ],
+   "verified_by": "the runner (adapters/ref tests)"
+  }
+ ],
+ "consistency_modes": [
+  {
+   "mode": "minimize_latency",
+   "promise": "linearizable_reads",
+   "evidence": [
+    "docs/design/interfaces.md@b3a56e1"
+   ]
+  },
+  {
+   "mode": "at_least_as_fresh",
+   "promise": "read_your_writes_at_token",
+   "evidence": [
+    "docs/design/interfaces.md@b3a56e1"
+   ]
+  },
+  {
+   "mode": "at_exact_snapshot",
+   "promise": "exact_snapshot",
+   "evidence": [
+    "docs/design/interfaces.md@b3a56e1"
+   ]
+  },
+  {
+   "mode": "fully_consistent",
+   "promise": "linearizable_reads",
+   "evidence": [
+    "docs/design/interfaces.md@b3a56e1"
+   ]
+  }
+ ],
+ "error_map": [
+  {
+   "engine_code": "not_stratified",
+   "class": "unsupported_feature"
+  },
+  {
+   "engine_code": "bad_token",
+   "class": "invalid_input"
+  }
+ ]
+}
