@@ -1,0 +1,95 @@
+# fixed-v1.47.1 lr3  (derived from bench/authzbugbench/stage0/ghsa-9m7r-g8hg-x3vr/logs/fixed-v1.47.1.lr3.s1_advisory.part)
+s1_advisory                  LR view user:someuser1                       k=1 [somesystem]
+s1_advisory                  LR view user:someuser1                       k=2 [somesystem]
+s1_advisory                  LR view user:someuser1                       k=3 [somesystem]
+s1_advisory                  check system:somesystem#view@user:someuser1  k=1 ALLOW
+s1_advisory                  check system:somesystem#view@user:someuser1  k=2 ALLOW
+s1_advisory                  check system:somesystem#view@user:someuser1  k=3 ALLOW
+s1_advisory                  LS system:somesystem#view type=user          k=1 [someuser1]
+s1_advisory                  LS system:somesystem#view type=user          k=2 [someuser1]
+s1_advisory                  LS system:somesystem#view type=user          k=3 [someuser1]
+s1_advisory                  LR view special_user:specialuser             k=1 [somesystem]
+s1_advisory                  LR view special_user:specialuser             k=2 [somesystem]
+s1_advisory                  LR view special_user:specialuser             k=3 [somesystem]
+s1_advisory                  check system:somesystem#view@special_user:specialuser k=1 ALLOW
+s1_advisory                  check system:somesystem#view@special_user:specialuser k=2 ALLOW
+s1_advisory                  check system:somesystem#view@special_user:specialuser k=3 ALLOW
+s1_advisory                  LS system:somesystem#view type=special_user  k=1 [specialuser]
+s1_advisory                  LS system:somesystem#view type=special_user  k=2 [specialuser]
+s1_advisory                  LS system:somesystem#view type=special_user  k=3 [specialuser]
+# fixed-v1.47.1 lr3  (derived from bench/authzbugbench/stage0/ghsa-9m7r-g8hg-x3vr/logs/fixed-v1.47.1.lr3.s2_o4_commute.part)
+s2_o4_commute                LR view user:someuser1                       k=1 [somesystem]
+s2_o4_commute                LR view user:someuser1                       k=2 [somesystem]
+s2_o4_commute                LR view user:someuser1                       k=3 [somesystem]
+s2_o4_commute                check system:somesystem#view@user:someuser1  k=1 ALLOW
+s2_o4_commute                check system:somesystem#view@user:someuser1  k=2 ALLOW
+s2_o4_commute                check system:somesystem#view@user:someuser1  k=3 ALLOW
+s2_o4_commute                LS system:somesystem#view type=user          k=1 [someuser1]
+s2_o4_commute                LS system:somesystem#view type=user          k=2 [someuser1]
+s2_o4_commute                LS system:somesystem#view type=user          k=3 [someuser1]
+s2_o4_commute                LR view special_user:specialuser             k=1 [somesystem]
+s2_o4_commute                LR view special_user:specialuser             k=2 [somesystem]
+s2_o4_commute                LR view special_user:specialuser             k=3 [somesystem]
+s2_o4_commute                check system:somesystem#view@special_user:specialuser k=1 ALLOW
+s2_o4_commute                check system:somesystem#view@special_user:specialuser k=2 ALLOW
+s2_o4_commute                check system:somesystem#view@special_user:specialuser k=3 ALLOW
+s2_o4_commute                LS system:somesystem#view type=special_user  k=1 [specialuser]
+s2_o4_commute                LS system:somesystem#view type=special_user  k=2 [specialuser]
+s2_o4_commute                LS system:somesystem#view type=special_user  k=3 [specialuser]
+# fixed-v1.47.1 lr3  (derived from bench/authzbugbench/stage0/ghsa-9m7r-g8hg-x3vr/logs/fixed-v1.47.1.lr3.s3_o4_extract.part)
+s3_o4_extract                LR view user:someuser1                       k=1 [somesystem]
+s3_o4_extract                LR view user:someuser1                       k=2 [somesystem]
+s3_o4_extract                LR view user:someuser1                       k=3 [somesystem]
+s3_o4_extract                check system:somesystem#view@user:someuser1  k=1 ALLOW
+s3_o4_extract                check system:somesystem#view@user:someuser1  k=2 ALLOW
+s3_o4_extract                check system:somesystem#view@user:someuser1  k=3 ALLOW
+s3_o4_extract                LS system:somesystem#view type=user          k=1 [someuser1]
+s3_o4_extract                LS system:somesystem#view type=user          k=2 [someuser1]
+s3_o4_extract                LS system:somesystem#view type=user          k=3 [someuser1]
+s3_o4_extract                LR view special_user:specialuser             k=1 [somesystem]
+s3_o4_extract                LR view special_user:specialuser             k=2 [somesystem]
+s3_o4_extract                LR view special_user:specialuser             k=3 [somesystem]
+s3_o4_extract                check system:somesystem#view@special_user:specialuser k=1 ALLOW
+s3_o4_extract                check system:somesystem#view@special_user:specialuser k=2 ALLOW
+s3_o4_extract                check system:somesystem#view@special_user:specialuser k=3 ALLOW
+s3_o4_extract                LS system:somesystem#view type=special_user  k=1 [specialuser]
+s3_o4_extract                LS system:somesystem#view type=special_user  k=2 [specialuser]
+s3_o4_extract                LS system:somesystem#view type=special_user  k=3 [specialuser]
+# fixed-v1.47.1 lr3  (derived from bench/authzbugbench/stage0/ghsa-9m7r-g8hg-x3vr/logs/fixed-v1.47.1.lr3.s4_o4_dup_branch.part)
+s4_o4_dup_branch             LR view user:someuser1                       k=1 [somesystem]
+s4_o4_dup_branch             LR view user:someuser1                       k=2 [somesystem]
+s4_o4_dup_branch             LR view user:someuser1                       k=3 [somesystem]
+s4_o4_dup_branch             check system:somesystem#view@user:someuser1  k=1 ALLOW
+s4_o4_dup_branch             check system:somesystem#view@user:someuser1  k=2 ALLOW
+s4_o4_dup_branch             check system:somesystem#view@user:someuser1  k=3 ALLOW
+s4_o4_dup_branch             LS system:somesystem#view type=user          k=1 [someuser1]
+s4_o4_dup_branch             LS system:somesystem#view type=user          k=2 [someuser1]
+s4_o4_dup_branch             LS system:somesystem#view type=user          k=3 [someuser1]
+s4_o4_dup_branch             LR view special_user:specialuser             k=1 [somesystem]
+s4_o4_dup_branch             LR view special_user:specialuser             k=2 [somesystem]
+s4_o4_dup_branch             LR view special_user:specialuser             k=3 [somesystem]
+s4_o4_dup_branch             check system:somesystem#view@special_user:specialuser k=1 ALLOW
+s4_o4_dup_branch             check system:somesystem#view@special_user:specialuser k=2 ALLOW
+s4_o4_dup_branch             check system:somesystem#view@special_user:specialuser k=3 ALLOW
+s4_o4_dup_branch             LS system:somesystem#view type=special_user  k=1 [specialuser]
+s4_o4_dup_branch             LS system:somesystem#view type=special_user  k=2 [specialuser]
+s4_o4_dup_branch             LS system:somesystem#view type=special_user  k=3 [specialuser]
+# fixed-v1.47.1 lr3  (derived from bench/authzbugbench/stage0/ghsa-9m7r-g8hg-x3vr/logs/fixed-v1.47.1.lr3.s5_o4_drop_arrow.part)
+s5_o4_drop_arrow             LR view user:someuser1                       k=1 [somesystem]
+s5_o4_drop_arrow             LR view user:someuser1                       k=2 [somesystem]
+s5_o4_drop_arrow             LR view user:someuser1                       k=3 [somesystem]
+s5_o4_drop_arrow             check system:somesystem#view@user:someuser1  k=1 ALLOW
+s5_o4_drop_arrow             check system:somesystem#view@user:someuser1  k=2 ALLOW
+s5_o4_drop_arrow             check system:somesystem#view@user:someuser1  k=3 ALLOW
+s5_o4_drop_arrow             LS system:somesystem#view type=user          k=1 [someuser1]
+s5_o4_drop_arrow             LS system:somesystem#view type=user          k=2 [someuser1]
+s5_o4_drop_arrow             LS system:somesystem#view type=user          k=3 [someuser1]
+s5_o4_drop_arrow             LR view special_user:specialuser             k=1 [somesystem]
+s5_o4_drop_arrow             LR view special_user:specialuser             k=2 [somesystem]
+s5_o4_drop_arrow             LR view special_user:specialuser             k=3 [somesystem]
+s5_o4_drop_arrow             check system:somesystem#view@special_user:specialuser k=1 ALLOW
+s5_o4_drop_arrow             check system:somesystem#view@special_user:specialuser k=2 ALLOW
+s5_o4_drop_arrow             check system:somesystem#view@special_user:specialuser k=3 ALLOW
+s5_o4_drop_arrow             LS system:somesystem#view type=special_user  k=1 [specialuser]
+s5_o4_drop_arrow             LS system:somesystem#view type=special_user  k=2 [specialuser]
+s5_o4_drop_arrow             LS system:somesystem#view type=special_user  k=3 [specialuser]

@@ -1,0 +1,241 @@
+{
+ "unit_version": "zl-unit/3",
+ "unit_id": "u_1e1758bc25d4e601",
+ "seed": 65111,
+ "module": {
+  "ir_version": "zl-ir/3",
+  "types": [
+   {
+    "name": "special_user",
+    "relations": []
+   },
+   {
+    "name": "user",
+    "relations": [
+     {
+      "name": "special_user",
+      "allowed": [],
+      "expr": {
+       "op": "computed",
+       "relation": "special_user_mapping"
+      }
+     },
+     {
+      "name": "special_user_mapping",
+      "allowed": [
+       {
+        "type": "special_user"
+       }
+      ],
+      "expr": {
+       "op": "this"
+      }
+     }
+    ]
+   },
+   {
+    "name": "group",
+    "relations": [
+     {
+      "name": "member",
+      "allowed": [
+       {
+        "type": "user"
+       }
+      ],
+      "expr": {
+       "op": "this"
+      }
+     },
+     {
+      "name": "membership",
+      "allowed": [],
+      "expr": {
+       "op": "union",
+       "args": [
+        {
+         "op": "computed",
+         "relation": "member"
+        },
+        {
+         "op": "arrow",
+         "tupleset": "member",
+         "relation": "special_user"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "name": "system",
+    "relations": [
+     {
+      "name": "view",
+      "allowed": [],
+      "expr": {
+       "op": "union",
+       "args": [
+        {
+         "op": "computed",
+         "relation": "viewer"
+        },
+        {
+         "op": "arrow",
+         "tupleset": "viewer",
+         "relation": "special_user"
+        }
+       ]
+      }
+     },
+     {
+      "name": "viewer",
+      "allowed": [
+       {
+        "type": "user"
+       },
+       {
+        "type": "group",
+        "relation": "membership"
+       }
+      ],
+      "expr": {
+       "op": "this"
+      }
+     }
+    ]
+   }
+  ],
+  "conditions": []
+ },
+ "tuples": [
+  {
+   "object": {
+    "type": "system",
+    "id": "somesystem"
+   },
+   "relation": "viewer",
+   "subject": {
+    "type": "group",
+    "id": "somegroup",
+    "relation": "membership"
+   },
+   "origin": "handwritten"
+  },
+  {
+   "object": {
+    "type": "group",
+    "id": "somegroup"
+   },
+   "relation": "member",
+   "subject": {
+    "type": "user",
+    "id": "someuser1"
+   },
+   "origin": "handwritten"
+  },
+  {
+   "object": {
+    "type": "user",
+    "id": "someuser1"
+   },
+   "relation": "special_user_mapping",
+   "subject": {
+    "type": "special_user",
+    "id": "specialuser"
+   },
+   "origin": "handwritten"
+  }
+ ],
+ "opseq": [],
+ "queries": [
+  {
+   "kind": "list_objects",
+   "subject": {
+    "type": "special_user",
+    "id": "specialuser"
+   },
+   "relation": "view",
+   "object_type": "system",
+   "consistency": {
+    "mode": "fully_consistent"
+   }
+  },
+  {
+   "kind": "check",
+   "subject": {
+    "type": "special_user",
+    "id": "specialuser"
+   },
+   "relation": "view",
+   "object": {
+    "type": "system",
+    "id": "somesystem"
+   },
+   "consistency": {
+    "mode": "fully_consistent"
+   }
+  },
+  {
+   "kind": "list_subjects",
+   "object": {
+    "type": "system",
+    "id": "somesystem"
+   },
+   "relation": "view",
+   "subject_type": "special_user",
+   "consistency": {
+    "mode": "fully_consistent"
+   }
+  },
+  {
+   "kind": "list_objects",
+   "subject": {
+    "type": "user",
+    "id": "someuser1"
+   },
+   "relation": "view",
+   "object_type": "system",
+   "consistency": {
+    "mode": "fully_consistent"
+   }
+  }
+ ],
+ "admitted_stratified": true,
+ "provenance": {
+  "generator": "handwritten",
+  "generator_rules": [
+   "stage0:ghsa-9m7r-g8hg-x3vr",
+   "src:advisory+fix-8c2edbe arrowsublr.yaml",
+   "ir-rule2-violation:arrow-tupleset-admits-userset(system.viewer allows group#membership)",
+   "ir-rule2-violation:arrow-target-missing-on-allowed-type(group has no special_user)"
+  ],
+  "shape_vector": {
+   "operators": {
+    "this": 4,
+    "computed": 3,
+    "arrow": 2,
+    "union": 2
+   },
+   "max_depth": 2,
+   "recursion": "none",
+   "wildcard": "none",
+   "condition": "none",
+   "fanout": "f1",
+   "query_class": [
+    "point",
+    "enumerate"
+   ]
+  },
+  "derived_from_bug": true,
+  "witness_target": {
+   "query_index": 1,
+   "verdict": "ALLOW"
+  },
+  "extended_features": [
+   "arrow_target_partial",
+   "arrow_tupleset_userset"
+  ]
+ },
+ "ir_tier": "extended"
+}

@@ -1,0 +1,42 @@
+[
+ {
+  "resource": {
+   "objectType": "system",
+   "objectId": "somesystem"
+  },
+  "relation": "viewer",
+  "subject": {
+   "object": {
+    "objectType": "group",
+    "objectId": "somegroup"
+   },
+   "optionalRelation": "membership"
+  }
+ },
+ {
+  "resource": {
+   "objectType": "group",
+   "objectId": "somegroup"
+  },
+  "relation": "member",
+  "subject": {
+   "object": {
+    "objectType": "user",
+    "objectId": "someuser1"
+   }
+  }
+ },
+ {
+  "resource": {
+   "objectType": "user",
+   "objectId": "someuser1"
+  },
+  "relation": "special_user_mapping",
+  "subject": {
+   "object": {
+    "objectType": "special_user",
+    "objectId": "specialuser"
+   }
+  }
+ }
+]

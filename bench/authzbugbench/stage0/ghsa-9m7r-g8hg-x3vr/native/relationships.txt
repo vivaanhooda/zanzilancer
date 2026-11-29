@@ -1,0 +1,3 @@
+system:somesystem#viewer@group:somegroup#membership
+group:somegroup#member@user:someuser1
+user:someuser1#special_user_mapping@special_user:specialuser

@@ -1,0 +1,704 @@
+{
+ "scenarios": [
+  {
+   "name": "s1_advisory",
+   "model": "definition special_user {}\n\ndefinition user {\n\trelation special_user_mapping: special_user\n\tpermission special_user = special_user_mapping\n}\n\ndefinition group {\n\trelation member: user\n\tpermission membership = member + member->special_user\n}\n\ndefinition system {\n\trelation viewer: user | group#membership\n\tpermission view = viewer + viewer->special_user\n}\n",
+   "tuples": [
+    {
+     "resource": {
+      "objectType": "system",
+      "objectId": "somesystem"
+     },
+     "relation": "viewer",
+     "subject": {
+      "object": {
+       "objectType": "group",
+       "objectId": "somegroup"
+      },
+      "optionalRelation": "membership"
+     }
+    },
+    {
+     "resource": {
+      "objectType": "group",
+      "objectId": "somegroup"
+     },
+     "relation": "member",
+     "subject": {
+      "object": {
+       "objectType": "user",
+       "objectId": "someuser1"
+      }
+     }
+    },
+    {
+     "resource": {
+      "objectType": "user",
+      "objectId": "someuser1"
+     },
+     "relation": "special_user_mapping",
+     "subject": {
+      "object": {
+       "objectType": "special_user",
+       "objectId": "specialuser"
+      }
+     }
+    }
+   ],
+   "steps": [
+    {
+     "label": "LR view user:someuser1",
+     "api": "lookup_resources",
+     "repeat": 3,
+     "body": {
+      "resourceObjectType": "system",
+      "permission": "view",
+      "subject": {
+       "object": {
+        "objectType": "user",
+        "objectId": "someuser1"
+       }
+      }
+     }
+    },
+    {
+     "label": "check system:somesystem#view@user:someuser1",
+     "api": "check",
+     "repeat": 3,
+     "body": {
+      "resource": {
+       "objectType": "system",
+       "objectId": "somesystem"
+      },
+      "permission": "view",
+      "subject": {
+       "object": {
+        "objectType": "user",
+        "objectId": "someuser1"
+       }
+      }
+     }
+    },
+    {
+     "label": "LS system:somesystem#view type=user",
+     "api": "lookup_subjects",
+     "repeat": 3,
+     "body": {
+      "resource": {
+       "objectType": "system",
+       "objectId": "somesystem"
+      },
+      "permission": "view",
+      "subjectObjectType": "user"
+     }
+    },
+    {
+     "label": "LR view special_user:specialuser",
+     "api": "lookup_resources",
+     "repeat": 3,
+     "body": {
+      "resourceObjectType": "system",
+      "permission": "view",
+      "subject": {
+       "object": {
+        "objectType": "special_user",
+        "objectId": "specialuser"
+       }
+      }
+     }
+    },
+    {
+     "label": "check system:somesystem#view@special_user:specialuser",
+     "api": "check",
+     "repeat": 3,
+     "body": {
+      "resource": {
+       "objectType": "system",
+       "objectId": "somesystem"
+      },
+      "permission": "view",
+      "subject": {
+       "object": {
+        "objectType": "special_user",
+        "objectId": "specialuser"
+       }
+      }
+     }
+    },
+    {
+     "label": "LS system:somesystem#view type=special_user",
+     "api": "lookup_subjects",
+     "repeat": 3,
+     "body": {
+      "resource": {
+       "objectType": "system",
+       "objectId": "somesystem"
+      },
+      "permission": "view",
+      "subjectObjectType": "special_user"
+     }
+    }
+   ]
+  },
+  {
+   "name": "s2_o4_commute",
+   "model": "definition special_user {}\n\ndefinition user {\n\trelation special_user_mapping: special_user\n\tpermission special_user = special_user_mapping\n}\n\ndefinition group {\n\trelation member: user\n\tpermission membership = member + member->special_user\n}\n\ndefinition system {\n\trelation viewer: user | group#membership\n\tpermission view = viewer->special_user + viewer\n}\n",
+   "tuples": [
+    {
+     "resource": {
+      "objectType": "system",
+      "objectId": "somesystem"
+     },
+     "relation": "viewer",
+     "subject": {
+      "object": {
+       "objectType": "group",
+       "objectId": "somegroup"
+      },
+      "optionalRelation": "membership"
+     }
+    },
+    {
+     "resource": {
+      "objectType": "group",
+      "objectId": "somegroup"
+     },
+     "relation": "member",
+     "subject": {
+      "object": {
+       "objectType": "user",
+       "objectId": "someuser1"
+      }
+     }
+    },
+    {
+     "resource": {
+      "objectType": "user",
+      "objectId": "someuser1"
+     },
+     "relation": "special_user_mapping",
+     "subject": {
+      "object": {
+       "objectType": "special_user",
+       "objectId": "specialuser"
+      }
+     }
+    }
+   ],
+   "steps": [
+    {
+     "label": "LR view user:someuser1",
+     "api": "lookup_resources",
+     "repeat": 3,
+     "body": {
+      "resourceObjectType": "system",
+      "permission": "view",
+      "subject": {
+       "object": {
+        "objectType": "user",
+        "objectId": "someuser1"
+       }
+      }
+     }
+    },
+    {
+     "label": "check system:somesystem#view@user:someuser1",
+     "api": "check",
+     "repeat": 3,
+     "body": {
+      "resource": {
+       "objectType": "system",
+       "objectId": "somesystem"
+      },
+      "permission": "view",
+      "subject": {
+       "object": {
+        "objectType": "user",
+        "objectId": "someuser1"
+       }
+      }
+     }
+    },
+    {
+     "label": "LS system:somesystem#view type=user",
+     "api": "lookup_subjects",
+     "repeat": 3,
+     "body": {
+      "resource": {
+       "objectType": "system",
+       "objectId": "somesystem"
+      },
+      "permission": "view",
+      "subjectObjectType": "user"
+     }
+    },
+    {
+     "label": "LR view special_user:specialuser",
+     "api": "lookup_resources",
+     "repeat": 3,
+     "body": {
+      "resourceObjectType": "system",
+      "permission": "view",
+      "subject": {
+       "object": {
+        "objectType": "special_user",
+        "objectId": "specialuser"
+       }
+      }
+     }
+    },
+    {
+     "label": "check system:somesystem#view@special_user:specialuser",
+     "api": "check",
+     "repeat": 3,
+     "body": {
+      "resource": {
+       "objectType": "system",
+       "objectId": "somesystem"
+      },
+      "permission": "view",
+      "subject": {
+       "object": {
+        "objectType": "special_user",
+        "objectId": "specialuser"
+       }
+      }
+     }
+    },
+    {
+     "label": "LS system:somesystem#view type=special_user",
+     "api": "lookup_subjects",
+     "repeat": 3,
+     "body": {
+      "resource": {
+       "objectType": "system",
+       "objectId": "somesystem"
+      },
+      "permission": "view",
+      "subjectObjectType": "special_user"
+     }
+    }
+   ]
+  },
+  {
+   "name": "s3_o4_extract",
+   "model": "definition special_user {}\n\ndefinition user {\n\trelation special_user_mapping: special_user\n\tpermission special_user = special_user_mapping\n}\n\ndefinition group {\n\trelation member: user\n\tpermission membership = member + member->special_user\n}\n\ndefinition system {\n\trelation viewer: user | group#membership\n\tpermission viewer_p = viewer\n\tpermission view = viewer_p + viewer->special_user\n}\n",
+   "tuples": [
+    {
+     "resource": {
+      "objectType": "system",
+      "objectId": "somesystem"
+     },
+     "relation": "viewer",
+     "subject": {
+      "object": {
+       "objectType": "group",
+       "objectId": "somegroup"
+      },
+      "optionalRelation": "membership"
+     }
+    },
+    {
+     "resource": {
+      "objectType": "group",
+      "objectId": "somegroup"
+     },
+     "relation": "member",
+     "subject": {
+      "object": {
+       "objectType": "user",
+       "objectId": "someuser1"
+      }
+     }
+    },
+    {
+     "resource": {
+      "objectType": "user",
+      "objectId": "someuser1"
+     },
+     "relation": "special_user_mapping",
+     "subject": {
+      "object": {
+       "objectType": "special_user",
+       "objectId": "specialuser"
+      }
+     }
+    }
+   ],
+   "steps": [
+    {
+     "label": "LR view user:someuser1",
+     "api": "lookup_resources",
+     "repeat": 3,
+     "body": {
+      "resourceObjectType": "system",
+      "permission": "view",
+      "subject": {
+       "object": {
+        "objectType": "user",
+        "objectId": "someuser1"
+       }
+      }
+     }
+    },
+    {
+     "label": "check system:somesystem#view@user:someuser1",
+     "api": "check",
+     "repeat": 3,
+     "body": {
+      "resource": {
+       "objectType": "system",
+       "objectId": "somesystem"
+      },
+      "permission": "view",
+      "subject": {
+       "object": {
+        "objectType": "user",
+        "objectId": "someuser1"
+       }
+      }
+     }
+    },
+    {
+     "label": "LS system:somesystem#view type=user",
+     "api": "lookup_subjects",
+     "repeat": 3,
+     "body": {
+      "resource": {
+       "objectType": "system",
+       "objectId": "somesystem"
+      },
+      "permission": "view",
+      "subjectObjectType": "user"
+     }
+    },
+    {
+     "label": "LR view special_user:specialuser",
+     "api": "lookup_resources",
+     "repeat": 3,
+     "body": {
+      "resourceObjectType": "system",
+      "permission": "view",
+      "subject": {
+       "object": {
+        "objectType": "special_user",
+        "objectId": "specialuser"
+       }
+      }
+     }
+    },
+    {
+     "label": "check system:somesystem#view@special_user:specialuser",
+     "api": "check",
+     "repeat": 3,
+     "body": {
+      "resource": {
+       "objectType": "system",
+       "objectId": "somesystem"
+      },
+      "permission": "view",
+      "subject": {
+       "object": {
+        "objectType": "special_user",
+        "objectId": "specialuser"
+       }
+      }
+     }
+    },
+    {
+     "label": "LS system:somesystem#view type=special_user",
+     "api": "lookup_subjects",
+     "repeat": 3,
+     "body": {
+      "resource": {
+       "objectType": "system",
+       "objectId": "somesystem"
+      },
+      "permission": "view",
+      "subjectObjectType": "special_user"
+     }
+    }
+   ]
+  },
+  {
+   "name": "s4_o4_dup_branch",
+   "model": "definition special_user {}\n\ndefinition user {\n\trelation special_user_mapping: special_user\n\tpermission special_user = special_user_mapping\n}\n\ndefinition group {\n\trelation member: user\n\tpermission membership = member + member->special_user\n}\n\ndefinition system {\n\trelation viewer: user | group#membership\n\tpermission view = viewer + viewer + viewer->special_user\n}\n",
+   "tuples": [
+    {
+     "resource": {
+      "objectType": "system",
+      "objectId": "somesystem"
+     },
+     "relation": "viewer",
+     "subject": {
+      "object": {
+       "objectType": "group",
+       "objectId": "somegroup"
+      },
+      "optionalRelation": "membership"
+     }
+    },
+    {
+     "resource": {
+      "objectType": "group",
+      "objectId": "somegroup"
+     },
+     "relation": "member",
+     "subject": {
+      "object": {
+       "objectType": "user",
+       "objectId": "someuser1"
+      }
+     }
+    },
+    {
+     "resource": {
+      "objectType": "user",
+      "objectId": "someuser1"
+     },
+     "relation": "special_user_mapping",
+     "subject": {
+      "object": {
+       "objectType": "special_user",
+       "objectId": "specialuser"
+      }
+     }
+    }
+   ],
+   "steps": [
+    {
+     "label": "LR view user:someuser1",
+     "api": "lookup_resources",
+     "repeat": 3,
+     "body": {
+      "resourceObjectType": "system",
+      "permission": "view",
+      "subject": {
+       "object": {
+        "objectType": "user",
+        "objectId": "someuser1"
+       }
+      }
+     }
+    },
+    {
+     "label": "check system:somesystem#view@user:someuser1",
+     "api": "check",
+     "repeat": 3,
+     "body": {
+      "resource": {
+       "objectType": "system",
+       "objectId": "somesystem"
+      },
+      "permission": "view",
+      "subject": {
+       "object": {
+        "objectType": "user",
+        "objectId": "someuser1"
+       }
+      }
+     }
+    },
+    {
+     "label": "LS system:somesystem#view type=user",
+     "api": "lookup_subjects",
+     "repeat": 3,
+     "body": {
+      "resource": {
+       "objectType": "system",
+       "objectId": "somesystem"
+      },
+      "permission": "view",
+      "subjectObjectType": "user"
+     }
+    },
+    {
+     "label": "LR view special_user:specialuser",
+     "api": "lookup_resources",
+     "repeat": 3,
+     "body": {
+      "resourceObjectType": "system",
+      "permission": "view",
+      "subject": {
+       "object": {
+        "objectType": "special_user",
+        "objectId": "specialuser"
+       }
+      }
+     }
+    },
+    {
+     "label": "check system:somesystem#view@special_user:specialuser",
+     "api": "check",
+     "repeat": 3,
+     "body": {
+      "resource": {
+       "objectType": "system",
+       "objectId": "somesystem"
+      },
+      "permission": "view",
+      "subject": {
+       "object": {
+        "objectType": "special_user",
+        "objectId": "specialuser"
+       }
+      }
+     }
+    },
+    {
+     "label": "LS system:somesystem#view type=special_user",
+     "api": "lookup_subjects",
+     "repeat": 3,
+     "body": {
+      "resource": {
+       "objectType": "system",
+       "objectId": "somesystem"
+      },
+      "permission": "view",
+      "subjectObjectType": "special_user"
+     }
+    }
+   ]
+  },
+  {
+   "name": "s5_o4_drop_arrow",
+   "model": "definition special_user {}\n\ndefinition user {\n\trelation special_user_mapping: special_user\n\tpermission special_user = special_user_mapping\n}\n\ndefinition group {\n\trelation member: user\n\tpermission membership = member + member->special_user\n}\n\ndefinition system {\n\trelation viewer: user | group#membership\n\tpermission view = viewer\n}\n",
+   "tuples": [
+    {
+     "resource": {
+      "objectType": "system",
+      "objectId": "somesystem"
+     },
+     "relation": "viewer",
+     "subject": {
+      "object": {
+       "objectType": "group",
+       "objectId": "somegroup"
+      },
+      "optionalRelation": "membership"
+     }
+    },
+    {
+     "resource": {
+      "objectType": "group",
+      "objectId": "somegroup"
+     },
+     "relation": "member",
+     "subject": {
+      "object": {
+       "objectType": "user",
+       "objectId": "someuser1"
+      }
+     }
+    },
+    {
+     "resource": {
+      "objectType": "user",
+      "objectId": "someuser1"
+     },
+     "relation": "special_user_mapping",
+     "subject": {
+      "object": {
+       "objectType": "special_user",
+       "objectId": "specialuser"
+      }
+     }
+    }
+   ],
+   "steps": [
+    {
+     "label": "LR view user:someuser1",
+     "api": "lookup_resources",
+     "repeat": 3,
+     "body": {
+      "resourceObjectType": "system",
+      "permission": "view",
+      "subject": {
+       "object": {
+        "objectType": "user",
+        "objectId": "someuser1"
+       }
+      }
+     }
+    },
+    {
+     "label": "check system:somesystem#view@user:someuser1",
+     "api": "check",
+     "repeat": 3,
+     "body": {
+      "resource": {
+       "objectType": "system",
+       "objectId": "somesystem"
+      },
+      "permission": "view",
+      "subject": {
+       "object": {
+        "objectType": "user",
+        "objectId": "someuser1"
+       }
+      }
+     }
+    },
+    {
+     "label": "LS system:somesystem#view type=user",
+     "api": "lookup_subjects",
+     "repeat": 3,
+     "body": {
+      "resource": {
+       "objectType": "system",
+       "objectId": "somesystem"
+      },
+      "permission": "view",
+      "subjectObjectType": "user"
+     }
+    },
+    {
+     "label": "LR view special_user:specialuser",
+     "api": "lookup_resources",
+     "repeat": 3,
+     "body": {
+      "resourceObjectType": "system",
+      "permission": "view",
+      "subject": {
+       "object": {
+        "objectType": "special_user",
+        "objectId": "specialuser"
+       }
+      }
+     }
+    },
+    {
+     "label": "check system:somesystem#view@special_user:specialuser",
+     "api": "check",
+     "repeat": 3,
+     "body": {
+      "resource": {
+       "objectType": "system",
+       "objectId": "somesystem"
+      },
+      "permission": "view",
+      "subject": {
+       "object": {
+        "objectType": "special_user",
+        "objectId": "specialuser"
+       }
+      }
+     }
+    },
+    {
+     "label": "LS system:somesystem#view type=special_user",
+     "api": "lookup_subjects",
+     "repeat": 3,
+     "body": {
+      "resource": {
+       "objectType": "system",
+       "objectId": "somesystem"
+      },
+      "permission": "view",
+      "subjectObjectType": "special_user"
+     }
+    }
+   ]
+  }
+ ]
+}
