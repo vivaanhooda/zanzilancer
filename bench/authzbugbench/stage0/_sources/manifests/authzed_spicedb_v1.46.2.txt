@@ -1,0 +1,12 @@
+Name:      docker.io/authzed/spicedb:v1.46.2
+MediaType: application/vnd.docker.distribution.manifest.list.v2+json
+Digest:    sha256:f84a381f5557d2dc9915aa2fffb4cedd5400d43e10e30c16f35b53afdf08a3b6
+           
+Manifests: 
+  Name:      docker.io/authzed/spicedb:v1.46.2@sha256:5ab61d383a32f679449612b370aca846db8cc0657c9f7750f4b81fdbdce42d51
+  MediaType: application/vnd.docker.distribution.manifest.v2+json
+  Platform:  linux/amd64
+             
+  Name:      docker.io/authzed/spicedb:v1.46.2@sha256:4dd450de6330838c27d8e474e3332873b845852dfd7e587fa7b4f3ddfb868eb1
+  MediaType: application/vnd.docker.distribution.manifest.v2+json
+  Platform:  linux/arm64

@@ -1,0 +1,12 @@
+Name:      docker.io/openfga/openfga:v1.5.2
+MediaType: application/vnd.docker.distribution.manifest.list.v2+json
+Digest:    sha256:746d3a540f505acd33a6990a0a31ce1f7cf8cf2861a9a722bcd5a57a0dead84f
+           
+Manifests: 
+  Name:      docker.io/openfga/openfga:v1.5.2@sha256:392e41b327bae12d29d60c096ee7490fc07d2bd4a5a64612cdbf9c4b773017b5
+  MediaType: application/vnd.docker.distribution.manifest.v2+json
+  Platform:  linux/amd64
+             
+  Name:      docker.io/openfga/openfga:v1.5.2@sha256:340fc433d6ba9c8bf8d82498f8f7b00b14219e13022728dd8081e7fa608743d9
+  MediaType: application/vnd.docker.distribution.manifest.v2+json
+  Platform:  linux/arm64
