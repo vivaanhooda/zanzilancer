@@ -1,0 +1,326 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.zl
+#1 transferring dockerfile: 820B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for cgr.dev/chainguard/static@sha256:b2e1c3d3627093e54f6805823e73edd17ab93d6c7202e672988080c863e0412b
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/golang:1.25.1-alpine@sha256:b6ed3fd0452c0e9bcdef5597f29cc1418f61672e9d3a2f55bf02e7222c014abd
+#3 DONE 3.0s
+
+#2 [internal] load metadata for cgr.dev/chainguard/static@sha256:b2e1c3d3627093e54f6805823e73edd17ab93d6c7202e672988080c863e0412b
+#2 DONE 4.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [stage-1 1/2] FROM cgr.dev/chainguard/static@sha256:b2e1c3d3627093e54f6805823e73edd17ab93d6c7202e672988080c863e0412b
+#5 resolve cgr.dev/chainguard/static@sha256:b2e1c3d3627093e54f6805823e73edd17ab93d6c7202e672988080c863e0412b 0.0s done
+#5 DONE 0.0s
+
+#6 [builder 1/4] FROM docker.io/library/golang:1.25.1-alpine@sha256:b6ed3fd0452c0e9bcdef5597f29cc1418f61672e9d3a2f55bf02e7222c014abd
+#6 resolve docker.io/library/golang:1.25.1-alpine@sha256:b6ed3fd0452c0e9bcdef5597f29cc1418f61672e9d3a2f55bf02e7222c014abd 0.0s done
+#6 sha256:fb1263033b96d9290f4969661ad0abb50c064aa016a442c57ef7309a1372f7ce 0B / 126B 0.2s
+#6 sha256:4681030a890db37290ab2fddf45adb75dbd1fbf983ba1b16efefb7221b97b1ec 0B / 57.56MB 0.2s
+#6 sha256:b21357df949f743a56d3417cb15486b8a5579e1b74b558f43b89f72158c8010f 0B / 284.70kB 0.2s
+#6 ...
+
+#7 [internal] load build context
+#7 transferring context: 15.13MB 0.2s done
+#7 DONE 0.2s
+
+#6 [builder 1/4] FROM docker.io/library/golang:1.25.1-alpine@sha256:b6ed3fd0452c0e9bcdef5597f29cc1418f61672e9d3a2f55bf02e7222c014abd
+#6 sha256:fb1263033b96d9290f4969661ad0abb50c064aa016a442c57ef7309a1372f7ce 126B / 126B 0.3s done
+#6 sha256:6e174226ea690ced550e5641249a412cdbefd2d09871f3e64ab52137a54ba606 0B / 4.13MB 0.2s
+#6 sha256:4681030a890db37290ab2fddf45adb75dbd1fbf983ba1b16efefb7221b97b1ec 4.19MB / 57.56MB 1.1s
+#6 sha256:b21357df949f743a56d3417cb15486b8a5579e1b74b558f43b89f72158c8010f 284.70kB / 284.70kB 1.2s done
+#6 sha256:4681030a890db37290ab2fddf45adb75dbd1fbf983ba1b16efefb7221b97b1ec 7.34MB / 57.56MB 1.5s
+#6 sha256:4681030a890db37290ab2fddf45adb75dbd1fbf983ba1b16efefb7221b97b1ec 10.49MB / 57.56MB 1.8s
+#6 sha256:6e174226ea690ced550e5641249a412cdbefd2d09871f3e64ab52137a54ba606 1.05MB / 4.13MB 1.8s
+#6 sha256:4681030a890db37290ab2fddf45adb75dbd1fbf983ba1b16efefb7221b97b1ec 13.63MB / 57.56MB 2.3s
+#6 sha256:4681030a890db37290ab2fddf45adb75dbd1fbf983ba1b16efefb7221b97b1ec 16.78MB / 57.56MB 2.6s
+#6 sha256:6e174226ea690ced550e5641249a412cdbefd2d09871f3e64ab52137a54ba606 2.10MB / 4.13MB 2.4s
+#6 sha256:4681030a890db37290ab2fddf45adb75dbd1fbf983ba1b16efefb7221b97b1ec 19.92MB / 57.56MB 3.0s
+#6 sha256:6e174226ea690ced550e5641249a412cdbefd2d09871f3e64ab52137a54ba606 3.15MB / 4.13MB 3.0s
+#6 sha256:4681030a890db37290ab2fddf45adb75dbd1fbf983ba1b16efefb7221b97b1ec 23.07MB / 57.56MB 3.5s
+#6 sha256:6e174226ea690ced550e5641249a412cdbefd2d09871f3e64ab52137a54ba606 4.13MB / 4.13MB 3.4s done
+#6 extracting sha256:6e174226ea690ced550e5641249a412cdbefd2d09871f3e64ab52137a54ba606
+#6 extracting sha256:6e174226ea690ced550e5641249a412cdbefd2d09871f3e64ab52137a54ba606 0.1s done
+#6 extracting sha256:b21357df949f743a56d3417cb15486b8a5579e1b74b558f43b89f72158c8010f 0.0s done
+#6 sha256:4681030a890db37290ab2fddf45adb75dbd1fbf983ba1b16efefb7221b97b1ec 26.21MB / 57.56MB 3.8s
+#6 sha256:4681030a890db37290ab2fddf45adb75dbd1fbf983ba1b16efefb7221b97b1ec 30.41MB / 57.56MB 4.2s
+#6 sha256:4681030a890db37290ab2fddf45adb75dbd1fbf983ba1b16efefb7221b97b1ec 33.55MB / 57.56MB 4.5s
+#6 sha256:4681030a890db37290ab2fddf45adb75dbd1fbf983ba1b16efefb7221b97b1ec 36.70MB / 57.56MB 4.8s
+#6 sha256:4681030a890db37290ab2fddf45adb75dbd1fbf983ba1b16efefb7221b97b1ec 40.89MB / 57.56MB 5.3s
+#6 sha256:4681030a890db37290ab2fddf45adb75dbd1fbf983ba1b16efefb7221b97b1ec 44.04MB / 57.56MB 5.7s
+#6 sha256:4681030a890db37290ab2fddf45adb75dbd1fbf983ba1b16efefb7221b97b1ec 47.19MB / 57.56MB 6.0s
+#6 sha256:4681030a890db37290ab2fddf45adb75dbd1fbf983ba1b16efefb7221b97b1ec 51.38MB / 57.56MB 6.5s
+#6 sha256:4681030a890db37290ab2fddf45adb75dbd1fbf983ba1b16efefb7221b97b1ec 55.57MB / 57.56MB 6.9s
+#6 sha256:4681030a890db37290ab2fddf45adb75dbd1fbf983ba1b16efefb7221b97b1ec 57.56MB / 57.56MB 7.2s done
+#6 extracting sha256:4681030a890db37290ab2fddf45adb75dbd1fbf983ba1b16efefb7221b97b1ec
+#6 extracting sha256:4681030a890db37290ab2fddf45adb75dbd1fbf983ba1b16efefb7221b97b1ec 1.3s done
+#6 DONE 8.6s
+
+#6 [builder 1/4] FROM docker.io/library/golang:1.25.1-alpine@sha256:b6ed3fd0452c0e9bcdef5597f29cc1418f61672e9d3a2f55bf02e7222c014abd
+#6 extracting sha256:fb1263033b96d9290f4969661ad0abb50c064aa016a442c57ef7309a1372f7ce done
+#6 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 done
+#6 DONE 8.6s
+
+#8 [builder 2/4] WORKDIR /go/src/app
+#8 DONE 0.4s
+
+#9 [builder 3/4] COPY . .
+#9 DONE 0.1s
+
+#10 [builder 4/4] RUN CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -ldflags "-s -w -X github.com/jzelinskie/cobrautil/v2.Version=v1.47.0" -o /out/spicedb ./cmd/spicedb
+#10 0.142 go: downloading github.com/muesli/roff v0.1.0
+#10 0.143 go: downloading github.com/rs/zerolog v1.34.0
+#10 0.143 go: downloading github.com/sercand/kuberesolver/v5 v5.1.1
+#10 0.144 go: downloading github.com/spf13/cobra v1.10.1
+#10 0.144 go: downloading github.com/muesli/mango-cobra v1.2.0
+#10 0.144 go: downloading github.com/go-errors/errors v1.5.1
+#10 0.144 go: downloading github.com/stretchr/testify v1.11.1
+#10 0.144 go: downloading google.golang.org/grpc v1.75.1
+#10 0.145 go: downloading github.com/authzed/authzed-go v1.5.1-0.20250909211335-16b58d03994c
+#10 0.393 go: downloading google.golang.org/genproto/googleapis/rpc v0.0.0-20250908214217-97024824d090
+#10 0.425 go: downloading google.golang.org/protobuf v1.36.9
+#10 1.125 go: downloading github.com/KimMachineGun/automemlimit v0.7.2
+#10 1.128 go: downloading google.golang.org/genproto v0.0.0-20250908214217-97024824d090
+#10 1.416 go: downloading github.com/authzed/consistent v0.2.0
+#10 1.494 go: downloading github.com/authzed/grpcutil v0.0.0-20240123194739-2ea1e3d2d98b
+#10 1.499 go: downloading github.com/ccoveille/go-safecast v1.6.1
+#10 1.499 go: downloading github.com/cespare/xxhash/v2 v2.3.0
+#10 1.500 go: downloading github.com/creasty/defaults v1.8.0
+#10 1.540 go: downloading github.com/dustin/go-humanize v1.0.1
+#10 1.548 go: downloading github.com/ecordell/optgen v0.0.10-0.20230609182709-018141bf9698
+#10 1.576 go: downloading github.com/fatih/color v1.18.0
+#10 1.615 go: downloading github.com/felixge/fgprof v0.9.5
+#10 1.798 go: downloading github.com/go-logr/zerologr v1.2.3
+#10 1.915 go: downloading github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus v1.0.1
+#10 1.915 go: downloading github.com/grpc-ecosystem/go-grpc-middleware/v2 v2.3.2
+#10 1.972 go: downloading github.com/grpc-ecosystem/go-grpc-middleware v1.4.0
+#10 2.044 go: downloading github.com/jzelinskie/cobrautil/v2 v2.0.0-20240819150235-f7fe73942d0f
+#10 2.265 go: downloading github.com/pbnjay/memory v0.0.0-20210728143218-7b4eea64cf58
+#10 2.287 go: downloading github.com/prometheus/client_golang v1.22.0
+#10 2.390 go: downloading github.com/rs/cors v1.11.1
+#10 2.397 go: downloading github.com/sean-/sysexits v1.0.0
+#10 2.579 go: downloading github.com/spf13/pflag v1.0.10
+#10 2.614 go: downloading go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.63.0
+#10 2.614 go: downloading go.opentelemetry.io/otel/trace v1.38.0
+#10 2.830 go: downloading golang.org/x/sync v0.17.0
+#10 2.837 go: downloading sigs.k8s.io/controller-runtime v0.21.0
+#10 2.842 go: downloading github.com/go-sql-driver/mysql v1.9.2
+#10 2.864 go: downloading github.com/muesli/mango v0.1.0
+#10 2.865 go: downloading github.com/muesli/mango-pflag v0.1.0
+#10 2.982 go: downloading go.opentelemetry.io/otel v1.38.0
+#10 2.989 go: downloading github.com/mattn/go-colorable v0.1.14
+#10 3.000 go: downloading github.com/fsnotify/fsnotify v1.9.0
+#10 3.062 go: downloading github.com/envoyproxy/go-control-plane/envoy v1.32.4
+#10 3.085 go: downloading github.com/benbjohnson/clock v1.3.5
+#10 3.085 go: downloading github.com/hdrodz/tdigest v0.0.0-20230422191729-3d4528d8cfec
+#10 3.742 go: downloading resenje.org/singleflight v0.4.3
+#10 3.743 go: downloading github.com/grpc-ecosystem/grpc-gateway/v2 v2.27.2
+#10 3.743 go: downloading go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.63.0
+#10 3.967 go: downloading github.com/cenkalti/backoff/v4 v4.3.0
+#10 4.450 go: downloading buf.build/gen/go/prometheus/prometheus/protocolbuffers/go v1.36.6-20250320161912-af2aab87b1b3.1
+#10 4.451 go: downloading github.com/golang/snappy v1.0.0
+#10 4.520 go: downloading github.com/prometheus/client_model v0.6.2
+#10 4.551 go: downloading github.com/prometheus/common v0.64.0
+#10 4.559 go: downloading github.com/Yiling-J/theine-go v0.6.1
+#10 4.618 go: downloading github.com/jzelinskie/stringz v0.0.3
+#10 4.883 go: downloading github.com/maypok86/otter/v2 v2.1.0
+#10 4.883 go: downloading github.com/outcaste-io/ristretto v0.2.3
+#10 4.886 go: downloading github.com/mostynb/go-grpc-compression v1.2.3
+#10 4.887 go: downloading github.com/aws/aws-sdk-go-v2 v1.36.4
+#10 4.907 go: downloading github.com/aws/aws-sdk-go-v2/config v1.29.16
+#10 5.064 go: downloading github.com/aws/aws-sdk-go-v2/feature/rds/auth v1.5.12
+#10 5.065 go: downloading github.com/rs/xid v1.6.0
+#10 5.080 go: downloading golang.org/x/mod v0.28.0
+#10 5.085 go: downloading github.com/mattn/go-isatty v0.0.20
+#10 5.087 go: downloading github.com/google/pprof v0.0.0-20250607225305-033d6d78b36a
+#10 5.099 go: downloading buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go v1.36.8-20250717185734-6c6e0d3c608e.1
+#10 5.099 go: downloading github.com/envoyproxy/protoc-gen-validate v1.2.1
+#10 5.110 go: downloading github.com/planetscale/vtprotobuf v0.6.1-0.20240917153116-6f2963f01587
+#10 5.435 go: downloading google.golang.org/genproto/googleapis/api v0.0.0-20250908214217-97024824d090
+#10 5.529 go: downloading github.com/certifi/gocertifi v0.0.0-20210507211836-431795d63e8d
+#10 5.736 go: downloading github.com/go-logr/logr v1.4.3
+#10 5.736 go: downloading github.com/beorn7/perks v1.0.1
+#10 5.737 go: downloading github.com/prometheus/procfs v0.15.1
+#10 5.806 go: downloading github.com/joho/godotenv v1.5.1
+#10 5.806 go: downloading github.com/spf13/viper v1.17.0
+#10 5.806 go: downloading golang.org/x/net v0.44.0
+#10 5.807 go: downloading github.com/samber/slog-zerolog/v2 v2.7.3
+#10 5.808 go: downloading go.uber.org/automaxprocs v1.6.0
+#10 5.810 go: downloading go.opentelemetry.io/contrib/propagators/b3 v1.20.0
+#10 5.932 go: downloading go.opentelemetry.io/contrib/propagators/ot v1.20.0
+#10 5.932 go: downloading go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.33.0
+#10 5.932 go: downloading go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.33.0
+#10 6.106 go: downloading go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.22.0
+#10 6.106 go: downloading go.opentelemetry.io/otel/sdk v1.38.0
+#10 6.189 go: downloading github.com/Masterminds/squirrel v1.5.4
+#10 6.191 go: downloading github.com/Masterminds/semver v1.5.0
+#10 6.220 go: downloading github.com/google/uuid v1.6.0
+#10 6.228 go: downloading github.com/jackc/pgx/v5 v5.7.5
+#10 6.288 go: downloading cloud.google.com/go/spanner v1.85.0
+#10 6.310 go: downloading google.golang.org/api v0.249.0
+#10 6.311 go: downloading github.com/jzelinskie/persistent v0.0.0-20230816160542-1205ef8f0e15
+#10 6.350 go: downloading github.com/sourcegraph/go-lsp v0.0.0-20240223163137-f80c5dd31dfd
+#10 6.359 go: downloading github.com/sourcegraph/jsonrpc2 v0.2.1
+#10 6.362 go: downloading github.com/authzed/cel-go v0.20.2
+#10 6.589 go: downloading cloud.google.com/go v0.122.0
+#10 6.662 go: downloading go.opentelemetry.io/otel/metric v1.38.0
+#10 6.732 go: downloading github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc
+#10 6.736 go: downloading github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2
+#10 6.810 go: downloading filippo.io/edwards25519 v1.1.0
+#10 6.810 go: downloading golang.org/x/sys v0.36.0
+#10 7.090 go: downloading github.com/cncf/xds/go v0.0.0-20250501225837-2ac532fd4443
+#10 7.093 go: downloading github.com/exaring/otelpgx v0.9.3
+#10 7.093 go: downloading github.com/jackc/pgx-zerolog v0.0.0-20230315001418-f978528409eb
+#10 7.093 go: downloading github.com/shopspring/decimal v1.4.0
+#10 7.094 go: downloading github.com/bits-and-blooms/bloom/v3 v3.7.0
+#10 7.095 go: downloading github.com/caio/go-tdigest/v4 v4.0.1
+#10 7.095 go: downloading github.com/puzpuzpuz/xsync/v4 v4.1.0
+#10 7.255 go: downloading go.uber.org/atomic v1.11.0
+#10 7.349 go: downloading github.com/dalzilio/rudd v1.1.1-0.20230806153452-9e08a6ea8170
+#10 7.355 go: downloading github.com/felixge/httpsnoop v1.0.4
+#10 7.399 go: downloading github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822
+#10 7.503 go: downloading github.com/hashicorp/go-memdb v1.3.5
+#10 7.503 go: downloading github.com/IBM/pgxpoolprometheus v1.1.2
+#10 7.515 go: downloading k8s.io/utils v0.0.0-20241104100929-3ea5e8cea738
+#10 7.515 go: downloading github.com/dlmiddlecote/sqlstats v1.0.2
+#10 7.515 go: downloading github.com/jackc/pgio v1.0.0
+#10 7.520 go: downloading github.com/ngrok/sqlmw v0.0.0-20220520173518-97c9c04efc79
+#10 7.530 go: downloading github.com/schollz/progressbar/v3 v3.18.0
+#10 7.531 go: downloading contrib.go.opencensus.io/exporter/prometheus v0.4.2
+#10 7.585 go: downloading github.com/cloudspannerecosystem/spanner-change-streams-tail v0.3.1
+#10 7.590 go: downloading go.opencensus.io v0.24.0
+#10 7.691 go: downloading gopkg.in/yaml.v3 v3.0.1
+#10 7.773 go: downloading k8s.io/apimachinery v0.33.0
+#10 7.880 go: downloading github.com/pkg/errors v0.9.1
+#10 7.904 go: downloading buf.build/gen/go/gogo/protobuf/protocolbuffers/go v1.36.6-20240617172848-e1dbca2775a7.1
+#10 7.907 go: downloading github.com/authzed/ctxkey v0.0.0-20250226155515-d49f99185584
+#10 7.910 go: downloading github.com/lithammer/fuzzysearch v1.1.8
+#10 7.919 go: downloading github.com/google/go-cmp v0.7.0
+#10 8.131 go: downloading golang.org/x/exp v0.0.0-20250819193227-8b4c13bb791b
+#10 8.152 go: downloading github.com/emirpasic/gods v1.18.1
+#10 8.276 go: downloading github.com/aws/smithy-go v1.22.2
+#10 8.342 go: downloading github.com/aws/aws-sdk-go-v2/credentials v1.17.69
+#10 8.367 go: downloading github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.16.31
+#10 8.367 go: downloading github.com/aws/aws-sdk-go-v2/internal/ini v1.8.3
+#10 8.367 go: downloading github.com/aws/aws-sdk-go-v2/service/sso v1.25.4
+#10 8.396 go: downloading github.com/aws/aws-sdk-go-v2/service/ssooidc v1.30.2
+#10 8.397 go: downloading github.com/aws/aws-sdk-go-v2/service/sts v1.33.21
+#10 8.399 go: downloading github.com/mitchellh/mapstructure v1.5.0
+#10 8.399 go: downloading github.com/sagikazarmark/slog-shim v0.1.0
+#10 8.399 go: downloading github.com/spf13/afero v1.14.0
+#10 8.401 go: downloading github.com/spf13/cast v1.5.1
+#10 8.416 go: downloading github.com/samber/slog-common v0.18.1
+#10 8.418 go: downloading github.com/lann/builder v0.0.0-20180802200727-47ae307949d0
+#10 8.437 go: downloading go.opentelemetry.io/proto/otlp v1.4.0
+#10 8.462 go: downloading go.uber.org/multierr v1.11.0
+#10 8.551 go: downloading gopkg.in/yaml.v2 v2.4.0
+#10 8.551 go: downloading github.com/jackc/pgpassfile v1.0.0
+#10 8.551 go: downloading github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761
+#10 8.571 go: downloading golang.org/x/crypto v0.42.0
+#10 8.571 go: downloading golang.org/x/text v0.29.0
+#10 8.606 go: downloading github.com/spiffe/go-spiffe/v2 v2.6.0
+#10 8.713 go: downloading github.com/stoewer/go-strcase v1.3.0
+#10 9.660 go: downloading cloud.google.com/go/iam v1.5.2
+#10 9.660 go: downloading cloud.google.com/go/longrunning v0.6.7
+#10 9.771 go: downloading cloud.google.com/go/monitoring v1.24.2
+#10 9.792 go: downloading github.com/googleapis/gax-go/v2 v2.15.0
+#10 10.31 go: downloading github.com/jackc/puddle/v2 v2.2.2
+#10 10.65 go: downloading github.com/GoogleCloudPlatform/grpc-gcp-go/grpcgcp v1.5.3
+#10 10.81 go: downloading go.opentelemetry.io/contrib/detectors/gcp v1.38.0
+#10 11.02 go: downloading go.opentelemetry.io/otel/sdk/metric v1.38.0
+#10 11.07 go: downloading github.com/go-logr/stdr v1.2.2
+#10 11.20 go: downloading go.opentelemetry.io/auto/sdk v1.1.0
+#10 11.20 go: downloading github.com/lthibault/jitterbug v2.0.0+incompatible
+#10 11.20 go: downloading golang.org/x/time v0.13.0
+#10 11.20 go: downloading cel.dev/expr v0.24.0
+#10 11.28 go: downloading github.com/bits-and-blooms/bitset v1.10.0
+#10 11.46 go: downloading github.com/hashicorp/go-immutable-radix v1.3.1
+#10 11.49 go: downloading k8s.io/client-go v0.33.0
+#10 11.59 go: downloading github.com/prometheus/statsd_exporter v0.22.7
+#10 11.72 go: downloading github.com/zeebo/xxh3 v1.0.2
+#10 12.55 go: downloading github.com/mitchellh/colorstring v0.0.0-20190213212951-d06e56a500db
+#10 12.56 go: downloading github.com/rivo/uniseg v0.4.7
+#10 12.79 go: downloading golang.org/x/term v0.35.0
+#10 12.83 go: downloading github.com/klauspost/compress v1.18.0
+#10 12.84 go: downloading github.com/subosito/gotenv v1.6.0
+#10 12.88 go: downloading github.com/hashicorp/hcl v1.0.0
+#10 12.94 go: downloading gopkg.in/ini.v1 v1.67.0
+#10 12.99 go: downloading github.com/magiconair/properties v1.8.7
+#10 13.05 go: downloading github.com/pelletier/go-toml/v2 v2.2.4
+#10 13.07 go: downloading github.com/aws/aws-sdk-go-v2/internal/configsources v1.3.35
+#10 13.07 go: downloading github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.12.3
+#10 13.41 go: downloading github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.12.16
+#10 13.42 go: downloading github.com/lann/ps v0.0.0-20150810152359-62de8c46ede0
+#10 13.43 go: downloading github.com/antlr4-go/antlr/v4 v4.13.0
+#10 13.45 go: downloading github.com/samber/lo v1.51.0
+#10 13.46 go: downloading github.com/go-jose/go-jose/v4 v4.1.2
+#10 14.03 go: downloading github.com/golang/groupcache v0.0.0-20241129210726-2c02b8208cf8
+#10 14.03 go: downloading cloud.google.com/go/compute/metadata v0.8.0
+#10 14.03 go: downloading github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp v1.29.0
+#10 14.09 go: downloading github.com/hashicorp/golang-lru v0.5.4
+#10 14.09 go: downloading github.com/go-kit/log v0.2.1
+#10 14.15 go: downloading k8s.io/klog/v2 v2.130.1
+#10 14.32 go: downloading k8s.io/api v0.33.0
+#10 14.43 go: downloading github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.6.35
+#10 14.50 go: downloading golang.org/x/oauth2 v0.31.0
+#10 15.56 go: downloading go.uber.org/goleak v1.3.0
+#10 15.66 go: downloading github.com/go-logfmt/logfmt v0.5.1
+#10 15.71 go: downloading github.com/gogo/protobuf v1.3.2
+#10 16.53 go: downloading sigs.k8s.io/randfill v1.0.0
+#10 16.58 go: downloading sigs.k8s.io/structured-merge-diff/v4 v4.6.0
+#10 16.71 go: downloading gopkg.in/inf.v0 v0.9.1
+#10 16.71 go: downloading sigs.k8s.io/json v0.0.0-20241010143419-9aa6b5e7a4b3
+#10 16.95 go: downloading github.com/google/gnostic-models v0.6.9
+#10 16.95 go: downloading github.com/fxamacker/cbor/v2 v2.7.0
+#10 17.05 go: downloading k8s.io/kube-openapi v0.0.0-20250318190949-c8a335a9a2ff
+#10 17.77 go: downloading gopkg.in/evanphx/json-patch.v4 v4.12.0
+#10 17.78 go: downloading sigs.k8s.io/yaml v1.5.0
+#10 17.78 go: downloading github.com/json-iterator/go v1.1.12
+#10 17.84 go: downloading github.com/x448/float16 v0.8.4
+#10 17.84 go: downloading github.com/go-openapi/swag v0.23.0
+#10 17.87 go: downloading github.com/go-openapi/jsonreference v0.20.2
+#10 17.88 go: downloading go.yaml.in/yaml/v2 v2.4.2
+#10 17.99 go: downloading github.com/emicklei/go-restful/v3 v3.11.0
+#10 18.01 go: downloading github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd
+#10 18.01 go: downloading github.com/modern-go/reflect2 v1.0.2
+#10 18.04 go: downloading github.com/mailru/easyjson v0.7.7
+#10 18.11 go: downloading github.com/go-openapi/jsonpointer v0.21.0
+#10 18.11 go: downloading github.com/josharian/intern v1.0.0
+#10 20.35 go: downloading cloud.google.com/go/auth v0.16.5
+#10 20.35 go: downloading github.com/googleapis/enterprise-certificate-proxy v0.3.6
+#10 20.35 go: downloading cloud.google.com/go/auth/oauth2adapt v0.2.8
+#10 20.35 go: downloading github.com/google/s2a-go v0.1.9
+#10 DONE 63.5s
+
+#11 [stage-1 2/2] COPY --from=builder /out/spicedb /usr/local/bin/spicedb
+#11 DONE 0.2s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 1.8s done
+#12 exporting manifest sha256:1f6662f7ce8fd46237e2b5650c66eed30a21258308b811b4cc2e9fa4ea4453aa done
+#12 exporting config sha256:9ccc4f03516d9f1294fc7bc6a8e8a6c0227b391d5c7da0a0e54b0ac7a308797b done
+#12 exporting attestation manifest sha256:8899196ee4ecccae5ddaa40e90906d52b2647765a3ca5dec60b1c46329fae853 done
+#12 exporting manifest list sha256:cdb005b3aa06b2fcd9959507852175a2e8758a7d4063fcecc97e00799afeea2a done
+#12 naming to docker.io/zl/spicedb:v1.47.0-build done
+#12 unpacking to docker.io/zl/spicedb:v1.47.0-build
+#12 ...
+
+#5 [stage-1 1/2] FROM cgr.dev/chainguard/static@sha256:b2e1c3d3627093e54f6805823e73edd17ab93d6c7202e672988080c863e0412b
+#5 sha256:db5aec13e2e0ac72e95aa635027fa73e6768e24c8dd0173177a42e9b0391c170 628.23kB / 628.23kB 1.5s done
+#5 DONE 1.5s
+
+#12 exporting to image
+#12 unpacking to docker.io/zl/spicedb:v1.47.0-build 1.8s done
+#12 DONE 3.6s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/mqzn4zdrf2n2r6520h9dyxxy0
+sha256:cdb005b3aa06b2fcd9959507852175a2e8758a7d4063fcecc97e00799afeea2a arm64
