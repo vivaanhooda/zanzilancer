@@ -1,0 +1,70 @@
+{
+  "manifest_version": "zl-manifest/2",
+  "_example": true,
+  "campaign_id": "c_2e7d2c03a9507ae2",
+  "run_mode": "blind",
+  "tool_commit": "0000000000000000000000000000000000000000",
+  "tool_dirty": false,
+  "engines": [
+    {
+      "name": "openfga",
+      "version": "vX.Y.Z",
+      "mode": "inproc",
+      "source": "go:github.com/openfga/openfga@vX.Y.Z",
+      "arch": "arm64",
+      "backend": "memory"
+    }
+  ],
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "budget": {
+    "wall_seconds": 86400
+  },
+  "generator_policy": {
+    "shape_covering": true,
+    "witness": true,
+    "state_seq": true,
+    "feedback": true,
+    "t": 2
+  },
+  "policy_sha": "823412d1eacb67956220e532959f0104603057c88704863ca38e7cd188fda812",
+  "oracle_set": [
+    "O1",
+    "O2",
+    "O3",
+    "O4",
+    "O5"
+  ],
+  "k_repeats": 3,
+  "config_matrix": [
+    {
+      "check_query_cache.enabled": false
+    },
+    {
+      "check_query_cache.enabled": true
+    }
+  ],
+  "config_matrix_sha": "b5039c325d7107d60895787cd759095631d3fe594913e6ff284434b254a46b4c",
+  "corpus_inputs": [],
+  "clock_mode": "injected",
+  "analysis_plan_commit": null,
+  "clean_room_sha": "2b6bdfb2a0c30eaf5b7e128575ecc13354d74315c22edafa1141ea3445cefc5d",
+  "host": {
+    "os": "darwin",
+    "arch": "arm64",
+    "cpus": 10,
+    "mem_gb": 16,
+    "label": "example"
+  },
+  "started_at": "2026-11-29T00:00:00Z"
+}

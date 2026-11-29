@@ -1,0 +1,29 @@
+{
+  "_example": true,
+  "disc_id": "d_18ac3e7343f01689",
+  "campaign_id": "c_2e7d2c03a9507ae2",
+  "unit_id": "u_0057d418c55cd806",
+  "family": "O2",
+  "invariant_id": "O2.config_equal",
+  "observation_ids": [
+    "o_65c74c15a686187b",
+    "o_9250b9912ee91d6b"
+  ],
+  "reference_verdict": "DENY",
+  "direction": "false_allow",
+  "resolved_by": "O1",
+  "fault_class": "F1",
+  "signature": {
+    "family": "O2",
+    "invariant": "O2.config_equal",
+    "canon_shape_sha": "f58940a313992e6838ac3fc1f2356916cf8b53c42920a3f59cabc510f1236ec9",
+    "rule_path": "exclude>computed>this",
+    "config_axis_pair": "check_cache.enabled=false|true",
+    "api": "check",
+    "direction": "false_allow"
+  },
+  "signature_sha": "3798e2b6c0de5f0f16b1442dd796114c9b680359faf29243a7f36f0a9b121b89",
+  "minimized_unit_id": null,
+  "run_mode": "validation",
+  "created_at": "2026-11-29T00:00:00Z"
+}
