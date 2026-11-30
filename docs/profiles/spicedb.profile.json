@@ -1,0 +1,559 @@
+{
+ "profile_version": "zl-profile/3",
+ "engine": "spicedb",
+ "version_range": ">=1.57.1 <1.58.0",
+ "pinned_commit": "7074da7242e5aedfeb4586d93a403eca45388ada",
+ "features": {
+  "this": {
+   "level": "relaxed",
+   "note": "No `this` inside a permission. IR relation with expr==this -> `relation`; without this -> `permission`; mixed -> split into `relation zlt_r` + `permission r` (tuples go to zlt_r). The split is invisible to queries but visible to tuple writes and ReadRelationships. An arrow whose tupleset is a split relation is emitted as zlt_ts->r' (an arrow reads stored tuples, README rule 8)."
+  },
+  "computed": {
+   "level": "supported"
+  },
+  "arrow": {
+   "level": "supported",
+   "note": "`ts->r`. ts must be a relation (not a permission) and may not reach a wildcard.",
+   "evidence": [
+    "pkg/schema/typesystem_validation.go:93-116@7074da7242e5aedfeb4586d93a403eca45388ada"
+   ]
+  },
+  "union": {
+   "level": "supported",
+   "note": "`+`"
+  },
+  "intersect": {
+   "level": "supported",
+   "note": "`&`"
+  },
+  "exclude": {
+   "level": "supported",
+   "note": "`-`, left-associative SetOperation with >=2 children",
+   "evidence": [
+    "pkg/schemadsl/compiler/translator.go:604-610@7074da7242e5aedfeb4586d93a403eca45388ada"
+   ]
+  },
+  "userset_restriction": {
+   "level": "supported",
+   "note": "`T#r`; r may be a permission"
+  },
+  "wildcard": {
+   "level": "supported",
+   "note": "`T:*`"
+  },
+  "conditions": {
+   "level": "supported",
+   "note": "Caveats. Unbound params -> CONDITIONAL_PERMISSION (COND). The compiler stores serialised CEL; the round trip uses caveats.ExprString. Params are a map (order lost). Relationship context takes precedence.",
+   "evidence": [
+    "pkg/caveats/compile.go:40-43@7074da7242e5aedfeb4586d93a403eca45388ada",
+    "https://authzed.com/docs/spicedb/concepts/caveats"
+   ]
+  },
+  "conditioned_wildcard": {
+   "level": "supported",
+   "note": "`user:* with cond`"
+  },
+  "contextual_tuples": {
+   "level": "unsupported",
+   "note": "CheckPermissionRequest has no contextual-relationships field at this version",
+   "evidence": [
+    "internal/services/v1/permissions.go:62@7074da7242e5aedfeb4586d93a403eca45388ada"
+   ]
+  },
+  "cycles": {
+   "level": "unsupported",
+   "note": "P-3. Documented: cyclic relationship data is not supported; dispatch loops to max depth (50) and returns FailedPrecondition 'max depth exceeded' (model 3 DENY queries, LR, LS). With experimental-query-plan the same queries answer correctly (DENY / full sets). Outcomes differ between configurations, concurrency levels and repeats (error, answer or timeout), so units with cyclic data are routed away from O2 and O4.",
+   "evidence": [
+    "internal/dispatch/errors.go:25-27@7074da7242e5aedfeb4586d93a403eca45388ada",
+    "https://authzed.com/docs/spicedb/modeling/recursion-and-max-depth"
+   ]
+  },
+  "batch_check": {
+   "level": "supported",
+   "note": "CheckBulkPermissions",
+   "evidence": [
+    "internal/services/v1/permissions.go:194@7074da7242e5aedfeb4586d93a403eca45388ada"
+   ]
+  },
+  "list_objects": {
+   "level": "supported",
+   "note": "LookupResources",
+   "evidence": [
+    "internal/services/v1/permissions.go:453@7074da7242e5aedfeb4586d93a403eca45388ada"
+   ]
+  },
+  "list_subjects": {
+   "level": "supported",
+   "note": "LookupSubjects",
+   "evidence": [
+    "internal/services/v1/permissions.go:816@7074da7242e5aedfeb4586d93a403eca45388ada"
+   ]
+  },
+  "expand": {
+   "level": "supported",
+   "note": "ExpandPermissionTree",
+   "evidence": [
+    "internal/services/v1/permissions.go:243@7074da7242e5aedfeb4586d93a403eca45388ada"
+   ]
+  },
+  "streaming_list": {
+   "level": "supported",
+   "note": "LookupResources/LookupSubjects are server-streaming"
+  },
+  "pagination": {
+   "level": "supported",
+   "note": "optional_limit + optional_cursor",
+   "evidence": [
+    "internal/services/v1/permissions.go:463@7074da7242e5aedfeb4586d93a403eca45388ada"
+   ]
+  },
+  "revision_tokens": {
+   "level": "supported",
+   "note": "ZedTokens",
+   "evidence": [
+    "https://authzed.com/docs/spicedb/concepts/consistency"
+   ]
+  },
+  "arrow_tupleset_userset": {
+   "level": "supported",
+   "note": "Accepted. A tupleset subject T:id#rel is NOT expanded: the arrow evaluates r' on object T:id (subject relation dropped). Probe pa: Check/LR/LS agree.",
+   "evidence": [
+    "internal/graph/checkdispatchset.go:68-90@7074da7242e5aedfeb4586d93a403eca45388ada",
+    "internal/graph/checkdispatchset.go:125-129@7074da7242e5aedfeb4586d93a403eca45388ada",
+    "internal/graph/check.go:640-646@7074da7242e5aedfeb4586d93a403eca45388ada"
+   ]
+  },
+  "arrow_target_partial": {
+   "level": "supported",
+   "note": "A target type lacking r' contributes no members (DENY for that branch), in Check, the reachability graph (LR2) and the query-plan builder. Accepted even if NO target type has r' (probe pd).",
+   "evidence": [
+    "internal/graph/check.go:667-680@7074da7242e5aedfeb4586d93a403eca45388ada",
+    "pkg/schema/reachabilitygraphbuilder.go:196-211@7074da7242e5aedfeb4586d93a403eca45388ada",
+    "pkg/query/build_tree.go:353-363@7074da7242e5aedfeb4586d93a403eca45388ada"
+   ]
+  },
+  "nil": {
+   "level": "supported",
+   "note": "`nil`"
+  },
+  "duplicate_tuple_write": {
+   "level": "relaxed",
+   "note": "last (Touch: TOUCH upserts, last write wins, including replacing or removing a caveat; model 4). Write: CREATE rejects an existing relationship (AlreadyExists) regardless of caveat."
+  },
+  "identifier_min_length": {
+   "level": "relaxed",
+   "note": "3. Names must match [a-z][a-z0-9_]{1,62}[a-z0-9]; IR Ident allows 1-2 characters and a trailing underscore. The adapter encodes other names and schema/CEL reserved words as zlx_<name>z (bijective). Object ids may not contain '.' or '@'; they are encoded as /d and /a ('/' is not an IR id character). Names that cannot be encoded in 64 characters have no translation.",
+   "evidence": [
+    "pkg/tuple/parsing.go:18-24@7074da7242e5aedfeb4586d93a403eca45388ada"
+   ]
+  },
+  "unbound_condition_param": {
+   "level": "supported",
+   "note": "cond",
+   "evidence": [
+    "https://authzed.com/docs/spicedb/concepts/caveats"
+   ]
+  },
+  "reflexive_userset": {
+   "level": "relaxed",
+   "note": "Check with a userset subject equal to the checked object#relation answers ALLOW, at every dispatch step.",
+   "evidence": [
+    "internal/graph/check.go:775-791@7074da7242e5aedfeb4586d93a403eca45388ada"
+   ]
+  },
+  "wildcard_query_subject": {
+   "level": "unsupported",
+   "note": "Check with a wildcard subject is rejected (ERROR_REASON_WILDCARD_NOT_ALLOWED).",
+   "evidence": [
+    "internal/graph/check.go:178-182@7074da7242e5aedfeb4586d93a403eca45388ada",
+    "internal/graph/errors.go:103-116@7074da7242e5aedfeb4586d93a403eca45388ada"
+   ]
+  },
+  "wildcard_via_userset": {
+   "level": "unsupported",
+   "note": "P-1. A type restriction T#r whose r transitively includes a wildcard is rejected by WriteSchema.",
+   "evidence": [
+    "pkg/schema/errors.go:355-360@7074da7242e5aedfeb4586d93a403eca45388ada",
+    "pkg/schema/typesystem_validation.go:240-275@7074da7242e5aedfeb4586d93a403eca45388ada"
+   ]
+  },
+  "permission_cycle": {
+   "level": "unsupported",
+   "note": "P-6. WriteSchema rejects a cycle in permissions inside one definition.",
+   "evidence": [
+    "pkg/schema/errors.go:364-370@7074da7242e5aedfeb4586d93a403eca45388ada"
+   ]
+  },
+  "wildcard_subject_exclusion": {
+   "level": "supported",
+   "note": "LookupSubjects reports subjects excluded from a wildcard (excluded_subjects); the adapter maps unconditional ones to decision.enum.excluded and conditional ones to items with verdict COND.",
+   "evidence": [
+    "internal/services/v1/permissions.go:816-960@7074da7242e5aedfeb4586d93a403eca45388ada"
+   ]
+  },
+  "datastore_engine": {
+   "level": "unsupported",
+   "note": "Only the memory datastore is run. postgres, cockroachdb, mysql and spanner are Stage 2; collation and id-encoding differences were not studied. Not an axis until an adapter can set it.",
+   "evidence": [
+    "pkg/cmd/datastore/dsconfig/config.go:27-31@7074da7242e5aedfeb4586d93a403eca45388ada",
+    "pkg/cmd/datastore/dsconfig/config.go:79@7074da7242e5aedfeb4586d93a403eca45388ada"
+   ]
+  }
+ },
+ "relaxations": [
+  {
+   "id": "enum_unordered",
+   "api": "list_objects",
+   "description": "LookupResources/LookupSubjects stream order is unspecified; compare as sets.",
+   "weakening": "enum_unordered",
+   "evidence": [
+    "internal/services/v1/permissions.go:453@7074da7242e5aedfeb4586d93a403eca45388ada"
+   ]
+  },
+  {
+   "id": "cycle_is_error",
+   "api": "all",
+   "description": "P-3. Cyclic relationship data yields a max-depth error (resource_exhausted) or time exhaustion instead of a decision, in every API. Whether an answer is returned may differ between configurations and repeats. Compared as error-vs-answer in O2, O2-repeat, O3 and O4.",
+   "weakening": "error_on_cycle",
+   "evidence": [
+    "https://authzed.com/docs/spicedb/modeling/recursion-and-max-depth"
+   ]
+  },
+  {
+   "id": "reflexive_userset",
+   "api": "all",
+   "description": "check(doc:1#viewer, viewer, doc:1) is ALLOW; the reference says DENY (README rule 7).",
+   "weakening": "reflexive_allow",
+   "evidence": [
+    "internal/graph/check.go:775-791@7074da7242e5aedfeb4586d93a403eca45388ada"
+   ]
+  }
+ ],
+ "axes": [
+  {
+   "id": "dispatch_cache.enabled",
+   "values": [
+    true,
+    false
+   ],
+   "default": true,
+   "equivalence_class": "spicedb.dispatch",
+   "preserving": "preserving",
+   "inproc_settable": true,
+   "evidence": [
+    "pkg/cmd/server/server.go:205@7074da7242e5aedfeb4586d93a403eca45388ada",
+    "pkg/cmd/server/server.go:362@7074da7242e5aedfeb4586d93a403eca45388ada",
+    "internal/dispatch/keys/computed.go:41-53@7074da7242e5aedfeb4586d93a403eca45388ada"
+   ],
+   "verified_by": "the settings study (code read at pinned commit + in-process run matrix, 2026-11-29); no maintainer confirmation. Note: cache keys include the evaluation revision, so a hit is the answer at that revision. External, unreviewed report (authz-proof README, credited per D9): order-dependent answers with the cache on. Not our finding; O2 on this axis is exactly how it would surface."
+  },
+  {
+   "id": "cluster_dispatch_cache.enabled",
+   "values": [
+    true,
+    false
+   ],
+   "default": true,
+   "equivalence_class": "spicedb.dispatch",
+   "preserving": "preserving",
+   "inproc_settable": true,
+   "evidence": [
+    "pkg/cmd/server/server.go:206@7074da7242e5aedfeb4586d93a403eca45388ada",
+    "pkg/cmd/server/server.go:426-433@7074da7242e5aedfeb4586d93a403eca45388ada",
+    "internal/dispatch/keys/computed.go:41-53@7074da7242e5aedfeb4586d93a403eca45388ada"
+   ],
+   "verified_by": "the SpiceDB adapter (adapter tests at the pin, 2026-11-30); code read by the settings study; no maintainer confirmation"
+  },
+  {
+   "id": "namespace_cache.enabled",
+   "values": [
+    true,
+    false
+   ],
+   "default": true,
+   "equivalence_class": "spicedb.dispatch",
+   "preserving": "preserving",
+   "inproc_settable": true,
+   "evidence": [
+    "pkg/cmd/server/server.go:204@7074da7242e5aedfeb4586d93a403eca45388ada"
+   ],
+   "verified_by": "the settings study (code read at pinned commit + in-process run matrix, 2026-11-29); no maintainer confirmation. Note: schema cache; evidence is the default + revisioned schema reads, weaker than the dispatch keys"
+  },
+  {
+   "id": "experimental_lookup_resources_version",
+   "values": [
+    "lr2",
+    "lr3"
+   ],
+   "default": "lr2",
+   "equivalence_class": "spicedb.lookup_resources",
+   "preserving": "preserving",
+   "inproc_settable": true,
+   "evidence": [
+    "pkg/cmd/server/server.go:567@7074da7242e5aedfeb4586d93a403eca45388ada",
+    "internal/services/v1/permissions.go:483-492@7074da7242e5aedfeb4586d93a403eca45388ada"
+   ],
+   "verified_by": "the settings study (code read at pinned commit + in-process run matrix, 2026-11-29); no maintainer confirmation. Note: alternative implementation of the same API. the CVE reproductions: LR3 shared the 9m7r bug (a bug, not design)."
+  },
+  {
+   "id": "dispatch_chunk_size",
+   "values": [
+    1,
+    100,
+    1000
+   ],
+   "default": 100,
+   "equivalence_class": "spicedb.dispatch",
+   "preserving": "preserving",
+   "inproc_settable": true,
+   "evidence": [
+    "pkg/cmd/server/server.go:121@7074da7242e5aedfeb4586d93a403eca45388ada",
+    "internal/graph/checkdispatchset.go:92-130@7074da7242e5aedfeb4586d93a403eca45388ada"
+   ],
+   "verified_by": "the settings study (code read at pinned commit + in-process run matrix, 2026-11-29); no maintainer confirmation. Note: batching of subject ids per dispatch; results are unioned"
+  },
+  {
+   "id": "global_dispatch_concurrency_limit",
+   "values": [
+    1,
+    50
+   ],
+   "default": 50,
+   "equivalence_class": "spicedb.dispatch",
+   "preserving": "preserving",
+   "inproc_settable": true,
+   "evidence": [
+    "pkg/cmd/server/server.go:108@7074da7242e5aedfeb4586d93a403eca45388ada",
+    "pkg/cmd/server/server.go:340-341@7074da7242e5aedfeb4586d93a403eca45388ada"
+   ],
+   "verified_by": "the settings study (code read at pinned commit + in-process run matrix, 2026-11-29); no maintainer confirmation"
+  },
+  {
+   "id": "dispatch.topology",
+   "values": [
+    "local",
+    "cluster_dispatch"
+   ],
+   "default": "local",
+   "equivalence_class": "spicedb.dispatch",
+   "preserving": "preserving",
+   "inproc_settable": true,
+   "evidence": [
+    "pkg/cmd/server/server.go:110@7074da7242e5aedfeb4586d93a403eca45388ada",
+    "pkg/cmd/server/server.go:393@7074da7242e5aedfeb4586d93a403eca45388ada"
+   ],
+   "verified_by": "the SpiceDB adapter (adapter tests at the pin, 2026-11-30); code read by the settings study; no maintainer confirmation"
+  },
+  {
+   "id": "experimental_query_plan",
+   "values": [
+    [],
+    [
+     "check",
+     "lr",
+     "ls"
+    ]
+   ],
+   "default": [],
+   "equivalence_class": "spicedb.check",
+   "preserving": "preserving_modulo_errors",
+   "inproc_settable": true,
+   "evidence": [
+    "pkg/cmd/server/server.go:146@7074da7242e5aedfeb4586d93a403eca45388ada",
+    "pkg/cmd/server/server.go:568-572@7074da7242e5aedfeb4586d93a403eca45388ada",
+    "internal/services/v1/permissions.go:483-485@7074da7242e5aedfeb4586d93a403eca45388ada"
+   ],
+   "verified_by": "the settings study (code read at pinned commit + in-process run matrix, 2026-11-29); no maintainer confirmation. Note: measured: on cyclic data (model 3) the default path errors (max depth) where the query plan answers DENY / complete sets; no ALLOW<->DENY change in any unit. Classified from one run, not by vendor declaration. Question for maintainers: is the query plan meant to be decision-equivalent?"
+  },
+  {
+   "id": "dispatch_max_depth",
+   "values": [
+    10,
+    50,
+    200
+   ],
+   "default": 50,
+   "equivalence_class": "spicedb.dispatch",
+   "preserving": "preserving_modulo_errors",
+   "inproc_settable": true,
+   "evidence": [
+    "pkg/cmd/server/server.go:107@7074da7242e5aedfeb4586d93a403eca45388ada",
+    "internal/dispatch/errors.go:25-27@7074da7242e5aedfeb4586d93a403eca45388ada"
+   ],
+   "verified_by": "the settings study (code read at pinned commit + in-process run matrix, 2026-11-29); no maintainer confirmation"
+  },
+  {
+   "id": "request.consistency",
+   "values": [
+    "minimize_latency",
+    "at_least_as_fresh",
+    "at_exact_snapshot",
+    "fully_consistent"
+   ],
+   "default": "minimize_latency",
+   "equivalence_class": "spicedb.consistency",
+   "preserving": "conditional",
+   "inproc_settable": true,
+   "evidence": [
+    "pkg/middleware/consistency/consistency.go:143-200@7074da7242e5aedfeb4586d93a403eca45388ada",
+    "https://authzed.com/docs/spicedb/concepts/consistency"
+   ],
+   "verified_by": "the settings study (code read at pinned commit + in-process run matrix, 2026-11-29); no maintainer confirmation",
+   "condition": "Equal only if no write lands within the revision-quantization window (default 5s) before the read, or all sides use fully_consistent / the same at_exact_snapshot token."
+  },
+  {
+   "id": "datastore.revision_quantization",
+   "values": [
+    "0s",
+    "5s"
+   ],
+   "default": "5s",
+   "equivalence_class": "spicedb.consistency",
+   "preserving": "conditional",
+   "inproc_settable": true,
+   "evidence": [
+    "pkg/cmd/datastore/dsconfig/config.go:83@7074da7242e5aedfeb4586d93a403eca45388ada",
+    "https://authzed.com/docs/spicedb/concepts/consistency"
+   ],
+   "verified_by": "the settings study (code read at pinned commit + in-process run matrix, 2026-11-29); no maintainer confirmation",
+   "condition": "Only affects minimize_latency reads; preserving under fully_consistent."
+  },
+  {
+   "id": "watchable_schema_cache.enabled",
+   "values": [
+    false,
+    true
+   ],
+   "default": false,
+   "equivalence_class": "spicedb.dispatch",
+   "preserving": "conditional",
+   "inproc_settable": true,
+   "evidence": [
+    "pkg/cmd/server/server.go:88@7074da7242e5aedfeb4586d93a403eca45388ada",
+    "pkg/cmd/server/server.go:298@7074da7242e5aedfeb4586d93a403eca45388ada"
+   ],
+   "verified_by": "the settings study (code read at pinned commit + in-process run matrix, 2026-11-29); no maintainer confirmation. Note: Question for maintainers: is this cache revision-keyed like the dispatch cache?",
+   "condition": "Only with no WriteSchema racing the reads (schema is static within the unit)."
+  }
+ ],
+ "consistency_modes": [
+  {
+   "mode": "minimize_latency",
+   "native_name": "minimize_latency",
+   "promise": "may_be_stale",
+   "evidence": [
+    "https://authzed.com/docs/spicedb/concepts/consistency"
+   ]
+  },
+  {
+   "mode": "at_least_as_fresh",
+   "native_name": "at_least_as_fresh",
+   "promise": "read_your_writes_at_token",
+   "evidence": [
+    "https://authzed.com/docs/spicedb/concepts/consistency"
+   ]
+  },
+  {
+   "mode": "at_exact_snapshot",
+   "native_name": "at_exact_snapshot",
+   "promise": "exact_snapshot",
+   "evidence": [
+    "https://authzed.com/docs/spicedb/concepts/consistency"
+   ]
+  },
+  {
+   "mode": "fully_consistent",
+   "native_name": "fully_consistent",
+   "promise": "linearizable_reads",
+   "evidence": [
+    "https://authzed.com/docs/spicedb/concepts/consistency",
+    "pkg/middleware/consistency/consistency.go:161-172@7074da7242e5aedfeb4586d93a403eca45388ada"
+   ]
+  }
+ ],
+ "limits": {
+  "max_resolution_depth": 50,
+  "max_lookup_resources_limit": 1000,
+  "max_caveat_context_bytes": 4096,
+  "max_relationship_context_bytes": 25000,
+  "max_updates_per_write": 1000
+ },
+ "error_map": [
+  {
+   "engine_code": "FailedPrecondition:ERROR_REASON_MAXIMUM_DEPTH_EXCEEDED",
+   "class": "resource_exhausted"
+  },
+  {
+   "engine_code": "FailedPrecondition:max depth exceeded",
+   "class": "resource_exhausted"
+  },
+  {
+   "engine_code": "ResourceExhausted",
+   "class": "resource_exhausted"
+  },
+  {
+   "engine_code": "FailedPrecondition:ERROR_REASON_SCHEMA_PARSE_ERROR",
+   "class": "unsupported_feature"
+  },
+  {
+   "engine_code": "FailedPrecondition:ERROR_REASON_SCHEMA_TYPE_ERROR",
+   "class": "unsupported_feature"
+  },
+  {
+   "engine_code": "InvalidArgument:ERROR_REASON_SCHEMA_PARSE_ERROR",
+   "class": "unsupported_feature"
+  },
+  {
+   "engine_code": "InvalidArgument:ERROR_REASON_SCHEMA_TYPE_ERROR",
+   "class": "unsupported_feature"
+  },
+  {
+   "engine_code": "Unknown:there exists a cycle in permissions",
+   "class": "unsupported_feature"
+  },
+  {
+   "engine_code": "InvalidArgument:ERROR_REASON_WILDCARD_NOT_ALLOWED",
+   "class": "unsupported_feature"
+  },
+  {
+   "engine_code": "Unimplemented",
+   "class": "unsupported_feature"
+  },
+  {
+   "engine_code": "FailedPrecondition",
+   "class": "invalid_input"
+  },
+  {
+   "engine_code": "InvalidArgument",
+   "class": "invalid_input"
+  },
+  {
+   "engine_code": "AlreadyExists",
+   "class": "invalid_input"
+  },
+  {
+   "engine_code": "NotFound",
+   "class": "invalid_input"
+  },
+  {
+   "engine_code": "OutOfRange",
+   "class": "invalid_input"
+  },
+  {
+   "engine_code": "DeadlineExceeded",
+   "class": "timeout"
+  },
+  {
+   "engine_code": "Canceled",
+   "class": "timeout"
+  },
+  {
+   "engine_code": "Internal",
+   "class": "internal"
+  },
+  {
+   "engine_code": "Unknown",
+   "class": "internal"
+  }
+ ]
+}
