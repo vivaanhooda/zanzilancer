@@ -1,0 +1,351 @@
+{
+ "analysis_plan_commit": null,
+ "budget": {
+  "units": 200
+ },
+ "campaign_id": "c_9184e846c66cf9c2",
+ "clean_room_sha": "2aab897a0802ab5b9ee8d49f93c13b9f301c3d8e77d0f72f40017d9561402f8d",
+ "clock_mode": "wall",
+ "config_matrix": [
+  {
+   "config": "default",
+   "engine": "openfga"
+  },
+  {
+   "axis": "experimentals.pipeline_list_objects",
+   "config": "pipeline_off",
+   "engine": "openfga",
+   "preserving": "preserving"
+  },
+  {
+   "axis": "experimentals.enable_list_objects_optimizations",
+   "config": "lo_optimizations",
+   "engine": "openfga",
+   "preserving": "preserving"
+  },
+  {
+   "axis": "experimentals.pipeline_optimizations",
+   "config": "pipeline_optimizations",
+   "engine": "openfga",
+   "preserving": "preserving"
+  },
+  {
+   "axis": "experimentals.shadow_check",
+   "config": "shadow_check",
+   "engine": "openfga",
+   "preserving": "preserving"
+  },
+  {
+   "axis": "experimentals.shadow_weighted_graph_check",
+   "config": "shadow_weighted_graph_check",
+   "engine": "openfga",
+   "preserving": "preserving"
+  },
+  {
+   "axis": "resolve_node_breadth_limit",
+   "config": "breadth_1",
+   "engine": "openfga",
+   "preserving": "preserving"
+  },
+  {
+   "axis": "resolve_node_breadth_limit",
+   "config": "breadth_100",
+   "engine": "openfga",
+   "preserving": "preserving"
+  },
+  {
+   "axis": "check_query_cache.enabled",
+   "config": "check_query_cache_on",
+   "engine": "openfga",
+   "preserving": "conditional"
+  },
+  {
+   "axis": "check_iterator_cache.enabled",
+   "config": "check_iterator_cache_on",
+   "engine": "openfga",
+   "preserving": "conditional"
+  },
+  {
+   "axis": "list_objects_iterator_cache.enabled",
+   "config": "list_objects_iterator_cache_on",
+   "engine": "openfga",
+   "preserving": "conditional"
+  },
+  {
+   "axis": "shared_iterator.enabled",
+   "config": "shared_iterator_on",
+   "engine": "openfga",
+   "preserving": "conditional"
+  },
+  {
+   "axis": "cache_controller.enabled",
+   "config": "cache_controller_on",
+   "engine": "openfga",
+   "preserving": "conditional"
+  },
+  {
+   "axis": "request.consistency",
+   "config": "higher_consistency",
+   "engine": "openfga",
+   "preserving": "conditional"
+  },
+  {
+   "axis": "experimentals.weighted_graph_check",
+   "config": "weighted_graph_check",
+   "engine": "openfga",
+   "preserving": "conditional"
+  },
+  {
+   "axis": "resolve_node_limit",
+   "config": "resolve_node_limit_5",
+   "engine": "openfga",
+   "preserving": "preserving_modulo_errors"
+  },
+  {
+   "axis": "resolve_node_limit",
+   "config": "resolve_node_limit_100",
+   "engine": "openfga",
+   "preserving": "preserving_modulo_errors"
+  },
+  {
+   "axis": "experimentals.datastore_throttling",
+   "config": "datastore_throttling",
+   "engine": "openfga",
+   "preserving": "preserving_modulo_errors"
+  },
+  {
+   "axis": "check_dispatch_throttling.enabled",
+   "config": "check_dispatch_throttling",
+   "engine": "openfga",
+   "preserving": "preserving_modulo_errors"
+  },
+  {
+   "config": "default",
+   "engine": "spicedb"
+  },
+  {
+   "axis": "dispatch_cache.enabled",
+   "config": "dispatch_cache_off",
+   "engine": "spicedb",
+   "preserving": "preserving"
+  },
+  {
+   "axis": "namespace_cache.enabled",
+   "config": "namespace_cache_off",
+   "engine": "spicedb",
+   "preserving": "preserving"
+  },
+  {
+   "axis": "experimental_lookup_resources_version",
+   "config": "lr3",
+   "engine": "spicedb",
+   "preserving": "preserving"
+  },
+  {
+   "axis": "dispatch_chunk_size",
+   "config": "chunk_1",
+   "engine": "spicedb",
+   "preserving": "preserving"
+  },
+  {
+   "axis": "dispatch_chunk_size",
+   "config": "chunk_1000",
+   "engine": "spicedb",
+   "preserving": "preserving"
+  },
+  {
+   "axis": "global_dispatch_concurrency_limit",
+   "config": "concurrency_1",
+   "engine": "spicedb",
+   "preserving": "preserving"
+  },
+  {
+   "axis": "watchable_schema_cache.enabled",
+   "config": "watchable_schema_cache_on",
+   "engine": "spicedb",
+   "preserving": "conditional"
+  },
+  {
+   "axis": "experimental_query_plan",
+   "config": "query_plan",
+   "engine": "spicedb",
+   "preserving": "preserving_modulo_errors"
+  },
+  {
+   "axis": "dispatch_max_depth",
+   "config": "max_depth_10",
+   "engine": "spicedb",
+   "preserving": "preserving_modulo_errors"
+  },
+  {
+   "axis": "dispatch_max_depth",
+   "config": "max_depth_200",
+   "engine": "spicedb",
+   "preserving": "preserving_modulo_errors"
+  }
+ ],
+ "config_matrix_sha": "f7bc78e02529e5d8276440b4bb87ed2d11daedec214057d9189d517c62e2c915",
+ "corpus_inputs": [],
+ "engines": [
+  {
+   "arch": "arm64",
+   "backend": "memory",
+   "mode": "inproc",
+   "name": "openfga",
+   "source": "go:github.com/openfga/openfga@v1.23.0",
+   "version": "v1.23.0"
+  },
+  {
+   "arch": "arm64",
+   "backend": "memory",
+   "mode": "inproc",
+   "name": "spicedb",
+   "source": "go:github.com/authzed/spicedb@v1.57.1",
+   "version": "v1.57.1"
+  }
+ ],
+ "generator_policy": {
+  "arms": [
+   {
+    "arm": "wl",
+    "n": 100,
+    "seed0": 500000,
+    "seed_last": 500049,
+    "spice_only": false
+   },
+   {
+    "arm": "wl",
+    "n": 100,
+    "seed0": 600000,
+    "seed_last": 600049,
+    "spice_only": true
+   }
+  ],
+  "campaign": "k3",
+  "clean_room": "no bench unit, the CVE reproductions trigger or corpus input is read",
+  "derived_from_bug": false,
+  "generator": "stage0probe@the reachability probe"
+ },
+ "host": {
+  "arch": "arm64",
+  "cpus": 10,
+  "label": "dev laptop (M1 Pro)",
+  "mem_gb": 16,
+  "os": "darwin"
+ },
+ "k_repeats": 3,
+ "manifest_version": "zl-manifest/3",
+ "oracle_set": [
+  "O1",
+  "O2",
+  "O3",
+  "O4"
+ ],
+ "policy_sha": "b43e71eb9b781a7117ad991252b13624381bfb598349f9943297230ca47419ab",
+ "run_mode": "dev",
+ "seeds": [
+  500000,
+  500001,
+  500002,
+  500003,
+  500004,
+  500005,
+  500006,
+  500007,
+  500008,
+  500009,
+  500010,
+  500011,
+  500012,
+  500013,
+  500014,
+  500015,
+  500016,
+  500017,
+  500018,
+  500019,
+  500020,
+  500021,
+  500022,
+  500023,
+  500024,
+  500025,
+  500026,
+  500027,
+  500028,
+  500029,
+  500030,
+  500031,
+  500032,
+  500033,
+  500034,
+  500035,
+  500036,
+  500037,
+  500038,
+  500039,
+  500040,
+  500041,
+  500042,
+  500043,
+  500044,
+  500045,
+  500046,
+  500047,
+  500048,
+  500049,
+  600000,
+  600001,
+  600002,
+  600003,
+  600004,
+  600005,
+  600006,
+  600007,
+  600008,
+  600009,
+  600010,
+  600011,
+  600012,
+  600013,
+  600014,
+  600015,
+  600016,
+  600017,
+  600018,
+  600019,
+  600020,
+  600021,
+  600022,
+  600023,
+  600024,
+  600025,
+  600026,
+  600027,
+  600028,
+  600029,
+  600030,
+  600031,
+  600032,
+  600033,
+  600034,
+  600035,
+  600036,
+  600037,
+  600038,
+  600039,
+  600040,
+  600041,
+  600042,
+  600043,
+  600044,
+  600045,
+  600046,
+  600047,
+  600048,
+  600049
+ ],
+ "started_at": "2026-11-29T20:53:07Z",
+ "tool_commit": "3056ea59c3c034a6d24177924dbecfc7f02a9aea",
+ "tool_dirty": false
+}

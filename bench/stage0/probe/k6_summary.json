@@ -1,0 +1,1370 @@
+[
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "-",
+  "Metric": "units run on this engine (extended -> SpiceDB only)",
+  "Num": 488,
+  "Den": 500,
+  "Text": "488/500 (97.6%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "default",
+  "Metric": "rejected: OpenFGA typesystem (2056)",
+  "Num": 259,
+  "Den": 488,
+  "Text": "259/488 (53.1%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "default",
+  "Metric": "rejected: DSL parse (emitter)",
+  "Num": 147,
+  "Den": 488,
+  "Text": "147/488 (30.1%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "default",
+  "Metric": "model accepted",
+  "Num": 82,
+  "Den": 488,
+  "Text": "82/488 (16.8%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "caches_on",
+  "Metric": "model accepted",
+  "Num": 82,
+  "Den": 488,
+  "Text": "82/488 (16.8%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "iterator_caches",
+  "Metric": "model accepted",
+  "Num": 82,
+  "Den": 488,
+  "Text": "82/488 (16.8%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "library_default",
+  "Metric": "model accepted",
+  "Num": 82,
+  "Den": 488,
+  "Text": "82/488 (16.8%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "weighted_graph_check",
+  "Metric": "model accepted",
+  "Num": 82,
+  "Den": 488,
+  "Text": "82/488 (16.8%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "caches_on",
+  "Metric": ">=1 check-cache hit (any repeat)",
+  "Num": 82,
+  "Den": 82,
+  "Text": "82/82 (100.0%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "caches_on",
+  "Metric": ">=1 check-cache hit in round 1 (cross-query sharing)",
+  "Num": 82,
+  "Den": 82,
+  "Text": "82/82 (100.0%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "caches_on",
+  "Metric": ">=1 check-cache store (cache_item_count rose)",
+  "Num": 82,
+  "Den": 82,
+  "Text": "82/82 (100.0%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "caches_on",
+  "Metric": ">=1 iterator-cache (tuples_cache) hit",
+  "Num": 0,
+  "Den": 82,
+  "Text": "0/82 (0.0%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "iterator_caches",
+  "Metric": ">=1 iterator-cache (tuples_cache) hit",
+  "Num": 74,
+  "Den": 82,
+  "Text": "74/82 (90.2%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "caches_on",
+  "Metric": ">=1 shared-iterator created",
+  "Num": 74,
+  "Den": 82,
+  "Text": "74/82 (90.2%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "caches_on",
+  "Metric": ">=1 shared-iterator clone (shared)",
+  "Num": 0,
+  "Den": 82,
+  "Text": "0/82 (0.0%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "default",
+  "Metric": ">=1 planner selection",
+  "Num": 22,
+  "Den": 82,
+  "Text": "22/82 (26.8%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "default",
+  "Metric": ">1 distinct strategy within the unit",
+  "Num": 2,
+  "Den": 82,
+  "Text": "2/82 (2.4%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "default",
+  "Metric": ">1 strategy for the SAME key (across k repeats)",
+  "Num": 2,
+  "Den": 82,
+  "Text": "2/82 (2.4%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "default",
+  "Metric": "strategy selected: default",
+  "Num": 2,
+  "Den": 82,
+  "Text": "2/82 (2.4%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "default",
+  "Metric": "strategy selected: weight2",
+  "Num": 15,
+  "Den": 82,
+  "Text": "15/82 (18.3%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "default",
+  "Metric": "strategy selected: recursive",
+  "Num": 7,
+  "Den": 82,
+  "Text": "7/82 (8.5%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "weighted_graph_check",
+  "Metric": ">=1 planner selection",
+  "Num": 27,
+  "Den": 82,
+  "Text": "27/82 (32.9%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "weighted_graph_check",
+  "Metric": ">1 distinct strategy within the unit",
+  "Num": 3,
+  "Den": 82,
+  "Text": "3/82 (3.7%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "weighted_graph_check",
+  "Metric": ">1 strategy for the SAME key (across k repeats)",
+  "Num": 1,
+  "Den": 82,
+  "Text": "1/82 (1.2%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "weighted_graph_check",
+  "Metric": "strategy selected: default",
+  "Num": 6,
+  "Den": 82,
+  "Text": "6/82 (7.3%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "weighted_graph_check",
+  "Metric": "strategy selected: weight2",
+  "Num": 17,
+  "Den": 82,
+  "Text": "17/82 (20.7%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "weighted_graph_check",
+  "Metric": "strategy selected: recursive",
+  "Num": 7,
+  "Den": 82,
+  "Text": "7/82 (8.5%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/graph/cached_resolver.go",
+  "Num": 46,
+  "Den": 54,
+  "Text": "46/54 stmts (85.2%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/planner/planner.go",
+  "Num": 18,
+  "Den": 36,
+  "Text": "18/36 stmts (50.0%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/planner/plan.go",
+  "Num": 22,
+  "Den": 22,
+  "Text": "22/22 stmts (100.0%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/planner/thompson.go",
+  "Num": 38,
+  "Den": 40,
+  "Text": "38/40 stmts (95.0%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/graph/default_resolver.go",
+  "Num": 102,
+  "Den": 122,
+  "Text": "102/122 stmts (83.6%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/graph/weight_two_resolver.go",
+  "Num": 116,
+  "Den": 318,
+  "Text": "116/318 stmts (36.5%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/graph/recursive_resolver.go",
+  "Num": 20,
+  "Den": 154,
+  "Text": "20/154 stmts (13.0%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/check/weight2.go",
+  "Num": 62,
+  "Den": 72,
+  "Text": "62/72 stmts (86.1%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/check/recursive.go",
+  "Num": 29,
+  "Den": 174,
+  "Text": "29/174 stmts (16.7%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/check/default.go",
+  "Num": 72,
+  "Den": 83,
+  "Text": "72/83 stmts (86.7%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "all K6 configs",
+  "Metric": "coverage pkg/storage/storagewrappers/cached_datastore.go",
+  "Num": 154,
+  "Den": 189,
+  "Text": "154/189 stmts (81.5%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "all K6 configs",
+  "Metric": "coverage pkg/storage/storagewrappers/sharediterator/shared_iterator_datastore.go",
+  "Num": 183,
+  "Den": 226,
+  "Text": "183/226 stmts (81.0%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/listobjects/pipeline/",
+  "Num": 254,
+  "Den": 400,
+  "Text": "254/400 stmts (63.5%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "naive",
+  "Config": "all K6 configs",
+  "Metric": "coverage pkg/server/commands/reverseexpand/",
+  "Num": 158,
+  "Den": 484,
+  "Text": "158/484 stmts (32.6%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "-",
+  "Metric": "units run on this engine (extended -> SpiceDB only)",
+  "Num": 428,
+  "Den": 500,
+  "Text": "428/500 (85.6%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "default",
+  "Metric": "model accepted",
+  "Num": 428,
+  "Den": 428,
+  "Text": "428/428 (100.0%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "caches_on",
+  "Metric": "model accepted",
+  "Num": 428,
+  "Den": 428,
+  "Text": "428/428 (100.0%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "iterator_caches",
+  "Metric": "model accepted",
+  "Num": 428,
+  "Den": 428,
+  "Text": "428/428 (100.0%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "library_default",
+  "Metric": "model accepted",
+  "Num": 428,
+  "Den": 428,
+  "Text": "428/428 (100.0%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "weighted_graph_check",
+  "Metric": "model accepted",
+  "Num": 428,
+  "Den": 428,
+  "Text": "428/428 (100.0%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "caches_on",
+  "Metric": ">=1 check-cache hit (any repeat)",
+  "Num": 428,
+  "Den": 428,
+  "Text": "428/428 (100.0%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "caches_on",
+  "Metric": ">=1 check-cache hit in round 1 (cross-query sharing)",
+  "Num": 428,
+  "Den": 428,
+  "Text": "428/428 (100.0%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "caches_on",
+  "Metric": ">=1 check-cache store (cache_item_count rose)",
+  "Num": 428,
+  "Den": 428,
+  "Text": "428/428 (100.0%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "caches_on",
+  "Metric": ">=1 iterator-cache (tuples_cache) hit",
+  "Num": 0,
+  "Den": 428,
+  "Text": "0/428 (0.0%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "iterator_caches",
+  "Metric": ">=1 iterator-cache (tuples_cache) hit",
+  "Num": 428,
+  "Den": 428,
+  "Text": "428/428 (100.0%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "caches_on",
+  "Metric": ">=1 shared-iterator created",
+  "Num": 428,
+  "Den": 428,
+  "Text": "428/428 (100.0%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "caches_on",
+  "Metric": ">=1 shared-iterator clone (shared)",
+  "Num": 41,
+  "Den": 428,
+  "Text": "41/428 (9.6%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "default",
+  "Metric": ">=1 planner selection",
+  "Num": 304,
+  "Den": 428,
+  "Text": "304/428 (71.0%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "default",
+  "Metric": ">1 distinct strategy within the unit",
+  "Num": 56,
+  "Den": 428,
+  "Text": "56/428 (13.1%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "default",
+  "Metric": ">1 strategy for the SAME key (across k repeats)",
+  "Num": 34,
+  "Den": 428,
+  "Text": "34/428 (7.9%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "default",
+  "Metric": "strategy selected: default",
+  "Num": 35,
+  "Den": 428,
+  "Text": "35/428 (8.2%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "default",
+  "Metric": "strategy selected: weight2",
+  "Num": 242,
+  "Den": 428,
+  "Text": "242/428 (56.5%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "default",
+  "Metric": "strategy selected: recursive",
+  "Num": 89,
+  "Den": 428,
+  "Text": "89/428 (20.8%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "weighted_graph_check",
+  "Metric": ">=1 planner selection",
+  "Num": 399,
+  "Den": 428,
+  "Text": "399/428 (93.2%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "weighted_graph_check",
+  "Metric": ">1 distinct strategy within the unit",
+  "Num": 293,
+  "Den": 428,
+  "Text": "293/428 (68.5%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "weighted_graph_check",
+  "Metric": ">1 strategy for the SAME key (across k repeats)",
+  "Num": 32,
+  "Den": 428,
+  "Text": "32/428 (7.5%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "weighted_graph_check",
+  "Metric": "strategy selected: default",
+  "Num": 359,
+  "Den": 428,
+  "Text": "359/428 (83.9%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "weighted_graph_check",
+  "Metric": "strategy selected: weight2",
+  "Num": 240,
+  "Den": 428,
+  "Text": "240/428 (56.1%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "weighted_graph_check",
+  "Metric": "strategy selected: recursive",
+  "Num": 125,
+  "Den": 428,
+  "Text": "125/428 (29.2%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/graph/cached_resolver.go",
+  "Num": 45,
+  "Den": 54,
+  "Text": "45/54 stmts (83.3%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/planner/planner.go",
+  "Num": 18,
+  "Den": 36,
+  "Text": "18/36 stmts (50.0%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/planner/plan.go",
+  "Num": 22,
+  "Den": 22,
+  "Text": "22/22 stmts (100.0%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/planner/thompson.go",
+  "Num": 39,
+  "Den": 40,
+  "Text": "39/40 stmts (97.5%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/graph/default_resolver.go",
+  "Num": 104,
+  "Den": 122,
+  "Text": "104/122 stmts (85.2%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/graph/weight_two_resolver.go",
+  "Num": 186,
+  "Den": 318,
+  "Text": "186/318 stmts (58.5%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/graph/recursive_resolver.go",
+  "Num": 145,
+  "Den": 154,
+  "Text": "145/154 stmts (94.2%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/check/weight2.go",
+  "Num": 66,
+  "Den": 72,
+  "Text": "66/72 stmts (91.7%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/check/recursive.go",
+  "Num": 155,
+  "Den": 174,
+  "Text": "155/174 stmts (89.1%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/check/default.go",
+  "Num": 72,
+  "Den": 83,
+  "Text": "72/83 stmts (86.7%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "all K6 configs",
+  "Metric": "coverage pkg/storage/storagewrappers/cached_datastore.go",
+  "Num": 156,
+  "Den": 189,
+  "Text": "156/189 stmts (82.5%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "all K6 configs",
+  "Metric": "coverage pkg/storage/storagewrappers/sharediterator/shared_iterator_datastore.go",
+  "Num": 187,
+  "Den": 226,
+  "Text": "187/226 stmts (82.7%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/listobjects/pipeline/",
+  "Num": 252,
+  "Den": 400,
+  "Text": "252/400 stmts (63.0%)"
+ },
+ {
+  "Engine": "openfga",
+  "Arm": "wl",
+  "Config": "all K6 configs",
+  "Metric": "coverage pkg/server/commands/reverseexpand/",
+  "Num": 159,
+  "Den": 484,
+  "Text": "159/484 stmts (32.9%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "-",
+  "Metric": "units run on this engine (extended -> SpiceDB only)",
+  "Num": 500,
+  "Den": 500,
+  "Text": "500/500 (100.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "default",
+  "Metric": "rejected: SpiceDB schema validation",
+  "Num": 96,
+  "Den": 500,
+  "Text": "96/500 (19.2%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "default",
+  "Metric": "rejected: harness resource limit (time/memory; embargoed detail, E-1)",
+  "Num": 89,
+  "Den": 500,
+  "Text": "89/500 (17.8%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "default",
+  "Metric": "model accepted",
+  "Num": 315,
+  "Den": 500,
+  "Text": "315/500 (63.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "dispatch_cache_off",
+  "Metric": "model accepted",
+  "Num": 316,
+  "Den": 500,
+  "Text": "316/500 (63.2%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "lr3",
+  "Metric": "model accepted",
+  "Num": 314,
+  "Den": 500,
+  "Text": "314/500 (62.8%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "query_plan",
+  "Metric": "model accepted",
+  "Num": 357,
+  "Den": 500,
+  "Text": "357/500 (71.4%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "default",
+  "Metric": ">=1 dispatch-cache hit (registry, any repeat)",
+  "Num": 315,
+  "Den": 315,
+  "Text": "315/315 (100.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "default",
+  "Metric": ">=1 cached op in response trailer (any repeat)",
+  "Num": 307,
+  "Den": 315,
+  "Text": "307/315 (97.5%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "default",
+  "Metric": ">=1 cached op in round 1 (cross-query sharing)",
+  "Num": 306,
+  "Den": 315,
+  "Text": "306/315 (97.1%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "default",
+  "Metric": ">=1 dispatch-cache entry added (cost_added>0)",
+  "Num": 315,
+  "Den": 315,
+  "Text": "315/315 (100.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "default",
+  "Metric": ">=1 issue with >1 dispatched op",
+  "Num": 295,
+  "Den": 315,
+  "Text": "295/315 (93.7%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "lr3",
+  "Metric": ">=1 dispatch-cache hit (registry, any repeat)",
+  "Num": 314,
+  "Den": 314,
+  "Text": "314/314 (100.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "lr3",
+  "Metric": ">=1 cached op in response trailer (any repeat)",
+  "Num": 306,
+  "Den": 314,
+  "Text": "306/314 (97.5%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "lr3",
+  "Metric": ">=1 cached op in round 1 (cross-query sharing)",
+  "Num": 304,
+  "Den": 314,
+  "Text": "304/314 (96.8%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "lr3",
+  "Metric": ">=1 dispatch-cache entry added (cost_added>0)",
+  "Num": 314,
+  "Den": 314,
+  "Text": "314/314 (100.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "lr3",
+  "Metric": ">=1 issue with >1 dispatched op",
+  "Num": 290,
+  "Den": 314,
+  "Text": "290/314 (92.4%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "query_plan",
+  "Metric": ">=1 dispatch-cache hit (registry, any repeat)",
+  "Num": 347,
+  "Den": 357,
+  "Text": "347/357 (97.2%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "query_plan",
+  "Metric": ">=1 cached op in response trailer (any repeat)",
+  "Num": 335,
+  "Den": 357,
+  "Text": "335/357 (93.8%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "query_plan",
+  "Metric": ">=1 cached op in round 1 (cross-query sharing)",
+  "Num": 55,
+  "Den": 357,
+  "Text": "55/357 (15.4%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "query_plan",
+  "Metric": ">=1 dispatch-cache entry added (cost_added>0)",
+  "Num": 347,
+  "Den": 357,
+  "Text": "347/357 (97.2%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "query_plan",
+  "Metric": ">=1 issue with >1 dispatched op",
+  "Num": 335,
+  "Den": 357,
+  "Text": "335/357 (93.8%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "dispatch_cache_off",
+  "Metric": ">=1 dispatch-cache hit (registry, any repeat)",
+  "Num": 0,
+  "Den": 316,
+  "Text": "0/316 (0.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "dispatch_cache_off",
+  "Metric": ">=1 cached op in response trailer (any repeat)",
+  "Num": 0,
+  "Den": 316,
+  "Text": "0/316 (0.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "dispatch_cache_off",
+  "Metric": ">=1 cached op in round 1 (cross-query sharing)",
+  "Num": 0,
+  "Den": 316,
+  "Text": "0/316 (0.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "dispatch_cache_off",
+  "Metric": ">=1 dispatch-cache entry added (cost_added>0)",
+  "Num": 0,
+  "Den": 316,
+  "Text": "0/316 (0.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "dispatch_cache_off",
+  "Metric": ">=1 issue with >1 dispatched op",
+  "Num": 316,
+  "Den": 316,
+  "Text": "316/316 (100.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "default",
+  "Metric": ">=1 LookupResources issued (lr2 path)",
+  "Num": 293,
+  "Den": 315,
+  "Text": "293/315 (93.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "lr3",
+  "Metric": ">=1 LookupResources issued (lr3 path)",
+  "Num": 292,
+  "Den": 314,
+  "Text": "292/314 (93.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "query_plan",
+  "Metric": ">=1 query-plan dispatch (query_plan_total)",
+  "Num": 322,
+  "Den": 357,
+  "Text": "322/357 (90.2%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/dispatch/caching/caching.go",
+  "Num": 172,
+  "Den": 209,
+  "Text": "172/209 stmts (82.3%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/graph/check.go",
+  "Num": 364,
+  "Den": 528,
+  "Text": "364/528 stmts (68.9%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/graph/lookupresources2.go",
+  "Num": 163,
+  "Den": 222,
+  "Text": "163/222 stmts (73.4%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/graph/lookupresources3.go",
+  "Num": 243,
+  "Den": 371,
+  "Text": "243/371 stmts (65.5%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/graph/lookupsubjects.go",
+  "Num": 173,
+  "Den": 315,
+  "Text": "173/315 stmts (54.9%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/services/v1/permissions.go",
+  "Num": 186,
+  "Den": 519,
+  "Text": "186/519 stmts (35.8%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "naive",
+  "Config": "all K6 configs",
+  "Metric": "coverage pkg/query/",
+  "Num": 1674,
+  "Den": 4072,
+  "Text": "1674/4072 stmts (41.1%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "-",
+  "Metric": "units run on this engine (extended -> SpiceDB only)",
+  "Num": 500,
+  "Den": 500,
+  "Text": "500/500 (100.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "default",
+  "Metric": "model accepted",
+  "Num": 500,
+  "Den": 500,
+  "Text": "500/500 (100.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "dispatch_cache_off",
+  "Metric": "model accepted",
+  "Num": 500,
+  "Den": 500,
+  "Text": "500/500 (100.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "lr3",
+  "Metric": "model accepted",
+  "Num": 500,
+  "Den": 500,
+  "Text": "500/500 (100.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "query_plan",
+  "Metric": "model accepted",
+  "Num": 500,
+  "Den": 500,
+  "Text": "500/500 (100.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "default",
+  "Metric": ">=1 dispatch-cache hit (registry, any repeat)",
+  "Num": 500,
+  "Den": 500,
+  "Text": "500/500 (100.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "default",
+  "Metric": ">=1 cached op in response trailer (any repeat)",
+  "Num": 500,
+  "Den": 500,
+  "Text": "500/500 (100.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "default",
+  "Metric": ">=1 cached op in round 1 (cross-query sharing)",
+  "Num": 500,
+  "Den": 500,
+  "Text": "500/500 (100.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "default",
+  "Metric": ">=1 dispatch-cache entry added (cost_added>0)",
+  "Num": 500,
+  "Den": 500,
+  "Text": "500/500 (100.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "default",
+  "Metric": ">=1 issue with >1 dispatched op",
+  "Num": 500,
+  "Den": 500,
+  "Text": "500/500 (100.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "lr3",
+  "Metric": ">=1 dispatch-cache hit (registry, any repeat)",
+  "Num": 500,
+  "Den": 500,
+  "Text": "500/500 (100.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "lr3",
+  "Metric": ">=1 cached op in response trailer (any repeat)",
+  "Num": 500,
+  "Den": 500,
+  "Text": "500/500 (100.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "lr3",
+  "Metric": ">=1 cached op in round 1 (cross-query sharing)",
+  "Num": 500,
+  "Den": 500,
+  "Text": "500/500 (100.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "lr3",
+  "Metric": ">=1 dispatch-cache entry added (cost_added>0)",
+  "Num": 500,
+  "Den": 500,
+  "Text": "500/500 (100.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "lr3",
+  "Metric": ">=1 issue with >1 dispatched op",
+  "Num": 500,
+  "Den": 500,
+  "Text": "500/500 (100.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "query_plan",
+  "Metric": ">=1 dispatch-cache hit (registry, any repeat)",
+  "Num": 500,
+  "Den": 500,
+  "Text": "500/500 (100.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "query_plan",
+  "Metric": ">=1 cached op in response trailer (any repeat)",
+  "Num": 498,
+  "Den": 500,
+  "Text": "498/500 (99.6%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "query_plan",
+  "Metric": ">=1 cached op in round 1 (cross-query sharing)",
+  "Num": 265,
+  "Den": 500,
+  "Text": "265/500 (53.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "query_plan",
+  "Metric": ">=1 dispatch-cache entry added (cost_added>0)",
+  "Num": 500,
+  "Den": 500,
+  "Text": "500/500 (100.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "query_plan",
+  "Metric": ">=1 issue with >1 dispatched op",
+  "Num": 498,
+  "Den": 500,
+  "Text": "498/500 (99.6%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "dispatch_cache_off",
+  "Metric": ">=1 dispatch-cache hit (registry, any repeat)",
+  "Num": 0,
+  "Den": 500,
+  "Text": "0/500 (0.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "dispatch_cache_off",
+  "Metric": ">=1 cached op in response trailer (any repeat)",
+  "Num": 0,
+  "Den": 500,
+  "Text": "0/500 (0.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "dispatch_cache_off",
+  "Metric": ">=1 cached op in round 1 (cross-query sharing)",
+  "Num": 0,
+  "Den": 500,
+  "Text": "0/500 (0.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "dispatch_cache_off",
+  "Metric": ">=1 dispatch-cache entry added (cost_added>0)",
+  "Num": 0,
+  "Den": 500,
+  "Text": "0/500 (0.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "dispatch_cache_off",
+  "Metric": ">=1 issue with >1 dispatched op",
+  "Num": 500,
+  "Den": 500,
+  "Text": "500/500 (100.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "default",
+  "Metric": ">=1 LookupResources issued (lr2 path)",
+  "Num": 500,
+  "Den": 500,
+  "Text": "500/500 (100.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "lr3",
+  "Metric": ">=1 LookupResources issued (lr3 path)",
+  "Num": 500,
+  "Den": 500,
+  "Text": "500/500 (100.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "query_plan",
+  "Metric": ">=1 query-plan dispatch (query_plan_total)",
+  "Num": 500,
+  "Den": 500,
+  "Text": "500/500 (100.0%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/dispatch/caching/caching.go",
+  "Num": 173,
+  "Den": 209,
+  "Text": "173/209 stmts (82.8%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/graph/check.go",
+  "Num": 335,
+  "Den": 528,
+  "Text": "335/528 stmts (63.4%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/graph/lookupresources2.go",
+  "Num": 165,
+  "Den": 222,
+  "Text": "165/222 stmts (74.3%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/graph/lookupresources3.go",
+  "Num": 249,
+  "Den": 371,
+  "Text": "249/371 stmts (67.1%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/graph/lookupsubjects.go",
+  "Num": 176,
+  "Den": 315,
+  "Text": "176/315 stmts (55.9%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "all K6 configs",
+  "Metric": "coverage internal/services/v1/permissions.go",
+  "Num": 191,
+  "Den": 519,
+  "Text": "191/519 stmts (36.8%)"
+ },
+ {
+  "Engine": "spicedb",
+  "Arm": "wl",
+  "Config": "all K6 configs",
+  "Metric": "coverage pkg/query/",
+  "Num": 1702,
+  "Den": 4072,
+  "Text": "1702/4072 stmts (41.8%)"
+ }
+]

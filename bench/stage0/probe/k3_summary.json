@@ -1,0 +1,136 @@
+{
+ "comparisons": {
+  "openfga": {
+   "O1": 1028,
+   "O2": 15900,
+   "O2-repeat": 33744,
+   "O3": 794,
+   "O4": 5826
+  },
+  "spicedb": {
+   "O1": 1022,
+   "O2": 8116,
+   "O2-repeat": 18088,
+   "O3": 721,
+   "O4": 5480
+  }
+ },
+ "embargoed": null,
+ "fp_rules": [
+  {
+   "Rule": "C1",
+   "Cause": "oracle-over-strength",
+   "Engines": "openfga",
+   "Families": "O2",
+   "ProfileEntry": "openfga axes[experimentals.weighted_graph_check]: add 'compare only when both sides answer' to the condition (it is also modulo resolve_node_limit)",
+   "Note": "Deep chain (>25 levels, base or subtract side). Default (v1) Check stops at resolve_node_limit=25 with error 2002; weighted-graph Check returns the reference verdict. Error vs answer, never ALLOW vs DENY. Inspected 4/4 by hand.",
+   "Removable": true,
+   "N": 4
+  },
+  {
+   "Rule": "C2",
+   "Cause": "documented-behaviour",
+   "Engines": "spicedb",
+   "Families": "HARNESS",
+   "ProfileEntry": "spicedb features.cycles=unsupported (new) + relaxation cycle_is_error widened: cyclic data may also exhaust time on non-default dispatch configs; route cyclic-data units away from SpiceDB O2/O4",
+   "Note": "Both units contain cyclic group-membership data (SpiceDB documents cycles as unsupported). Several non-default configs exceed the 12 s per-config limit. Inspected 12/12.",
+   "Removable": true,
+   "N": 12
+  },
+  {
+   "Rule": "C3",
+   "Cause": "documented-behaviour",
+   "Engines": "spicedb",
+   "Families": "O4",
+   "ProfileEntry": "spicedb relaxations.cycle_is_error: apply to O4 (compare modulo errors on cyclic data); whole-request DeadlineExceeded and per-item max-depth are both errors",
+   "Note": "Cyclic-data units: the original batch has a per-item max-depth error, the rewritten model times out as a whole request. Both are errors. Inspected 3/3.",
+   "Removable": true,
+   "N": 3
+  },
+  {
+   "Rule": "C4",
+   "Cause": "documented-behaviour",
+   "Engines": "spicedb",
+   "Families": "O2,O2-repeat",
+   "ProfileEntry": "spicedb relaxations.cycle_is_error: apply to O2 and O2-repeat (error vs answer on cyclic data is order/concurrency dependent)",
+   "Note": "One unit with a self-loop in group membership: the default answers ALLOW, concurrency_1 and a dispatch_cache_off repeat return max depth exceeded. Error vs answer only. Inspected 4/4.",
+   "Removable": true,
+   "N": 4
+  }
+ ],
+ "rejected_runs": {
+  "spicedb chunk_1000: timeout": 2,
+  "spicedb chunk_1: timeout": 2,
+  "spicedb dispatch_cache_off: timeout": 2,
+  "spicedb max_depth_10: timeout": 2,
+  "spicedb max_depth_200: timeout": 2,
+  "spicedb namespace_cache_off: timeout": 1,
+  "spicedb watchable_schema_cache_on: timeout": 1
+ },
+ "skipped": {
+  "openfga": {
+   "O1: engine resource limit (profile limits)": 4,
+   "O1: query uses context (reference ignores context)": 112,
+   "O2: modulo-errors axis, one side errored": 18,
+   "O2: weighted_graph_check condition not met": 26,
+   "O3: check errored": 4,
+   "O4: directional, one side errored": 2
+  },
+  "spicedb": {
+   "O1: engine resource limit (profile limits)": 34,
+   "O1: query uses context (reference ignores context)": 48,
+   "O2: modulo-errors axis, one side errored": 96,
+   "O3: check errored": 10,
+   "O4: directional, one side errored": 20
+  }
+ },
+ "tiers": {
+  "openfga": {
+   "portable": 100
+  },
+  "spicedb": {
+   "extended": 14,
+   "portable": 86
+  }
+ },
+ "units": {
+  "openfga": 100,
+  "spicedb": 100
+ },
+ "units_with_violations": {
+  "openfga": 4,
+  "spicedb": 3
+ },
+ "violations_by_engine_family_cause": [
+  {
+   "engine": "openfga",
+   "family": "O2",
+   "cause": "oracle-over-strength",
+   "n": 4
+  },
+  {
+   "engine": "spicedb",
+   "family": "HARNESS",
+   "cause": "documented-behaviour",
+   "n": 12
+  },
+  {
+   "engine": "spicedb",
+   "family": "O2-repeat",
+   "cause": "documented-behaviour",
+   "n": 1
+  },
+  {
+   "engine": "spicedb",
+   "family": "O2",
+   "cause": "documented-behaviour",
+   "n": 3
+  },
+  {
+   "engine": "spicedb",
+   "family": "O4",
+   "cause": "documented-behaviour",
+   "n": 3
+  }
+ ]
+}
