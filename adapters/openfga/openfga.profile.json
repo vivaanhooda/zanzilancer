@@ -1,0 +1,828 @@
+{
+ "profile_version": "zl-profile/3",
+ "engine": "openfga",
+ "version_range": ">=1.23.0 <1.24.0",
+ "pinned_commit": "d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+ "features": {
+  "this": {
+   "level": "supported",
+   "note": "P-4. The DSL takes a direct restriction once per relation and only as the first operand. The adapter emits the protobuf model instead, which takes `this` anywhere and any number of times (accepted and equal to the reference in the OpenFGA adapter agreement test)."
+  },
+  "computed": {
+   "level": "supported"
+  },
+  "arrow": {
+   "level": "supported",
+   "note": "The tupleset relation must be direct-only (no rewrite) and may not admit usersets or wildcards; r' must exist on at least one tupleset type.",
+   "evidence": [
+    "pkg/typesystem/typesystem.go:1339-1366@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "pkg/typesystem/typesystem.go:1429-1438@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ]
+  },
+  "union": {
+   "level": "supported",
+   "note": "`or`"
+  },
+  "intersect": {
+   "level": "supported",
+   "note": "`and`"
+  },
+  "exclude": {
+   "level": "supported",
+   "note": "`but not`; base and subtract may both be arrows (nasty model 1)."
+  },
+  "userset_restriction": {
+   "level": "supported",
+   "note": "`T#r` in type restrictions"
+  },
+  "wildcard": {
+   "level": "supported",
+   "note": "`T:*`"
+  },
+  "conditions": {
+   "level": "relaxed",
+   "note": "CEL conditions. A tuple whose condition params are unbound returns an ERROR (code 2000, 'missing context parameters'), never a COND verdict; in BatchCheck it is a per-item error. Params live in a map, so the written param order is lost on a round trip. Tuple context takes precedence over request context.",
+   "evidence": [
+    "internal/condition/eval/eval.go:125-140@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "https://openfga.dev/docs/modeling/conditions"
+   ]
+  },
+  "conditioned_wildcard": {
+   "level": "supported",
+   "note": "`user:* with cond` alongside `user` and `group#member` (model 2)"
+  },
+  "contextual_tuples": {
+   "level": "supported",
+   "evidence": [
+    "pkg/server/check.go:195@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ]
+  },
+  "cycles": {
+   "level": "supported",
+   "note": "Data cycles are detected and resolve to allowed=false (model 3: DENY, LO/LU complete).",
+   "evidence": [
+    "internal/graph/check.go:416-425@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ]
+  },
+  "batch_check": {
+   "level": "supported",
+   "note": "BatchCheck with correlation ids; duplicates with different contexts OK"
+  },
+  "list_objects": {
+   "level": "relaxed",
+   "note": "see relaxations list_objects_deadline, enum_unordered"
+  },
+  "list_subjects": {
+   "level": "supported",
+   "note": "ListUsers",
+   "evidence": [
+    "pkg/server/list_users.go:36@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ]
+  },
+  "expand": {
+   "level": "supported",
+   "evidence": [
+    "pkg/server/expand.go:20@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ]
+  },
+  "streaming_list": {
+   "level": "supported",
+   "note": "StreamedListObjects",
+   "evidence": [
+    "pkg/server/list_objects.go:213@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ]
+  },
+  "pagination": {
+   "level": "unsupported",
+   "note": "ListObjects/ListUsers return a bounded list, no continuation token"
+  },
+  "revision_tokens": {
+   "level": "unsupported",
+   "note": "Only MINIMIZE_LATENCY / HIGHER_CONSISTENCY; no zookie/revision token on reads",
+   "evidence": [
+    "https://openfga.dev/docs/interacting/consistency"
+   ]
+  },
+  "arrow_tupleset_userset": {
+   "level": "unsupported",
+   "note": "WriteAuthorizationModel rejects a tupleset relation admitting T#r (code 2056). The DSL parser accepts it; the typesystem does not. Nasty model 6 and probe pa.",
+   "evidence": [
+    "pkg/typesystem/typesystem.go:1429-1438@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ]
+  },
+  "arrow_target_partial": {
+   "level": "supported",
+   "note": "Accepted if r' exists on >=1 tupleset type (probe pd with zero such types is rejected). At run time a tupleset subject whose type lacks r' is skipped: that branch contributes DENY (probe pc), in Check and in the ListObjects edge builder.",
+   "evidence": [
+    "pkg/typesystem/typesystem.go:1355-1366@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "internal/graph/default_resolver.go:172-177@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "internal/graph/graph.go:241-247@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ]
+  },
+  "nil": {
+   "level": "unsupported",
+   "note": "The adapter refuses IR nil: OpenFGA has no empty userset, and a relation that nothing can satisfy is rejected anyway (no_entrypoint)."
+  },
+  "duplicate_tuple_write": {
+   "level": "relaxed",
+   "note": "Writing an existing tuple errors (2017) by default; on_duplicate=ignore ignores exact duplicates but still rejects the same key with a different condition (Aborted). First write wins (model 4). Touch is on_duplicate=ignore: OpenFGA has no upsert, so touching a key with another condition is refused and leaves the tuple as it was.",
+   "evidence": [
+    "pkg/storage/errors.go:44-75@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "pkg/server/commands/write.go:58-66@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ]
+  },
+  "no_entrypoint": {
+   "level": "unsupported",
+   "note": "P-5. Code 2056 'no entrypoints defined' / 'potential loop': every relation must be satisfiable by some tuple.",
+   "evidence": [
+    "pkg/typesystem/typesystem.go:1253-1268@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "pkg/typesystem/typesystem.go:981-1005@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ]
+  },
+  "computed_cycle": {
+   "level": "unsupported",
+   "note": "P-5. Code 2056 'an authorization model cannot contain a cycle': no cycle through computed usersets of one type.",
+   "evidence": [
+    "pkg/typesystem/typesystem.go:1270-1281@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "pkg/typesystem/typesystem.go:1561@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ]
+  },
+  "invalid_userset_rewrite": {
+   "level": "unsupported",
+   "note": "P-5. Code 2056 'invalid userset rewrite definition': a relation may not be computed from itself.",
+   "evidence": [
+    "pkg/typesystem/typesystem.go:1335-1337@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ]
+  },
+  "tupleset_not_direct": {
+   "level": "unsupported",
+   "note": "P-5. Code 2056 'must be a direct relation': a relation used as a tupleset has `this` as its whole rewrite.",
+   "evidence": [
+    "pkg/typesystem/typesystem.go:1349-1353@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ]
+  },
+  "unbound_condition_param": {
+   "level": "relaxed",
+   "note": "error",
+   "evidence": [
+    "internal/condition/eval/eval.go:131-138@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ]
+  },
+  "reflexive_userset": {
+   "level": "relaxed",
+   "note": "check(doc:1#viewer, viewer, doc:1) is ALLOW in the default Check; the weighted-graph Check differs (v2breaking self_referential).",
+   "evidence": [
+    "internal/graph/check.go:432@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ]
+  },
+  "check_resolution_strategy": {
+   "level": "unsupported",
+   "note": "Not an axis: the planner picks default, weight2 or recursive by Thompson sampling, and server.WithPlanner takes an internal type. Exercised by repetition only; Coverage() reports the selections.",
+   "evidence": [
+    "internal/graph/check.go:920-934@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "internal/planner/config.go:8@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "pkg/server/server.go:644-648@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ]
+  },
+  "self_referential_tuple": {
+   "level": "unsupported",
+   "note": "Writing doc:1#viewer@doc:1#viewer is refused ('cannot write a tuple that is implicit').",
+   "evidence": [
+    "pkg/server/commands/write.go:224@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ]
+  },
+  "wildcard_subsumes_subjects": {
+   "level": "relaxed",
+   "note": "ListUsers reports T:* without the concrete subjects it covers; the reference lists both. Compare modulo the wildcard.",
+   "evidence": [
+    "pkg/server/commands/listusers/list_users_rpc.go:300-330@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ]
+  },
+  "condition_name_min_length": {
+   "level": "relaxed",
+   "note": "2. A model may define a 1-character condition, but a tuple carrying it is refused (api/proto RelationshipCondition.name: ^[^\\s]{2,256}$). Relation and condition names are limited to 50 characters; IR Ident allows 1 to 64."
+  },
+  "negative_cycle": {
+   "level": "supported",
+   "note": "fail_closed",
+   "evidence": [
+    "internal/graph/check.go:417-425@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "internal/graph/check.go:355-358@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "internal/graph/cached_resolver.go:188-197@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "internal/graph/check_test.go:194-201@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "internal/graph/check_test.go:843-923@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "assets/tests/consolidated_1_1_tests.yaml:9006-9035@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ]
+  }
+ },
+ "relaxations": [
+  {
+   "id": "enum_unordered",
+   "api": "list_objects",
+   "description": "Result order is unspecified; compare as sets.",
+   "weakening": "enum_unordered",
+   "evidence": [
+    "pkg/server/list_objects.go:32@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ]
+  },
+  {
+   "id": "list_objects_deadline",
+   "api": "list_objects",
+   "description": "ListObjects stops at the deadline (default 3s) or at max results (default 1000) and returns what it has.",
+   "weakening": "limit_may_underfill",
+   "evidence": [
+    "pkg/server/config/config.go:27-28@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "pkg/server/server.go:361-375@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ]
+  },
+  {
+   "id": "condition_unbound_is_error",
+   "api": "check",
+   "description": "COND (unbound condition parameter) is reported as an evaluation error, not a conditional verdict. O1/O3 must map ERROR(missing params) to COND.",
+   "weakening": "cond_as_error",
+   "evidence": [
+    "internal/condition/eval/eval.go:131-138@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ]
+  },
+  {
+   "id": "reflexive_userset",
+   "api": "check",
+   "description": "check(doc:1#viewer, viewer, doc:1) is ALLOW; the reference says DENY (README rule 7).",
+   "weakening": "reflexive_allow",
+   "evidence": [
+    "internal/graph/check.go:432@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ]
+  },
+  {
+   "id": "excluded_not_listed",
+   "api": "list_subjects",
+   "description": "ListUsers reports T:* without the concrete subjects excluded from it (the response has no such field).",
+   "weakening": "excluded_not_listed",
+   "evidence": [
+    "pkg/server/commands/listusers/list_users_rpc.go:300-330@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ]
+  }
+ ],
+ "axes": [
+  {
+   "id": "experimentals.enable_list_objects_optimizations",
+   "values": [
+    false,
+    true
+   ],
+   "default": false,
+   "equivalence_class": "openfga.list_objects",
+   "preserving": "preserving",
+   "inproc_settable": true,
+   "evidence": [
+    "pkg/server/config/config.go:110@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "pkg/server/commands/list_objects.go:272-274@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ],
+   "verified_by": "the settings study (code read at pinned commit + in-process run matrix, 2026-11-29); settable and answering in both modes: the OpenFGA adapter axis tests; no maintainer confirmation. Note: vendor intent (optimisation); run matrix: 0 diffs"
+  },
+  {
+   "id": "experimentals.pipeline_list_objects",
+   "values": [
+    false,
+    true
+   ],
+   "default": true,
+   "equivalence_class": "openfga.list_objects",
+   "preserving": "preserving",
+   "inproc_settable": true,
+   "evidence": [
+    "pkg/server/config/config.go:871@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "cmd/run/run.go:987@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "pkg/server/commands/list_objects.go:276-278@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "pkg/server/commands/list_objects_shadow.go:97-125@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ],
+   "verified_by": "the settings study (code read at pinned commit + in-process run matrix, 2026-11-29); settable and answering in both modes: the OpenFGA adapter axis tests; no maintainer confirmation. Note: the vendor ships a shadow mode that runs pipeline and non-pipeline ListObjects side by side and logs differences, i.e. it treats them as equal. DEFAULT TRAP: `openfga run` default is on, but an embedded NewServerWithOpts starts with experimentals=[] and so runs it OFF. The binary cannot drop this experimental; `false` is --listObjects-pipeline-enabled=false."
+  },
+  {
+   "id": "experimentals.pipeline_optimizations",
+   "values": [
+    false,
+    true
+   ],
+   "default": false,
+   "equivalence_class": "openfga.list_objects",
+   "preserving": "preserving",
+   "inproc_settable": true,
+   "evidence": [
+    "pkg/server/config/config.go:120@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "pkg/server/commands/list_objects.go:280-282@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ],
+   "verified_by": "the settings study (code read at pinned commit + in-process run matrix, 2026-11-29); settable and answering in both modes: the OpenFGA adapter axis tests; no maintainer confirmation. Note: sets pipeline.FlagOptimizeSubtract; vendor intent (optimisation); run matrix: 0 diffs"
+  },
+  {
+   "id": "experimentals.shadow_check",
+   "values": [
+    false,
+    true
+   ],
+   "default": false,
+   "equivalence_class": "openfga.check",
+   "preserving": "preserving",
+   "inproc_settable": true,
+   "evidence": [
+    "pkg/server/check.go:473@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "internal/graph/shadow_resolver.go:47-112@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ],
+   "verified_by": "the settings study (code read at pinned commit + in-process run matrix, 2026-11-29); settable and answering in both modes: the OpenFGA adapter axis tests; no maintainer confirmation. Note: code-proven: the response is always the main resolver's; the shadow only logs"
+  },
+  {
+   "id": "experimentals.shadow_weighted_graph_check",
+   "values": [
+    false,
+    true
+   ],
+   "default": false,
+   "equivalence_class": "openfga.check",
+   "preserving": "preserving",
+   "inproc_settable": true,
+   "evidence": [
+    "pkg/server/check.go:312-316@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ],
+   "verified_by": "the settings study (code read at pinned commit + in-process run matrix, 2026-11-29); settable and answering in both modes: the OpenFGA adapter axis tests; no maintainer confirmation. Note: code-proven: shadow v2 check runs in a goroutine after the response is built"
+  },
+  {
+   "id": "experimentals.weighted_graph_check",
+   "values": [
+    false,
+    true
+   ],
+   "default": false,
+   "equivalence_class": "openfga.check",
+   "preserving": "conditional",
+   "inproc_settable": true,
+   "evidence": [
+    "pkg/server/check.go:78-83@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "pkg/server/commands/v2breaking/v2breaking.go:1-31@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "pkg/server/commands/v2breaking/v2breaking.go:104-117@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ],
+   "verified_by": "the settings study (code read at pinned commit + in-process run matrix, 2026-11-29); settable and answering in both modes: the OpenFGA adapter axis tests; no maintainer confirmation. Note: Question for maintainers: is v2breaking's shape catalogue complete?",
+   "condition": "Only for checks whose user is a plain object (not T:id#r) and whose target rewrite has no Difference whose base reaches a T:* wildcard. The vendor catalogues v1->v2 divergences for userset users (self_referential/alias/computed_userset_self_object/ttu_userset) and for userset/wildcard under exclusion. Compare only when both sides answer: the weighted-graph Check is not bound by resolve_node_limit (P-2)."
+  },
+  {
+   "id": "resolve_node_breadth_limit",
+   "values": [
+    1,
+    10,
+    100
+   ],
+   "default": 10,
+   "equivalence_class": "openfga.check",
+   "preserving": "preserving",
+   "inproc_settable": true,
+   "evidence": [
+    "pkg/server/config/config.go:26@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "pkg/server/server.go:326-336@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "pkg/server/check.go:460@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ],
+   "verified_by": "the settings study (code read at pinned commit + in-process run matrix, 2026-11-29); settable and answering in both modes: the OpenFGA adapter axis tests; no maintainer confirmation. Note: bounds concurrent sub-evaluations per level; the union/intersection reducers are order-independent"
+  },
+  {
+   "id": "resolve_node_limit",
+   "values": [
+    5,
+    25,
+    100
+   ],
+   "default": 25,
+   "equivalence_class": "openfga.check",
+   "preserving": "preserving_modulo_errors",
+   "inproc_settable": true,
+   "evidence": [
+    "pkg/server/config/config.go:25@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "pkg/server/server.go:318-324@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "internal/graph/check.go:413-415@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "internal/graph/graph.go:23@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ],
+   "verified_by": "the settings study (code read at pinned commit + in-process run matrix, 2026-11-29); settable and answering in both modes: the OpenFGA adapter axis tests; no maintainer confirmation. Note: a lower limit turns a decision into 'resolution depth exceeded' (the CVE reproductions: deep-chain wrong ALLOW became an error)"
+  },
+  {
+   "id": "experimentals.datastore_throttling",
+   "values": [
+    false,
+    true
+   ],
+   "default": false,
+   "equivalence_class": "openfga.check",
+   "preserving": "preserving_modulo_errors",
+   "inproc_settable": true,
+   "evidence": [
+    "pkg/server/check.go:185-189@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "internal/throttler/throttler.go:96-104@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "pkg/storage/storagewrappers/bounded_datastore.go:263@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ],
+   "verified_by": "the settings study (code read at pinned commit + in-process run matrix, 2026-11-29); settable and answering in both modes: the OpenFGA adapter axis tests; no maintainer confirmation. Note: blocks until a token is available; can only add latency/deadline errors Note: the flag alone is a no-op at the default threshold 0; `true` also sets every datastore throttle to 1 read / 1ms."
+  },
+  {
+   "id": "check_dispatch_throttling.enabled",
+   "values": [
+    false,
+    true
+   ],
+   "default": false,
+   "equivalence_class": "openfga.check",
+   "preserving": "preserving_modulo_errors",
+   "inproc_settable": true,
+   "evidence": [
+    "pkg/server/config/config.go:70@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "pkg/server/server.go:598-604@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ],
+   "verified_by": "the settings study (code read at pinned commit + in-process run matrix, 2026-11-29); settable and answering in both modes: the OpenFGA adapter axis tests; no maintainer confirmation"
+  },
+  {
+   "id": "check_query_cache.enabled",
+   "values": [
+    false,
+    true
+   ],
+   "default": false,
+   "equivalence_class": "openfga.check",
+   "preserving": "conditional",
+   "inproc_settable": true,
+   "evidence": [
+    "pkg/server/config/config.go:43-44@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "pkg/server/server.go:477-482@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "internal/graph/cached_resolver.go:151@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "https://openfga.dev/docs/interacting/consistency"
+   ],
+   "verified_by": "the settings study (code read at pinned commit + in-process run matrix, 2026-11-29); settable and answering in both modes: the OpenFGA adapter axis tests; no maintainer confirmation",
+   "condition": "Equal only if no tuple/model write happens between a cache fill and a later read within the TTL, or every request uses consistency=HIGHER_CONSISTENCY (bypasses the caches). Static-state units qualify."
+  },
+  {
+   "id": "check_query_cache.ttl",
+   "values": [
+    "10s",
+    "60s"
+   ],
+   "default": "10s",
+   "equivalence_class": "openfga.check",
+   "preserving": "conditional",
+   "inproc_settable": true,
+   "evidence": [
+    "pkg/server/config/config.go:44@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "pkg/server/server.go:506-510@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ],
+   "verified_by": "the OpenFGA adapter (code read at pinned commit + axis tests, 2026-12-01); no maintainer confirmation. Note: inert unless check_query_cache.enabled",
+   "condition": "Equal only if no tuple/model write happens between a cache fill and a later read within the TTL, or every request uses consistency=HIGHER_CONSISTENCY (bypasses the caches). Static-state units qualify."
+  },
+  {
+   "id": "check_cache.limit",
+   "values": [
+    10000,
+    100
+   ],
+   "default": 10000,
+   "equivalence_class": "openfga.check",
+   "preserving": "conditional",
+   "inproc_settable": true,
+   "evidence": [
+    "pkg/server/config/config.go:38@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "pkg/server/server.go:484-488@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ],
+   "verified_by": "the OpenFGA adapter (code read at pinned commit + axis tests, 2026-12-01); no maintainer confirmation. Note: capacity of the cache the query cache and the iterator caches share; inert while those are off",
+   "condition": "Equal only if no tuple/model write happens between a cache fill and a later read within the TTL, or every request uses consistency=HIGHER_CONSISTENCY (bypasses the caches). Static-state units qualify."
+  },
+  {
+   "id": "check_iterator_cache.enabled",
+   "values": [
+    false,
+    true
+   ],
+   "default": false,
+   "equivalence_class": "openfga.check",
+   "preserving": "conditional",
+   "inproc_settable": true,
+   "evidence": [
+    "pkg/server/config/config.go:46@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "pkg/server/server.go:513-519@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "pkg/storage/storagewrappers/cached_datastore.go:167-169@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ],
+   "verified_by": "the settings study (code read at pinned commit + in-process run matrix, 2026-11-29); settable and answering in both modes: the OpenFGA adapter axis tests; no maintainer confirmation",
+   "condition": "Equal only if no tuple/model write happens between a cache fill and a later read within the TTL, or every request uses consistency=HIGHER_CONSISTENCY (bypasses the caches). Static-state units qualify."
+  },
+  {
+   "id": "list_objects_iterator_cache.enabled",
+   "values": [
+    false,
+    true
+   ],
+   "default": false,
+   "equivalence_class": "openfga.list_objects",
+   "preserving": "conditional",
+   "inproc_settable": true,
+   "evidence": [
+    "pkg/server/config/config.go:51@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "pkg/server/server.go:536-542@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ],
+   "verified_by": "the settings study (code read at pinned commit + in-process run matrix, 2026-11-29); settable and answering in both modes: the OpenFGA adapter axis tests; no maintainer confirmation",
+   "condition": "Equal only if no tuple/model write happens between a cache fill and a later read within the TTL, or every request uses consistency=HIGHER_CONSISTENCY (bypasses the caches). Static-state units qualify."
+  },
+  {
+   "id": "shared_iterator.enabled",
+   "values": [
+    false,
+    true
+   ],
+   "default": false,
+   "equivalence_class": "openfga.check",
+   "preserving": "conditional",
+   "inproc_settable": true,
+   "evidence": [
+    "pkg/server/config/config.go:93@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "pkg/server/server.go:811-816@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ],
+   "verified_by": "the settings study (code read at pinned commit + in-process run matrix, 2026-11-29); settable and answering in both modes: the OpenFGA adapter axis tests; no maintainer confirmation",
+   "condition": "Equal only if no tuple/model write happens between a cache fill and a later read within the TTL, or every request uses consistency=HIGHER_CONSISTENCY (bypasses the caches). Static-state units qualify."
+  },
+  {
+   "id": "cache_controller.enabled",
+   "values": [
+    false,
+    true
+   ],
+   "default": false,
+   "equivalence_class": "openfga.check",
+   "preserving": "conditional",
+   "inproc_settable": true,
+   "evidence": [
+    "pkg/server/config/config.go:58@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "pkg/server/server.go:491-496@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ],
+   "verified_by": "the settings study (code read at pinned commit + in-process run matrix, 2026-11-29); settable and answering in both modes: the OpenFGA adapter axis tests; no maintainer confirmation",
+   "condition": "Equal only if no tuple/model write happens between a cache fill and a later read within the TTL, or every request uses consistency=HIGHER_CONSISTENCY (bypasses the caches). Static-state units qualify."
+  },
+  {
+   "id": "request.consistency",
+   "values": [
+    "MINIMIZE_LATENCY",
+    "HIGHER_CONSISTENCY"
+   ],
+   "default": "MINIMIZE_LATENCY",
+   "equivalence_class": "openfga.check",
+   "preserving": "conditional",
+   "inproc_settable": true,
+   "evidence": [
+    "internal/graph/cached_resolver.go:151@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "pkg/storage/storagewrappers/cached_datastore.go:167-169@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "https://openfga.dev/docs/interacting/consistency"
+   ],
+   "verified_by": "the settings study (code read at pinned commit + in-process run matrix, 2026-11-29); settable and answering in both modes: the OpenFGA adapter axis tests; no maintainer confirmation",
+   "condition": "Equal if all caches are off (default), or if state is static across the cache lifetime. Sound O2 pair for cache on/off: HIGHER_CONSISTENCY on both sides, or MINIMIZE_LATENCY with static state."
+  },
+  {
+   "id": "list_objects.max_results_and_deadline",
+   "values": [
+    "defaults(1000,3s)",
+    "large"
+   ],
+   "default": "defaults(1000,3s)",
+   "equivalence_class": "openfga.list_objects",
+   "preserving": "conditional",
+   "inproc_settable": true,
+   "evidence": [
+    "pkg/server/config/config.go:27-28@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "pkg/server/server.go:361-375@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ],
+   "verified_by": "the settings study (code read at pinned commit + in-process run matrix, 2026-11-29); settable and answering in both modes: the OpenFGA adapter axis tests; no maintainer confirmation Note: `large` = unlimited results, 10s deadline, 12s request timeout.",
+   "condition": "Compare only results whose partiality is complete (limit lattice); otherwise items ⊆ truth."
+  },
+  {
+   "id": "datastore.engine",
+   "values": [
+    "memory",
+    "sqlite",
+    "postgres",
+    "mysql"
+   ],
+   "default": "memory",
+   "equivalence_class": "openfga.datastore",
+   "preserving": "conditional",
+   "inproc_settable": false,
+   "evidence": [
+    "cmd/run/run.go:208@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251",
+    "cmd/run/flags.go:95@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ],
+   "verified_by": "the settings study (code read at pinned commit + in-process run matrix, 2026-11-29); no maintainer confirmation. Note: Question for maintainers: is backend choice declared semantics-preserving apart from collation? the OpenFGA adapter: only memory can be started; Start refuses the Stage 2 backends.",
+   "condition": "Object ids must not differ only by case or trailing space (MySQL collation, CVE-2026-55170 class). Only memory was exercised in the settings study (out of scope: non-memory backends)."
+  }
+ ],
+ "consistency_modes": [
+  {
+   "mode": "minimize_latency",
+   "native_name": "MINIMIZE_LATENCY",
+   "promise": "may_be_stale",
+   "evidence": [
+    "https://openfga.dev/docs/interacting/consistency"
+   ]
+  },
+  {
+   "mode": "fully_consistent",
+   "native_name": "HIGHER_CONSISTENCY",
+   "promise": "linearizable_reads",
+   "evidence": [
+    "https://openfga.dev/docs/interacting/consistency",
+    "internal/graph/cached_resolver.go:151@d67ba7b1d2eaf945cffab3a9129ca1a4c7ad5251"
+   ]
+  }
+ ],
+ "limits": {
+  "max_resolution_depth": 25,
+  "max_resolution_breadth": 10,
+  "max_batch_items": 50,
+  "default_list_limit": 1000,
+  "list_objects_deadline_ms": 3000,
+  "store_name_pattern": "^[a-zA-Z0-9\\s\\.\\-\\/^_&@]{3,64}$",
+  "max_tuples_per_write": 100,
+  "max_types_per_model": 100,
+  "list_users_deadline_ms": 3000,
+  "list_users_limit": 1000,
+  "request_timeout_ms": 3000,
+  "max_relation_name_length": 50
+ },
+ "error_map": [
+  {
+   "engine_code": "Code(2000):missing context parameters",
+   "class": "invalid_input"
+  },
+  {
+   "engine_code": "Code(2000)",
+   "class": "invalid_input"
+  },
+  {
+   "engine_code": "Code(2001)",
+   "class": "invalid_input"
+  },
+  {
+   "engine_code": "Code(2002)",
+   "class": "resource_exhausted"
+  },
+  {
+   "engine_code": "Code(2003)",
+   "class": "invalid_input"
+  },
+  {
+   "engine_code": "Code(2004)",
+   "class": "invalid_input"
+  },
+  {
+   "engine_code": "Code(2010)",
+   "class": "invalid_input"
+  },
+  {
+   "engine_code": "Code(2012)",
+   "class": "invalid_input"
+  },
+  {
+   "engine_code": "Code(2017):already exists",
+   "class": "invalid_input"
+  },
+  {
+   "engine_code": "Code(2017)",
+   "class": "invalid_input"
+  },
+  {
+   "engine_code": "Code(2018)",
+   "class": "invalid_input"
+  },
+  {
+   "engine_code": "Code(2020)",
+   "class": "invalid_input"
+  },
+  {
+   "engine_code": "Code(2021)",
+   "class": "invalid_input"
+  },
+  {
+   "engine_code": "Code(2022)",
+   "class": "invalid_input"
+  },
+  {
+   "engine_code": "Code(2023)",
+   "class": "invalid_input"
+  },
+  {
+   "engine_code": "Code(2025)",
+   "class": "invalid_input"
+  },
+  {
+   "engine_code": "Code(2027)",
+   "class": "invalid_input"
+  },
+  {
+   "engine_code": "Code(2028)",
+   "class": "invalid_input"
+  },
+  {
+   "engine_code": "Code(2053)",
+   "class": "invalid_input"
+  },
+  {
+   "engine_code": "Code(2054)",
+   "class": "invalid_input"
+  },
+  {
+   "engine_code": "Code(2055)",
+   "class": "invalid_input"
+  },
+  {
+   "engine_code": "Code(2056):invalid userset rewrite definition",
+   "class": "unsupported_feature"
+  },
+  {
+   "engine_code": "Code(2056):no entrypoints defined",
+   "class": "unsupported_feature"
+  },
+  {
+   "engine_code": "Code(2056):potential loop",
+   "class": "unsupported_feature"
+  },
+  {
+   "engine_code": "Code(2056):cannot contain a cycle",
+   "class": "unsupported_feature"
+  },
+  {
+   "engine_code": "Code(2056):must be a direct relation",
+   "class": "unsupported_feature"
+  },
+  {
+   "engine_code": "Code(2056):is not valid",
+   "class": "unsupported_feature"
+  },
+  {
+   "engine_code": "Code(2056):undefined relation",
+   "class": "unsupported_feature"
+  },
+  {
+   "engine_code": "Code(2056)",
+   "class": "invalid_input"
+  },
+  {
+   "engine_code": "Code(2057)",
+   "class": "unsupported_feature"
+  },
+  {
+   "engine_code": "Code(2058)",
+   "class": "timeout"
+  },
+  {
+   "engine_code": "Code(3500)",
+   "class": "timeout"
+  },
+  {
+   "engine_code": "Code(4000)",
+   "class": "internal"
+  },
+  {
+   "engine_code": "Code(4004)",
+   "class": "timeout"
+  },
+  {
+   "engine_code": "Code(4006)",
+   "class": "resource_exhausted"
+  },
+  {
+   "engine_code": "Code(5002)",
+   "class": "invalid_input"
+  },
+  {
+   "engine_code": "Code(5004)",
+   "class": "unsupported_feature"
+  },
+  {
+   "engine_code": "Aborted",
+   "class": "invalid_input"
+  },
+  {
+   "engine_code": "InvalidArgument",
+   "class": "invalid_input"
+  },
+  {
+   "engine_code": "ResourceExhausted",
+   "class": "resource_exhausted"
+  },
+  {
+   "engine_code": "DeadlineExceeded",
+   "class": "timeout"
+  },
+  {
+   "engine_code": "Canceled",
+   "class": "timeout"
+  },
+  {
+   "engine_code": "Unimplemented",
+   "class": "unsupported_feature"
+  },
+  {
+   "engine_code": "Internal",
+   "class": "internal"
+  },
+  {
+   "engine_code": "Unknown",
+   "class": "internal"
+  }
+ ]
+}
