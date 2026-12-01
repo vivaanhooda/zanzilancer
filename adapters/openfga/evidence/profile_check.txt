@@ -1,0 +1,2 @@
+PASS  openfga: zl-profile/3 schema
+PASS  openfga: 94 evidence entries, checked against clone
