@@ -1,0 +1,19 @@
+Commit 91bf962c2a6468921d3acca56df436a0b2c978b2, clean checkout, go1.27.4 darwin/arm64.
+ZL_FULL=1 ZL_EVIDENCE=command_line.txt go test -count=1 -timeout 60m -v ./tests/integration
+
+    campaign_test.go:79: 200 units × 3 configs × k=3: 20196 issued queries, 25560 observations
+--- PASS: TestExactCounts (3.26s)
+    campaign_test.go:112: 200 base + 2628 derived units, 7884 workers, 416394 observations, 0 discrepancies
+--- PASS: TestReferenceEngineIsClean (91.03s)
+--- PASS: TestInjectedFaultIsFound (3.91s)
+--- PASS: TestDeterminism (3.98s)
+--- PASS: TestUnitsAreStoredAsWritten (1.09s)
+--- PASS: TestEachUnitRunsOncePerConfig (1.01s)
+--- PASS: TestCleanRoom (0.09s)
+--- PASS: TestReferenceEngineIsRefusedWhereReported (0.11s)
+--- PASS: TestReportedModesNeedACleanTool (0.03s)
+--- PASS: TestIsolation (4.04s)
+--- PASS: TestBudgetAndUnknownConfig (0.12s)
+--- PASS: TestAbortIsRecorded (0.04s)
+--- PASS: TestCommandLine (68.38s)
+ok  	github.com/zanzilancer/zanzilancer/tests/integration	177.508s

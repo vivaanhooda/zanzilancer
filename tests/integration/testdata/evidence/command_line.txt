@@ -1,0 +1,113 @@
+$ zl manifest -corpus units.jsonl -oracles O1,O2,O6 -out m.json
+c_d44bd50ef89513a9: 3 configs
+
+$ zl campaign run -manifest m.json -store a.sqlite
+campaign completed: 200 units, 25560 observations, 0 discrepancies
+
+$ zl store summarize -store a.sqlite
+c_d44bd50ef89513a9 (dev): completed
+  stored     units 200, configs 3, engine builds 1, issued queries 20196, observations 25560, discrepancies 0
+  planned    units 200 (200 base + 0 derived), issued queries 20196, observations 25560 (base: 20196, 25560)
+  plan vs store: MATCH
+  measured   O1  comparisons                      20178
+  measured   O1  skipped_condition                4509
+  measured   O1  skipped_expand                   981
+  measured   O2  comparisons                      42084
+  measured   O2  skipped_incomparable             981
+  measured   O6  comparisons                      25560
+  api        batch_check_item     7290
+  api        check                15363
+  api        expand               981
+  api        list_objects         963
+  api        list_subjects        963
+  answer     ALLOW                5733
+  answer     COND                 4401
+  answer     DENY                 12519
+  answer     enumeration/tree     2907
+
+$ zl campaign run -manifest m.json -store b.sqlite
+campaign completed: 200 units, 25560 observations, 0 discrepancies
+
+$ zl store summarize -store b.sqlite
+c_d44bd50ef89513a9 (dev): completed
+  stored     units 200, configs 3, engine builds 1, issued queries 20196, observations 25560, discrepancies 0
+  planned    units 200 (200 base + 0 derived), issued queries 20196, observations 25560 (base: 20196, 25560)
+  plan vs store: MATCH
+  measured   O1  comparisons                      20178
+  measured   O1  skipped_condition                4509
+  measured   O1  skipped_expand                   981
+  measured   O2  comparisons                      42084
+  measured   O2  skipped_incomparable             981
+  measured   O6  comparisons                      25560
+  api        batch_check_item     7290
+  api        check                15363
+  api        expand               981
+  api        list_objects         963
+  api        list_subjects        963
+  answer     ALLOW                5733
+  answer     COND                 4401
+  answer     DENY                 12519
+  answer     enumeration/tree     2907
+
+$ zl campaign run -manifest m.json -store a.sqlite
+zl: store: campaign c_d44bd50ef89513a9: constraint failed: UNIQUE constraint failed: campaigns.campaign_id (1555)
+
+$ zl oracles -store a.sqlite
+c_d44bd50ef89513a9: 0 new discrepancies
+  measured   O1  comparisons                      20178
+  measured   O1  skipped_condition                4509
+  measured   O1  skipped_expand                   981
+  measured   O2  comparisons                      42084
+  measured   O2  skipped_incomparable             981
+  measured   O6  comparisons                      25560
+
+$ zl manifest -corpus few.jsonl -out all.json
+c_b79115d50b4e4225: 3 configs
+
+$ zl campaign run -manifest all.json -store e.sqlite
+campaign completed: 2688 units, 385974 observations, 0 discrepancies
+
+$ zl store summarize -store e.sqlite
+c_b79115d50b4e4225 (dev): completed
+  stored     units 2688, configs 3, engine builds 1, issued queries 302931, observations 385974, discrepancies 0
+  planned    units 2688 (200 base + 2488 derived), issued queries 302931, observations 385974 (base: 20196, 25560)
+  plan vs store: MATCH
+  measured   O1  comparisons                      284661
+  measured   O1  skipped_condition                71298
+  measured   O1  skipped_expand                   15309
+  measured   O2  comparisons                      426462
+  measured   O2  skipped_incomparable             15327
+  measured   O3  comparisons                      229638
+  measured   O3  skipped_condition                483
+  measured   O3  skipped_expand_undecided         1140
+  measured   O4  comparisons                      143829
+  measured   O4  skipped_incomparable             981
+  measured   O5  comparisons                      19053
+  measured   O5  skipped_condition                225
+  measured   O5  skipped_incomparable             783
+  measured   O6  comparisons                      365175
+  api        batch_check_item     120654
+  api        check                199494
+  api        expand               16290
+  api        list_objects         25002
+  api        list_subjects        24534
+  answer     ALLOW                79299
+  answer     COND                 69390
+  answer     DENY                 171459
+  answer     enumeration/tree     65826
+
+$ zl manifest -run-mode blind -bug-corpus bug.jsonl -out blind.json
+c_9d92d301dda7d821: 3 configs
+
+$ zl campaign run -manifest blind.json -store c.sqlite
+zl: campaign rejected: engine toy@ref-91bf962c2a6468921d3acca56df436a0b2c978b2 must not appear in a blind campaign; clean-room: bench/denylist.sha256 is missing; clean-room: corpus bug.jsonl is derived from a bug
+
+$ zl store summarize -store c.sqlite
+c_9d92d301dda7d821 (blind): REJECTED: campaign rejected: engine toy@ref-91bf962c2a6468921d3acca56df436a0b2c978b2 must not appear in a blind campaign; clean-room: bench/denylist.sha256 is missing; clean-room: corpus bug.jsonl is derived from a bug
+
+$ zl replay -store d.sqlite NO-SUCH-SUBJECT
+zl: replay: no units for subject "NO-SUCH-SUBJECT" below bench/authzbugbench, bench/authzbugbench/stage0
+
+$ zl serve
+zl: serve: the read API is not implemented yet
+
