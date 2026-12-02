@@ -1,0 +1,301 @@
+{
+ "clean_room": {
+  "denylist_hashes_checked": 31,
+  "trigger_units": 30,
+  "trigger_units_in_any_corpus": 0
+ },
+ "genstat_commit": "a9b3c28eb40bcd6d722a4485d65ed015ea067bf2",
+ "n_per_arm": 30,
+ "seeds": {
+  "1": {
+   "arms": {
+    "full": {
+     "path": "bin/g05/corpus/s1/full.jsonl",
+     "sha256": "57f430bac2f76820ced39982fcde446168d5d544ef879ad02047a36daac93fba",
+     "units": 30,
+     "units_with_token_at_exact_snapshot": 4,
+     "units_with_token_at_least_as_fresh": 12,
+     "units_with_update_model": 0
+    },
+    "full_nohist": {
+     "path": "bin/g05/corpus/s1/full_nohist.jsonl",
+     "sha256": "419c9422f31fef170d8248d388c8e951e03da0d6bf3b3ab8147dd0ed496f6160",
+     "units": 30,
+     "units_with_token_at_exact_snapshot": 7,
+     "units_with_token_at_least_as_fresh": 5,
+     "units_with_update_model": 0
+    },
+    "naive_filtered": {
+     "path": "bin/g05/corpus/s1/naive_filtered.jsonl",
+     "sha256": "73809018e1c9a0123301a8a241934217aa570204ceaaa960cc9229ce15a79ace",
+     "units": 30,
+     "units_with_token_at_exact_snapshot": 0,
+     "units_with_token_at_least_as_fresh": 0,
+     "units_with_update_model": 0
+    }
+   },
+   "genstat_summary_sha256": "9e66ad7339c885f6fbf0354b6df65b8ea58506b9e519fc28720bbf72a93db8eb"
+  },
+  "10": {
+   "arms": {
+    "full": {
+     "path": "bin/g05/corpus/s10/full.jsonl",
+     "sha256": "48c512453f10c3f2eb8c6f4149a1992ec5981f4816838877b532c6c273780497",
+     "units": 30,
+     "units_with_token_at_exact_snapshot": 2,
+     "units_with_token_at_least_as_fresh": 13,
+     "units_with_update_model": 0
+    },
+    "full_nohist": {
+     "path": "bin/g05/corpus/s10/full_nohist.jsonl",
+     "sha256": "b5696c9747ae62bd53638a615cfa02158640824af36d535df1a2ba64bcfa1ffa",
+     "units": 30,
+     "units_with_token_at_exact_snapshot": 4,
+     "units_with_token_at_least_as_fresh": 15,
+     "units_with_update_model": 0
+    },
+    "naive_filtered": {
+     "path": "bin/g05/corpus/s10/naive_filtered.jsonl",
+     "sha256": "b9d6d1c380c887a8b7282c17fc4815217da87ffa675fb516b6c49c02db895187",
+     "units": 30,
+     "units_with_token_at_exact_snapshot": 0,
+     "units_with_token_at_least_as_fresh": 0,
+     "units_with_update_model": 0
+    }
+   },
+   "genstat_summary_sha256": "22ae8c6a205ab27bc4332413ff8a62373a4033e376e3d00a9552c2a2698cf666"
+  },
+  "2": {
+   "arms": {
+    "full": {
+     "path": "bin/g05/corpus/s2/full.jsonl",
+     "sha256": "19c3a63ac68979e7e86be9ebb436eab10bffd858771038bc524c3c1a00c97f5f",
+     "units": 30,
+     "units_with_token_at_exact_snapshot": 2,
+     "units_with_token_at_least_as_fresh": 9,
+     "units_with_update_model": 0
+    },
+    "full_nohist": {
+     "path": "bin/g05/corpus/s2/full_nohist.jsonl",
+     "sha256": "44d9ee024dfe8d62c0a1776c3c108789ccebe0136a0db4bc36da404544edb4c1",
+     "units": 30,
+     "units_with_token_at_exact_snapshot": 2,
+     "units_with_token_at_least_as_fresh": 8,
+     "units_with_update_model": 0
+    },
+    "naive_filtered": {
+     "path": "bin/g05/corpus/s2/naive_filtered.jsonl",
+     "sha256": "77eb38800aa73d2eaa2dc311103d5c64b6d173203ed39a777ad851ccab348735",
+     "units": 30,
+     "units_with_token_at_exact_snapshot": 0,
+     "units_with_token_at_least_as_fresh": 0,
+     "units_with_update_model": 0
+    }
+   },
+   "genstat_summary_sha256": "550c494294c4afd5eb688b3947bab980377d2e6f38c82b197ef3636992824083"
+  },
+  "3": {
+   "arms": {
+    "full": {
+     "path": "bin/g05/corpus/s3/full.jsonl",
+     "sha256": "44d5f4eee47b471f5111e2a8eafe2b2b8a8b41324d4c960fd2c05987d3cbc7a3",
+     "units": 30,
+     "units_with_token_at_exact_snapshot": 2,
+     "units_with_token_at_least_as_fresh": 11,
+     "units_with_update_model": 0
+    },
+    "full_nohist": {
+     "path": "bin/g05/corpus/s3/full_nohist.jsonl",
+     "sha256": "a98b2262580f4551fd538af83c512294727760120358ec679686621662d9f20f",
+     "units": 30,
+     "units_with_token_at_exact_snapshot": 4,
+     "units_with_token_at_least_as_fresh": 9,
+     "units_with_update_model": 0
+    },
+    "naive_filtered": {
+     "path": "bin/g05/corpus/s3/naive_filtered.jsonl",
+     "sha256": "c98c81efef971858ed925c9087b3d09d007f621f793b8c3bf99a175ffc86d86c",
+     "units": 30,
+     "units_with_token_at_exact_snapshot": 0,
+     "units_with_token_at_least_as_fresh": 0,
+     "units_with_update_model": 0
+    }
+   },
+   "genstat_summary_sha256": "b29cef2024a4a4ec2a4bf98bddb75226e77e615b2db60c58fc42b0eb51713580"
+  },
+  "4": {
+   "arms": {
+    "full": {
+     "path": "bin/g05/corpus/s4/full.jsonl",
+     "sha256": "3c7954727b4d2ff1bf725a21037e45d3d8666225d73f525f3ed87f855a575b8b",
+     "units": 30,
+     "units_with_token_at_exact_snapshot": 0,
+     "units_with_token_at_least_as_fresh": 15,
+     "units_with_update_model": 0
+    },
+    "full_nohist": {
+     "path": "bin/g05/corpus/s4/full_nohist.jsonl",
+     "sha256": "fd855793ae79c0cdd519351300b331a4a4e73939de51268e2c6b5c26f4deee3b",
+     "units": 30,
+     "units_with_token_at_exact_snapshot": 5,
+     "units_with_token_at_least_as_fresh": 10,
+     "units_with_update_model": 0
+    },
+    "naive_filtered": {
+     "path": "bin/g05/corpus/s4/naive_filtered.jsonl",
+     "sha256": "4b8fafaaceae000ad4df41cf3e7953b8877ee3ce611f96f6ff070512ea39f11b",
+     "units": 30,
+     "units_with_token_at_exact_snapshot": 0,
+     "units_with_token_at_least_as_fresh": 0,
+     "units_with_update_model": 0
+    }
+   },
+   "genstat_summary_sha256": "a64d2439443ec086ba7a43a4d8c41f00a24231f6588aab74760d36789aa709f3"
+  },
+  "5": {
+   "arms": {
+    "full": {
+     "path": "bin/g05/corpus/s5/full.jsonl",
+     "sha256": "12c04f0c63433e82b6903f014b7467183404b9fafc2390d0028b07285bcb89db",
+     "units": 30,
+     "units_with_token_at_exact_snapshot": 3,
+     "units_with_token_at_least_as_fresh": 5,
+     "units_with_update_model": 0
+    },
+    "full_nohist": {
+     "path": "bin/g05/corpus/s5/full_nohist.jsonl",
+     "sha256": "8eb5ca87000ff8286540d064d61656b654ed06eb854d1b451f1d0f1d6547b6d3",
+     "units": 30,
+     "units_with_token_at_exact_snapshot": 4,
+     "units_with_token_at_least_as_fresh": 14,
+     "units_with_update_model": 0
+    },
+    "naive_filtered": {
+     "path": "bin/g05/corpus/s5/naive_filtered.jsonl",
+     "sha256": "bba90339e7c5cadc714fdc03e2b8c1639233e65380a887984b7c99e18a9c0129",
+     "units": 30,
+     "units_with_token_at_exact_snapshot": 0,
+     "units_with_token_at_least_as_fresh": 0,
+     "units_with_update_model": 0
+    }
+   },
+   "genstat_summary_sha256": "85b3c4e8e39a42832d926e31df292eaf94d476dc8d2584e4f399ed3c6986386a"
+  },
+  "6": {
+   "arms": {
+    "full": {
+     "path": "bin/g05/corpus/s6/full.jsonl",
+     "sha256": "dd62bc24bdf75ac7b61e8f7f6fa6580035914f9ad9b011fb3a64165d37444ff6",
+     "units": 30,
+     "units_with_token_at_exact_snapshot": 0,
+     "units_with_token_at_least_as_fresh": 12,
+     "units_with_update_model": 0
+    },
+    "full_nohist": {
+     "path": "bin/g05/corpus/s6/full_nohist.jsonl",
+     "sha256": "c23671a0158e614888d1a128909595ebfaa4bb2188054be2b9fecd717cbe4fa6",
+     "units": 30,
+     "units_with_token_at_exact_snapshot": 4,
+     "units_with_token_at_least_as_fresh": 15,
+     "units_with_update_model": 0
+    },
+    "naive_filtered": {
+     "path": "bin/g05/corpus/s6/naive_filtered.jsonl",
+     "sha256": "1de96ca375af0dce7c83ce39eb8398515d32beb42f399d797b41b5efa62a2099",
+     "units": 30,
+     "units_with_token_at_exact_snapshot": 0,
+     "units_with_token_at_least_as_fresh": 0,
+     "units_with_update_model": 0
+    }
+   },
+   "genstat_summary_sha256": "e0f6a89094cf71d7766d1dfb6f5f61c0ab063edd89ff8b6c1096d6de7c631089"
+  },
+  "7": {
+   "arms": {
+    "full": {
+     "path": "bin/g05/corpus/s7/full.jsonl",
+     "sha256": "e9443fcc051fc9c8e95c2e07cc133e0873411dbd13d839691784423c14cff5da",
+     "units": 30,
+     "units_with_token_at_exact_snapshot": 6,
+     "units_with_token_at_least_as_fresh": 12,
+     "units_with_update_model": 0
+    },
+    "full_nohist": {
+     "path": "bin/g05/corpus/s7/full_nohist.jsonl",
+     "sha256": "dd8f1f420647e4aa52ef7c60c005130e5e8bc1c94629e23f5577343540ce922f",
+     "units": 30,
+     "units_with_token_at_exact_snapshot": 2,
+     "units_with_token_at_least_as_fresh": 16,
+     "units_with_update_model": 0
+    },
+    "naive_filtered": {
+     "path": "bin/g05/corpus/s7/naive_filtered.jsonl",
+     "sha256": "86a2b8cf6dddb564e3d9b3c1fb378257372dd9f1607fa6def781c35722adba4e",
+     "units": 30,
+     "units_with_token_at_exact_snapshot": 0,
+     "units_with_token_at_least_as_fresh": 0,
+     "units_with_update_model": 0
+    }
+   },
+   "genstat_summary_sha256": "666095472d104f59622b25dd870673e90807e1c11c6cc3225b35c6d57aaacf97"
+  },
+  "8": {
+   "arms": {
+    "full": {
+     "path": "bin/g05/corpus/s8/full.jsonl",
+     "sha256": "00f3c6788c41ffefe721d951d99af188f66695012deddda934b84a327143f863",
+     "units": 30,
+     "units_with_token_at_exact_snapshot": 4,
+     "units_with_token_at_least_as_fresh": 7,
+     "units_with_update_model": 0
+    },
+    "full_nohist": {
+     "path": "bin/g05/corpus/s8/full_nohist.jsonl",
+     "sha256": "729c102b91fc49b02795777b092b1bf40c4f24ebeab178b42cee74b721e5badd",
+     "units": 30,
+     "units_with_token_at_exact_snapshot": 5,
+     "units_with_token_at_least_as_fresh": 17,
+     "units_with_update_model": 0
+    },
+    "naive_filtered": {
+     "path": "bin/g05/corpus/s8/naive_filtered.jsonl",
+     "sha256": "9770aa3c0ede5925aab74f2d996c8fa1f46d4e47195a6b2d65658813c6dfa4d2",
+     "units": 30,
+     "units_with_token_at_exact_snapshot": 0,
+     "units_with_token_at_least_as_fresh": 0,
+     "units_with_update_model": 0
+    }
+   },
+   "genstat_summary_sha256": "b2f47a4ec0eb080c66b9caf34f922b8787d4579e791ed9189556c2fb8d474cb4"
+  },
+  "9": {
+   "arms": {
+    "full": {
+     "path": "bin/g05/corpus/s9/full.jsonl",
+     "sha256": "d90c58e16e1686d699c1a956e7a76b1bc089012000fe56db099a6fed304a8e30",
+     "units": 30,
+     "units_with_token_at_exact_snapshot": 4,
+     "units_with_token_at_least_as_fresh": 7,
+     "units_with_update_model": 0
+    },
+    "full_nohist": {
+     "path": "bin/g05/corpus/s9/full_nohist.jsonl",
+     "sha256": "bcfe11aef999809489607059b0103470142134e81312fd56f775878333190a27",
+     "units": 30,
+     "units_with_token_at_exact_snapshot": 3,
+     "units_with_token_at_least_as_fresh": 11,
+     "units_with_update_model": 0
+    },
+    "naive_filtered": {
+     "path": "bin/g05/corpus/s9/naive_filtered.jsonl",
+     "sha256": "e6bd08b8aa2ad46cc9ed908eef5c41b48af8879847c813b8357309b9b58a1340",
+     "units": 30,
+     "units_with_token_at_exact_snapshot": 0,
+     "units_with_token_at_least_as_fresh": 0,
+     "units_with_update_model": 0
+    }
+   },
+   "genstat_summary_sha256": "db063c4539df58eeabb648adaf255f6d9d7bceab19bd5769c961eb5c913756af"
+  }
+ }
+}
