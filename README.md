@@ -34,15 +34,56 @@ Each engine has a capability profile that lists the features it supports, the se
 
 `docs/design.md` describes the approach in detail. `docs/related-work.md` covers prior work.
 
-## Building
+## Quick start
 
-You need Go (version in `go.mod`).
+You need Go (version in `go.mod`). Docker is only needed to replay old engine versions in containers.
 
 ```sh
 git clone https://github.com/VivaanHooda/zanzilancer.git
 cd zanzilancer
-go test ./...
+go build -o bin/zl ./cmd/zl
+bin/zl help
+```
+
+A small run against the toy engine with one planted fault switched on:
+
+```sh
+mkdir -p bin/try
+bin/zl generate -engine toy -engine-version seeded -n 30 -seed 1 -out bin/try/corpus.jsonl
+bin/zl manifest -corpus bin/try/corpus.jsonl -engine toy -engine-version seeded \
+  -faults cache_key_omits_context -out bin/try/manifest.json
+bin/zl campaign run -manifest bin/try/manifest.json -store bin/try/store.sqlite
+bin/zl store summarize -store bin/try/store.sqlite
+```
+
+The store is a SQLite file. `bin/zl serve -store bin/try/store.sqlite` serves it read-only over HTTP on `127.0.0.1:7474` (see `contracts/v3/readapi.openapi.yaml`). `bin/zl demo` serves the recorded bundles in `demo-data/`; their SQLite stores are too large to commit and are rebuilt with the scripts in `demo-data/tools/`.
+
+To run the checks CI runs:
+
+```sh
 make check
+make hooks   # pre-commit hook: leak guard and gofmt
+```
+
+## Repository layout
+
+```
+cmd/zl/          command-line tool
+core/            engine-independent parts
+  ir/            intermediate representation, canonical form, typechecking, stratification
+  semantics/     ReBAC-Core reference evaluator and a brute-force checker
+  generate/      test generation (shape coverage, witness synthesis, state sequences)
+  coverage/      shape-coverage bookkeeping
+  oracles/       oracle families O1 to O6
+runner/          manifests, planner, worker isolation, SQLite store, read API
+adapters/        OpenFGA, SpiceDB, a toy engine with seeded faults, the reference as an engine
+contracts/       versioned data formats: JSON schemas, store schema, adapter interface, read API
+bench/           CVE reproductions, seeded-fault catalogue, small comparison models
+experiments/     campaign plans, a draft analysis plan, results
+demo-data/       recorded bundles served by zl demo
+docs/            design, related work, decisions, research notes
+scripts/         leak guard, hooks, module-path helper
+tests/           end-to-end integration tests
 ```
 
 ## License
