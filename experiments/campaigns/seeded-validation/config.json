@@ -1,0 +1,8 @@
+{
+ "seeds": "1-10",
+ "units_per_seed": 30,
+ "k": 3,
+ "wall_ms": 30000,
+ "rss_mib": 1024,
+ "workers": 8
+}

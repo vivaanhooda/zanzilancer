@@ -1,0 +1,833 @@
+{
+ "corpora": {
+  "clean_room": {
+   "denylist_hashes_checked": 31,
+   "trigger_units": 30,
+   "trigger_units_in_any_corpus": 0
+  },
+  "genstat_commit": "a9b3c28eb40bcd6d722a4485d65ed015ea067bf2",
+  "n_per_arm": 20,
+  "seeds": {
+   "101": {
+    "arms": {
+     "full": {
+      "path": "bin/g05/pilot/s101/full.jsonl",
+      "sha256": "b8ebb295fef357a6f50f1fb655dad69f6ca2d115c262b8b84ed22d969d3008e4",
+      "units": 20,
+      "units_with_token_at_exact_snapshot": 0,
+      "units_with_token_at_least_as_fresh": 8,
+      "units_with_update_model": 0
+     },
+     "full_nohist": {
+      "path": "bin/g05/pilot/s101/full_nohist.jsonl",
+      "sha256": "4a5c939f884d0e1b8ae3ec41b9d786c092c382b32ee98c07e9010283ebb0a76c",
+      "units": 20,
+      "units_with_token_at_exact_snapshot": 0,
+      "units_with_token_at_least_as_fresh": 2,
+      "units_with_update_model": 0
+     },
+     "naive_filtered": {
+      "path": "bin/g05/pilot/s101/naive_filtered.jsonl",
+      "sha256": "b8560520314ae9af9a7166337be9d4ab579e752a7b04ba4873fea0a93771c077",
+      "units": 20,
+      "units_with_token_at_exact_snapshot": 0,
+      "units_with_token_at_least_as_fresh": 0,
+      "units_with_update_model": 0
+     }
+    },
+    "genstat_summary_sha256": "bf2702c98fc2f33c7125d4f5c1358807bafe275801f95cb2c523dc21f071d476"
+   },
+   "102": {
+    "arms": {
+     "full": {
+      "path": "bin/g05/pilot/s102/full.jsonl",
+      "sha256": "3bdc85a1b3f90811019161f90f2cafd0ec631660027635f654c35e7cec494da2",
+      "units": 20,
+      "units_with_token_at_exact_snapshot": 2,
+      "units_with_token_at_least_as_fresh": 7,
+      "units_with_update_model": 0
+     },
+     "full_nohist": {
+      "path": "bin/g05/pilot/s102/full_nohist.jsonl",
+      "sha256": "92711dd1378079eaef353eaa0df5352053963e0786013b9e34b9ce8559382e0b",
+      "units": 20,
+      "units_with_token_at_exact_snapshot": 4,
+      "units_with_token_at_least_as_fresh": 7,
+      "units_with_update_model": 0
+     },
+     "naive_filtered": {
+      "path": "bin/g05/pilot/s102/naive_filtered.jsonl",
+      "sha256": "d51608b09795b770ccc9b67c11a90c21d841903f0903bcc19eefff6c78d64e60",
+      "units": 20,
+      "units_with_token_at_exact_snapshot": 0,
+      "units_with_token_at_least_as_fresh": 0,
+      "units_with_update_model": 0
+     }
+    },
+    "genstat_summary_sha256": "50430c4b33023b65e3bbd1baf8b21209298a60cb96a350bf3b22b54def697f18"
+   }
+  }
+ },
+ "determinism": {
+  "campaign": "full_s101_seeded.sqlite",
+  "identical": true,
+  "slots": 150813
+ },
+ "host": {
+  "cpus": 10,
+  "mem_gb": 16
+ },
+ "runs": [
+  {
+   "arm": "full",
+   "campaign_id": "c_68b1945e659163e6",
+   "configs": 13,
+   "corpus_sha256": [
+    "b8ebb295fef357a6f50f1fb655dad69f6ca2d115c262b8b84ed22d969d3008e4"
+   ],
+   "discrepancies": 0,
+   "engine": "seeded",
+   "engine_version": "seeded-a9b3c28eb40bcd6d722a4485d65ed015ea067bf2",
+   "faults": [],
+   "fp": {
+    "base_units": 20,
+    "comparisons": {
+     "O1": 74847,
+     "O2": 479256,
+     "O3": 26579,
+     "O4": 33252,
+     "O5": 1845,
+     "O6": 142701
+    },
+    "discrepancies": {
+     "O1": 0,
+     "O2": 0,
+     "O3": 0,
+     "O4": 0,
+     "O5": 0,
+     "O6": 0
+    },
+    "units_with_discrepancy": {
+     "O1": 0,
+     "O2": 0,
+     "O3": 0,
+     "O4": 0,
+     "O5": 0,
+     "O6": 0
+    }
+   },
+   "manifest_sha256": "90583e9fdb8b99312c79a5815250f314ca7c31b8b2935c99dceb6cffd886cc41",
+   "max_rss_bytes": 301252608,
+   "observations_per_s": 5695.4,
+   "plan": {
+    "base_issued": 8229,
+    "base_observations": 10101,
+    "base_units": 20,
+    "derived_units": 250,
+    "issued": 118092,
+    "observations": 150813,
+    "workers": 3250
+   },
+   "refused": {
+    "issued": 0,
+    "observations": 0,
+    "unit_configs": 0
+   },
+   "seed": 101,
+   "status": "completed",
+   "store_bytes": 98230272,
+   "store_bytes_per_base_unit": 4911513,
+   "wall_s": 26.48,
+   "wall_s_per_base_unit": 1.324
+  },
+  {
+   "arm": "full",
+   "campaign_id": "c_500cc205c3f2e963",
+   "configs": 3,
+   "corpus_sha256": [
+    "b8ebb295fef357a6f50f1fb655dad69f6ca2d115c262b8b84ed22d969d3008e4"
+   ],
+   "discrepancies": 0,
+   "engine": "ref",
+   "engine_version": "ref-a9b3c28eb40bcd6d722a4485d65ed015ea067bf2",
+   "faults": [],
+   "fp": {
+    "base_units": 20,
+    "comparisons": {
+     "O1": 26811,
+     "O2": 38496,
+     "O3": 19482,
+     "O4": 13662,
+     "O5": 1611,
+     "O6": 32931
+    },
+    "discrepancies": {
+     "O1": 0,
+     "O2": 0,
+     "O3": 0,
+     "O4": 0,
+     "O5": 0,
+     "O6": 0
+    },
+    "units_with_discrepancy": {
+     "O1": 0,
+     "O2": 0,
+     "O3": 0,
+     "O4": 0,
+     "O5": 0,
+     "O6": 0
+    }
+   },
+   "manifest_sha256": "64f4a4548e22324fb7682462ed8a69d6dc1a679af4f88efa1fb2ea0611baa95d",
+   "max_rss_bytes": 100270080,
+   "observations_per_s": 8509.3,
+   "plan": {
+    "base_issued": 1899,
+    "base_observations": 2331,
+    "base_units": 20,
+    "derived_units": 250,
+    "issued": 27252,
+    "observations": 34803,
+    "workers": 750
+   },
+   "refused": {
+    "issued": 0,
+    "observations": 0,
+    "unit_configs": 0
+   },
+   "seed": 101,
+   "status": "completed",
+   "store_bytes": 23908352,
+   "store_bytes_per_base_unit": 1195417,
+   "wall_s": 4.09,
+   "wall_s_per_base_unit": 0.204
+  },
+  {
+   "arm": "full_nohist",
+   "campaign_id": "c_6e50bbcc147e2c69",
+   "configs": 13,
+   "corpus_sha256": [
+    "4a5c939f884d0e1b8ae3ec41b9d786c092c382b32ee98c07e9010283ebb0a76c"
+   ],
+   "discrepancies": 0,
+   "engine": "seeded",
+   "engine_version": "seeded-a9b3c28eb40bcd6d722a4485d65ed015ea067bf2",
+   "faults": [],
+   "fp": {
+    "base_units": 20,
+    "comparisons": {
+     "O1": 93366,
+     "O2": 597792,
+     "O3": 42354,
+     "O4": 50115,
+     "O5": 819,
+     "O6": 131274
+    },
+    "discrepancies": {
+     "O1": 0,
+     "O2": 0,
+     "O3": 0,
+     "O4": 0,
+     "O5": 0,
+     "O6": 0
+    },
+    "units_with_discrepancy": {
+     "O1": 0,
+     "O2": 0,
+     "O3": 0,
+     "O4": 0,
+     "O5": 0,
+     "O6": 0
+    }
+   },
+   "manifest_sha256": "29ae27c03ef62751c6bd8736e4d3b7d8788d2b459a8db3f05d674f632dd29976",
+   "max_rss_bytes": 278102016,
+   "observations_per_s": 5131.7,
+   "plan": {
+    "base_issued": 6201,
+    "base_observations": 8229,
+    "base_units": 20,
+    "derived_units": 276,
+    "issued": 102102,
+    "observations": 138606,
+    "workers": 3588
+   },
+   "refused": {
+    "issued": 0,
+    "observations": 0,
+    "unit_configs": 0
+   },
+   "seed": 101,
+   "status": "completed",
+   "store_bytes": 86470656,
+   "store_bytes_per_base_unit": 4323532,
+   "wall_s": 27.01,
+   "wall_s_per_base_unit": 1.351
+  },
+  {
+   "arm": "full_nohist",
+   "campaign_id": "c_7725da35e5a77b70",
+   "configs": 3,
+   "corpus_sha256": [
+    "4a5c939f884d0e1b8ae3ec41b9d786c092c382b32ee98c07e9010283ebb0a76c"
+   ],
+   "discrepancies": 0,
+   "engine": "ref",
+   "engine_version": "ref-a9b3c28eb40bcd6d722a4485d65ed015ea067bf2",
+   "faults": [],
+   "fp": {
+    "base_units": 20,
+    "comparisons": {
+     "O1": 27648,
+     "O2": 33975,
+     "O3": 15756,
+     "O4": 14454,
+     "O5": 630,
+     "O6": 30294
+    },
+    "discrepancies": {
+     "O1": 0,
+     "O2": 0,
+     "O3": 0,
+     "O4": 0,
+     "O5": 0,
+     "O6": 0
+    },
+    "units_with_discrepancy": {
+     "O1": 0,
+     "O2": 0,
+     "O3": 0,
+     "O4": 0,
+     "O5": 0,
+     "O6": 0
+    }
+   },
+   "manifest_sha256": "2307b7b95771d097fa5d0623e96c71de08f442b514610a5734cec46a10cb402f",
+   "max_rss_bytes": 88834048,
+   "observations_per_s": 7917.3,
+   "plan": {
+    "base_issued": 1431,
+    "base_observations": 1899,
+    "base_units": 20,
+    "derived_units": 276,
+    "issued": 23562,
+    "observations": 31986,
+    "workers": 828
+   },
+   "refused": {
+    "issued": 0,
+    "observations": 0,
+    "unit_configs": 0
+   },
+   "seed": 101,
+   "status": "completed",
+   "store_bytes": 21024768,
+   "store_bytes_per_base_unit": 1051238,
+   "wall_s": 4.04,
+   "wall_s_per_base_unit": 0.202
+  },
+  {
+   "arm": "naive_filtered",
+   "campaign_id": "c_f51874384a91261c",
+   "configs": 13,
+   "corpus_sha256": [
+    "b8560520314ae9af9a7166337be9d4ab579e752a7b04ba4873fea0a93771c077"
+   ],
+   "discrepancies": 0,
+   "engine": "seeded",
+   "engine_version": "seeded-a9b3c28eb40bcd6d722a4485d65ed015ea067bf2",
+   "faults": [],
+   "fp": {
+    "base_units": 20,
+    "comparisons": {
+     "O1": 97305,
+     "O2": 610610,
+     "O3": 76193,
+     "O4": 45669,
+     "O5": 0,
+     "O6": 102492
+    },
+    "discrepancies": {
+     "O1": 0,
+     "O2": 0,
+     "O3": 0,
+     "O4": 0,
+     "O5": 0,
+     "O6": 0
+    },
+    "units_with_discrepancy": {
+     "O1": 0,
+     "O2": 0,
+     "O3": 0,
+     "O4": 0,
+     "O5": 0,
+     "O6": 0
+    }
+   },
+   "manifest_sha256": "97800c321c2f0ae0289a4c8f0fda70bae4090e3bfed561cee686fd89df718390",
+   "max_rss_bytes": 201064448,
+   "observations_per_s": 7117.6,
+   "plan": {
+    "base_issued": 6747,
+    "base_observations": 8970,
+    "base_units": 20,
+    "derived_units": 187,
+    "issued": 84825,
+    "observations": 111462,
+    "workers": 2431
+   },
+   "refused": {
+    "issued": 0,
+    "observations": 0,
+    "unit_configs": 0
+   },
+   "seed": 101,
+   "status": "completed",
+   "store_bytes": 64692224,
+   "store_bytes_per_base_unit": 3234611,
+   "wall_s": 15.66,
+   "wall_s_per_base_unit": 0.783
+  },
+  {
+   "arm": "naive_filtered",
+   "campaign_id": "c_d4b5cc05f6d8f2bc",
+   "configs": 3,
+   "corpus_sha256": [
+    "b8560520314ae9af9a7166337be9d4ab579e752a7b04ba4873fea0a93771c077"
+   ],
+   "discrepancies": 0,
+   "engine": "ref",
+   "engine_version": "ref-a9b3c28eb40bcd6d722a4485d65ed015ea067bf2",
+   "faults": [],
+   "fp": {
+    "base_units": 20,
+    "comparisons": {
+     "O1": 22455,
+     "O2": 28770,
+     "O3": 17583,
+     "O4": 10539,
+     "O5": 0,
+     "O6": 23652
+    },
+    "discrepancies": {
+     "O1": 0,
+     "O2": 0,
+     "O3": 0,
+     "O4": 0,
+     "O5": 0,
+     "O6": 0
+    },
+    "units_with_discrepancy": {
+     "O1": 0,
+     "O2": 0,
+     "O3": 0,
+     "O4": 0,
+     "O5": 0,
+     "O6": 0
+    }
+   },
+   "manifest_sha256": "1be247a691b52d5f1aae48b3a779fc982f7e739ab02b85c32ad1153ea2dda125",
+   "max_rss_bytes": 73170944,
+   "observations_per_s": 11381.4,
+   "plan": {
+    "base_issued": 1557,
+    "base_observations": 2070,
+    "base_units": 20,
+    "derived_units": 187,
+    "issued": 19575,
+    "observations": 25722,
+    "workers": 561
+   },
+   "refused": {
+    "issued": 0,
+    "observations": 0,
+    "unit_configs": 0
+   },
+   "seed": 101,
+   "status": "completed",
+   "store_bytes": 15245312,
+   "store_bytes_per_base_unit": 762265,
+   "wall_s": 2.26,
+   "wall_s_per_base_unit": 0.113
+  },
+  {
+   "arm": "full",
+   "campaign_id": "c_924bcb0d4b10f460",
+   "configs": 13,
+   "corpus_sha256": [
+    "3bdc85a1b3f90811019161f90f2cafd0ec631660027635f654c35e7cec494da2"
+   ],
+   "discrepancies": 0,
+   "engine": "seeded",
+   "engine_version": "seeded-a9b3c28eb40bcd6d722a4485d65ed015ea067bf2",
+   "faults": [],
+   "fp": {
+    "base_units": 20,
+    "comparisons": {
+     "O1": 66135,
+     "O2": 489514,
+     "O3": 30801,
+     "O4": 27840,
+     "O5": 2142,
+     "O6": 152685
+    },
+    "discrepancies": {
+     "O1": 0,
+     "O2": 0,
+     "O3": 0,
+     "O4": 0,
+     "O5": 0,
+     "O6": 0
+    },
+    "units_with_discrepancy": {
+     "O1": 0,
+     "O2": 0,
+     "O3": 0,
+     "O4": 0,
+     "O5": 0,
+     "O6": 0
+    }
+   },
+   "manifest_sha256": "37c1d9ef5a0fe74ae90391787bf0834b1f5f72c1873a35fdc07842021aaacae3",
+   "max_rss_bytes": 283492352,
+   "observations_per_s": 5958.1,
+   "plan": {
+    "base_issued": 8619,
+    "base_observations": 10569,
+    "base_units": 20,
+    "derived_units": 244,
+    "issued": 130104,
+    "observations": 161226,
+    "workers": 3172
+   },
+   "refused": {
+    "issued": 0,
+    "observations": 0,
+    "unit_configs": 0
+   },
+   "seed": 102,
+   "status": "completed",
+   "store_bytes": 95879168,
+   "store_bytes_per_base_unit": 4793958,
+   "wall_s": 27.06,
+   "wall_s_per_base_unit": 1.353
+  },
+  {
+   "arm": "full",
+   "campaign_id": "c_5e34e44692591abf",
+   "configs": 3,
+   "corpus_sha256": [
+    "3bdc85a1b3f90811019161f90f2cafd0ec631660027635f654c35e7cec494da2"
+   ],
+   "discrepancies": 0,
+   "engine": "ref",
+   "engine_version": "ref-a9b3c28eb40bcd6d722a4485d65ed015ea067bf2",
+   "faults": [],
+   "fp": {
+    "base_units": 20,
+    "comparisons": {
+     "O1": 27504,
+     "O2": 41166,
+     "O3": 21216,
+     "O4": 13401,
+     "O5": 1656,
+     "O6": 35235
+    },
+    "discrepancies": {
+     "O1": 0,
+     "O2": 0,
+     "O3": 0,
+     "O4": 0,
+     "O5": 0,
+     "O6": 0
+    },
+    "units_with_discrepancy": {
+     "O1": 0,
+     "O2": 0,
+     "O3": 0,
+     "O4": 0,
+     "O5": 0,
+     "O6": 0
+    }
+   },
+   "manifest_sha256": "460f40390f31f25f2fb5537d1a88e39248e0e7e85984e2fc2af283286d45a3fc",
+   "max_rss_bytes": 98877440,
+   "observations_per_s": 8775.0,
+   "plan": {
+    "base_issued": 1989,
+    "base_observations": 2439,
+    "base_units": 20,
+    "derived_units": 244,
+    "issued": 30024,
+    "observations": 37206,
+    "workers": 732
+   },
+   "refused": {
+    "issued": 0,
+    "observations": 0,
+    "unit_configs": 0
+   },
+   "seed": 102,
+   "status": "completed",
+   "store_bytes": 23527424,
+   "store_bytes_per_base_unit": 1176371,
+   "wall_s": 4.24,
+   "wall_s_per_base_unit": 0.212
+  },
+  {
+   "arm": "full_nohist",
+   "campaign_id": "c_46380ca767568579",
+   "configs": 13,
+   "corpus_sha256": [
+    "92711dd1378079eaef353eaa0df5352053963e0786013b9e34b9ce8559382e0b"
+   ],
+   "discrepancies": 0,
+   "engine": "seeded",
+   "engine_version": "seeded-a9b3c28eb40bcd6d722a4485d65ed015ea067bf2",
+   "faults": [],
+   "fp": {
+    "base_units": 20,
+    "comparisons": {
+     "O1": 66963,
+     "O2": 419029,
+     "O3": 23257,
+     "O4": 21996,
+     "O5": 2496,
+     "O6": 141726
+    },
+    "discrepancies": {
+     "O1": 0,
+     "O2": 0,
+     "O3": 0,
+     "O4": 0,
+     "O5": 0,
+     "O6": 0
+    },
+    "units_with_discrepancy": {
+     "O1": 0,
+     "O2": 0,
+     "O3": 0,
+     "O4": 0,
+     "O5": 0,
+     "O6": 0
+    }
+   },
+   "manifest_sha256": "06df83d31441cba3e1640ce85a486331eb6bc9d355aac4ffcb54a9db9c3a61da",
+   "max_rss_bytes": 261603328,
+   "observations_per_s": 6222.5,
+   "plan": {
+    "base_issued": 7683,
+    "base_observations": 9984,
+    "base_units": 20,
+    "derived_units": 249,
+    "issued": 113568,
+    "observations": 149526,
+    "workers": 3237
+   },
+   "refused": {
+    "issued": 0,
+    "observations": 0,
+    "unit_configs": 0
+   },
+   "seed": 102,
+   "status": "completed",
+   "store_bytes": 91037696,
+   "store_bytes_per_base_unit": 4551884,
+   "wall_s": 24.03,
+   "wall_s_per_base_unit": 1.202
+  },
+  {
+   "arm": "full_nohist",
+   "campaign_id": "c_3f2fefcb63873ede",
+   "configs": 3,
+   "corpus_sha256": [
+    "92711dd1378079eaef353eaa0df5352053963e0786013b9e34b9ce8559382e0b"
+   ],
+   "discrepancies": 0,
+   "engine": "ref",
+   "engine_version": "ref-a9b3c28eb40bcd6d722a4485d65ed015ea067bf2",
+   "faults": [],
+   "fp": {
+    "base_units": 20,
+    "comparisons": {
+     "O1": 30771,
+     "O2": 37293,
+     "O3": 21528,
+     "O4": 12537,
+     "O5": 1773,
+     "O6": 32706
+    },
+    "discrepancies": {
+     "O1": 0,
+     "O2": 0,
+     "O3": 0,
+     "O4": 0,
+     "O5": 0,
+     "O6": 0
+    },
+    "units_with_discrepancy": {
+     "O1": 0,
+     "O2": 0,
+     "O3": 0,
+     "O4": 0,
+     "O5": 0,
+     "O6": 0
+    }
+   },
+   "manifest_sha256": "22d3c8eb529b2132d33cb372adcd12eb0e9bde62c07ab2074ab0b782e7d4bbce",
+   "max_rss_bytes": 91684864,
+   "observations_per_s": 8541.1,
+   "plan": {
+    "base_issued": 1773,
+    "base_observations": 2304,
+    "base_units": 20,
+    "derived_units": 249,
+    "issued": 26208,
+    "observations": 34506,
+    "workers": 747
+   },
+   "refused": {
+    "issued": 0,
+    "observations": 0,
+    "unit_configs": 0
+   },
+   "seed": 102,
+   "status": "completed",
+   "store_bytes": 22040576,
+   "store_bytes_per_base_unit": 1102028,
+   "wall_s": 4.04,
+   "wall_s_per_base_unit": 0.202
+  },
+  {
+   "arm": "naive_filtered",
+   "campaign_id": "c_7af0543b6fc60fe8",
+   "configs": 13,
+   "corpus_sha256": [
+    "d51608b09795b770ccc9b67c11a90c21d841903f0903bcc19eefff6c78d64e60"
+   ],
+   "discrepancies": 0,
+   "engine": "seeded",
+   "engine_version": "seeded-a9b3c28eb40bcd6d722a4485d65ed015ea067bf2",
+   "faults": [],
+   "fp": {
+    "base_units": 20,
+    "comparisons": {
+     "O1": 84591,
+     "O2": 532584,
+     "O3": 75192,
+     "O4": 45123,
+     "O5": 0,
+     "O6": 92079
+    },
+    "discrepancies": {
+     "O1": 0,
+     "O2": 0,
+     "O3": 0,
+     "O4": 0,
+     "O5": 0,
+     "O6": 0
+    },
+    "units_with_discrepancy": {
+     "O1": 0,
+     "O2": 0,
+     "O3": 0,
+     "O4": 0,
+     "O5": 0,
+     "O6": 0
+    }
+   },
+   "manifest_sha256": "bda787b8bf9329e3f6528ab2d8f314538f044bfd6f09c460917b9377030002f8",
+   "max_rss_bytes": 186515456,
+   "observations_per_s": 7256.9,
+   "plan": {
+    "base_issued": 6747,
+    "base_observations": 8502,
+    "base_units": 20,
+    "derived_units": 173,
+    "issued": 78546,
+    "observations": 100581,
+    "workers": 2249
+   },
+   "refused": {
+    "issued": 0,
+    "observations": 0,
+    "unit_configs": 0
+   },
+   "seed": 102,
+   "status": "completed",
+   "store_bytes": 58695680,
+   "store_bytes_per_base_unit": 2934784,
+   "wall_s": 13.86,
+   "wall_s_per_base_unit": 0.693
+  },
+  {
+   "arm": "naive_filtered",
+   "campaign_id": "c_70682799bd198e19",
+   "configs": 3,
+   "corpus_sha256": [
+    "d51608b09795b770ccc9b67c11a90c21d841903f0903bcc19eefff6c78d64e60"
+   ],
+   "discrepancies": 0,
+   "engine": "ref",
+   "engine_version": "ref-a9b3c28eb40bcd6d722a4485d65ed015ea067bf2",
+   "faults": [],
+   "fp": {
+    "base_units": 20,
+    "comparisons": {
+     "O1": 19521,
+     "O2": 25299,
+     "O3": 17352,
+     "O4": 10413,
+     "O5": 0,
+     "O6": 21249
+    },
+    "discrepancies": {
+     "O1": 0,
+     "O2": 0,
+     "O3": 0,
+     "O4": 0,
+     "O5": 0,
+     "O6": 0
+    },
+    "units_with_discrepancy": {
+     "O1": 0,
+     "O2": 0,
+     "O3": 0,
+     "O4": 0,
+     "O5": 0,
+     "O6": 0
+    }
+   },
+   "manifest_sha256": "0a4fee1d1d45d6eb6adc85d600442314d0c01e740f69ac94a7e4aea3f5199b57",
+   "max_rss_bytes": 69287936,
+   "observations_per_s": 9397.2,
+   "plan": {
+    "base_issued": 1557,
+    "base_observations": 1962,
+    "base_units": 20,
+    "derived_units": 173,
+    "issued": 18126,
+    "observations": 23211,
+    "workers": 519
+   },
+   "refused": {
+    "issued": 0,
+    "observations": 0,
+    "unit_configs": 0
+   },
+   "seed": 102,
+   "status": "completed",
+   "store_bytes": 13885440,
+   "store_bytes_per_base_unit": 694272,
+   "wall_s": 2.47,
+   "wall_s_per_base_unit": 0.124
+  }
+ ],
+ "settings": {
+  "k": 3,
+  "rss_mib": 1024,
+  "wall_ms": 30000,
+  "workers": 8
+ },
+ "tool_commit": "a9b3c28eb40bcd6d722a4485d65ed015ea067bf2"
+}
