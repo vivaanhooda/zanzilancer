@@ -1,0 +1,778 @@
+{
+ "bench_subject": "GHSA-9m7r-g8hg-x3vr",
+ "derived_from_bug": true,
+ "generated_by": "TestReplay9m7r",
+ "k_repeats": 3,
+ "rows": [
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.46.2",
+    "mode": "container",
+    "source": "authzed/spicedb@sha256:f84a381f5557d2dc9915aa2fffb4cedd5400d43e10e30c16f35b53afdf08a3b6",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "default",
+   "query_index": 0,
+   "kind": "list_objects",
+   "repeats": [
+    "[]",
+    "[]",
+    "[]"
+   ],
+   "recorded": "[]",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.46.2",
+    "mode": "container",
+    "source": "authzed/spicedb@sha256:f84a381f5557d2dc9915aa2fffb4cedd5400d43e10e30c16f35b53afdf08a3b6",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "default",
+   "query_index": 1,
+   "kind": "check",
+   "repeats": [
+    "ALLOW",
+    "ALLOW",
+    "ALLOW"
+   ],
+   "recorded": "ALLOW",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.46.2",
+    "mode": "container",
+    "source": "authzed/spicedb@sha256:f84a381f5557d2dc9915aa2fffb4cedd5400d43e10e30c16f35b53afdf08a3b6",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "default",
+   "query_index": 2,
+   "kind": "list_subjects",
+   "repeats": [
+    "[specialuser]",
+    "[specialuser]",
+    "[specialuser]"
+   ],
+   "recorded": "[specialuser]",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.46.2",
+    "mode": "container",
+    "source": "authzed/spicedb@sha256:f84a381f5557d2dc9915aa2fffb4cedd5400d43e10e30c16f35b53afdf08a3b6",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "default",
+   "query_index": 3,
+   "kind": "list_objects",
+   "repeats": [
+    "[somesystem]",
+    "[somesystem]",
+    "[somesystem]"
+   ],
+   "recorded": "[somesystem]",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.46.2",
+    "mode": "container",
+    "source": "authzed/spicedb@sha256:f84a381f5557d2dc9915aa2fffb4cedd5400d43e10e30c16f35b53afdf08a3b6",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "dispatchcache-off",
+   "query_index": 0,
+   "kind": "list_objects",
+   "repeats": [
+    "[]",
+    "[]",
+    "[]"
+   ],
+   "recorded": "[]",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.46.2",
+    "mode": "container",
+    "source": "authzed/spicedb@sha256:f84a381f5557d2dc9915aa2fffb4cedd5400d43e10e30c16f35b53afdf08a3b6",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "dispatchcache-off",
+   "query_index": 1,
+   "kind": "check",
+   "repeats": [
+    "ALLOW",
+    "ALLOW",
+    "ALLOW"
+   ],
+   "recorded": "ALLOW",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.46.2",
+    "mode": "container",
+    "source": "authzed/spicedb@sha256:f84a381f5557d2dc9915aa2fffb4cedd5400d43e10e30c16f35b53afdf08a3b6",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "dispatchcache-off",
+   "query_index": 2,
+   "kind": "list_subjects",
+   "repeats": [
+    "[specialuser]",
+    "[specialuser]",
+    "[specialuser]"
+   ],
+   "recorded": "[specialuser]",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.46.2",
+    "mode": "container",
+    "source": "authzed/spicedb@sha256:f84a381f5557d2dc9915aa2fffb4cedd5400d43e10e30c16f35b53afdf08a3b6",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "dispatchcache-off",
+   "query_index": 3,
+   "kind": "list_objects",
+   "repeats": [
+    "[somesystem]",
+    "[somesystem]",
+    "[somesystem]"
+   ],
+   "recorded": "[somesystem]",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.46.2",
+    "mode": "container",
+    "source": "authzed/spicedb@sha256:f84a381f5557d2dc9915aa2fffb4cedd5400d43e10e30c16f35b53afdf08a3b6",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "lr3",
+   "query_index": 0,
+   "kind": "list_objects",
+   "repeats": [
+    "[]",
+    "[]",
+    "[]"
+   ],
+   "recorded": "[]",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.46.2",
+    "mode": "container",
+    "source": "authzed/spicedb@sha256:f84a381f5557d2dc9915aa2fffb4cedd5400d43e10e30c16f35b53afdf08a3b6",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "lr3",
+   "query_index": 1,
+   "kind": "check",
+   "repeats": [
+    "ALLOW",
+    "ALLOW",
+    "ALLOW"
+   ],
+   "recorded": "ALLOW",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.46.2",
+    "mode": "container",
+    "source": "authzed/spicedb@sha256:f84a381f5557d2dc9915aa2fffb4cedd5400d43e10e30c16f35b53afdf08a3b6",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "lr3",
+   "query_index": 2,
+   "kind": "list_subjects",
+   "repeats": [
+    "[specialuser]",
+    "[specialuser]",
+    "[specialuser]"
+   ],
+   "recorded": "[specialuser]",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.46.2",
+    "mode": "container",
+    "source": "authzed/spicedb@sha256:f84a381f5557d2dc9915aa2fffb4cedd5400d43e10e30c16f35b53afdf08a3b6",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "lr3",
+   "query_index": 3,
+   "kind": "list_objects",
+   "repeats": [
+    "[somesystem]",
+    "[somesystem]",
+    "[somesystem]"
+   ],
+   "recorded": "[somesystem]",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.47.0",
+    "mode": "container",
+    "source": "build:github.com/authzed/spicedb@afd982cf7b0997eaa5ee60016e820b5d789d1c0a",
+    "build_recipe_sha": "2e595a4a6a01cd38dbc58b00e330a8eb1cc26d9c394bccd2a4b5717547b9880d",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "default",
+   "query_index": 0,
+   "kind": "list_objects",
+   "repeats": [
+    "[]",
+    "[]",
+    "[]"
+   ],
+   "recorded": "[]",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.47.0",
+    "mode": "container",
+    "source": "build:github.com/authzed/spicedb@afd982cf7b0997eaa5ee60016e820b5d789d1c0a",
+    "build_recipe_sha": "2e595a4a6a01cd38dbc58b00e330a8eb1cc26d9c394bccd2a4b5717547b9880d",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "default",
+   "query_index": 1,
+   "kind": "check",
+   "repeats": [
+    "ALLOW",
+    "ALLOW",
+    "ALLOW"
+   ],
+   "recorded": "ALLOW",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.47.0",
+    "mode": "container",
+    "source": "build:github.com/authzed/spicedb@afd982cf7b0997eaa5ee60016e820b5d789d1c0a",
+    "build_recipe_sha": "2e595a4a6a01cd38dbc58b00e330a8eb1cc26d9c394bccd2a4b5717547b9880d",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "default",
+   "query_index": 2,
+   "kind": "list_subjects",
+   "repeats": [
+    "[specialuser]",
+    "[specialuser]",
+    "[specialuser]"
+   ],
+   "recorded": "[specialuser]",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.47.0",
+    "mode": "container",
+    "source": "build:github.com/authzed/spicedb@afd982cf7b0997eaa5ee60016e820b5d789d1c0a",
+    "build_recipe_sha": "2e595a4a6a01cd38dbc58b00e330a8eb1cc26d9c394bccd2a4b5717547b9880d",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "default",
+   "query_index": 3,
+   "kind": "list_objects",
+   "repeats": [
+    "[somesystem]",
+    "[somesystem]",
+    "[somesystem]"
+   ],
+   "recorded": "[somesystem]",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.47.0",
+    "mode": "container",
+    "source": "build:github.com/authzed/spicedb@afd982cf7b0997eaa5ee60016e820b5d789d1c0a",
+    "build_recipe_sha": "2e595a4a6a01cd38dbc58b00e330a8eb1cc26d9c394bccd2a4b5717547b9880d",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "dispatchcache-off",
+   "query_index": 0,
+   "kind": "list_objects",
+   "repeats": [
+    "[]",
+    "[]",
+    "[]"
+   ],
+   "recorded": "[]",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.47.0",
+    "mode": "container",
+    "source": "build:github.com/authzed/spicedb@afd982cf7b0997eaa5ee60016e820b5d789d1c0a",
+    "build_recipe_sha": "2e595a4a6a01cd38dbc58b00e330a8eb1cc26d9c394bccd2a4b5717547b9880d",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "dispatchcache-off",
+   "query_index": 1,
+   "kind": "check",
+   "repeats": [
+    "ALLOW",
+    "ALLOW",
+    "ALLOW"
+   ],
+   "recorded": "ALLOW",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.47.0",
+    "mode": "container",
+    "source": "build:github.com/authzed/spicedb@afd982cf7b0997eaa5ee60016e820b5d789d1c0a",
+    "build_recipe_sha": "2e595a4a6a01cd38dbc58b00e330a8eb1cc26d9c394bccd2a4b5717547b9880d",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "dispatchcache-off",
+   "query_index": 2,
+   "kind": "list_subjects",
+   "repeats": [
+    "[specialuser]",
+    "[specialuser]",
+    "[specialuser]"
+   ],
+   "recorded": "[specialuser]",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.47.0",
+    "mode": "container",
+    "source": "build:github.com/authzed/spicedb@afd982cf7b0997eaa5ee60016e820b5d789d1c0a",
+    "build_recipe_sha": "2e595a4a6a01cd38dbc58b00e330a8eb1cc26d9c394bccd2a4b5717547b9880d",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "dispatchcache-off",
+   "query_index": 3,
+   "kind": "list_objects",
+   "repeats": [
+    "[somesystem]",
+    "[somesystem]",
+    "[somesystem]"
+   ],
+   "recorded": "[somesystem]",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.47.0",
+    "mode": "container",
+    "source": "build:github.com/authzed/spicedb@afd982cf7b0997eaa5ee60016e820b5d789d1c0a",
+    "build_recipe_sha": "2e595a4a6a01cd38dbc58b00e330a8eb1cc26d9c394bccd2a4b5717547b9880d",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "lr3",
+   "query_index": 0,
+   "kind": "list_objects",
+   "repeats": [
+    "[]",
+    "[]",
+    "[]"
+   ],
+   "recorded": "[]",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.47.0",
+    "mode": "container",
+    "source": "build:github.com/authzed/spicedb@afd982cf7b0997eaa5ee60016e820b5d789d1c0a",
+    "build_recipe_sha": "2e595a4a6a01cd38dbc58b00e330a8eb1cc26d9c394bccd2a4b5717547b9880d",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "lr3",
+   "query_index": 1,
+   "kind": "check",
+   "repeats": [
+    "ALLOW",
+    "ALLOW",
+    "ALLOW"
+   ],
+   "recorded": "ALLOW",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.47.0",
+    "mode": "container",
+    "source": "build:github.com/authzed/spicedb@afd982cf7b0997eaa5ee60016e820b5d789d1c0a",
+    "build_recipe_sha": "2e595a4a6a01cd38dbc58b00e330a8eb1cc26d9c394bccd2a4b5717547b9880d",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "lr3",
+   "query_index": 2,
+   "kind": "list_subjects",
+   "repeats": [
+    "[specialuser]",
+    "[specialuser]",
+    "[specialuser]"
+   ],
+   "recorded": "[specialuser]",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.47.0",
+    "mode": "container",
+    "source": "build:github.com/authzed/spicedb@afd982cf7b0997eaa5ee60016e820b5d789d1c0a",
+    "build_recipe_sha": "2e595a4a6a01cd38dbc58b00e330a8eb1cc26d9c394bccd2a4b5717547b9880d",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "lr3",
+   "query_index": 3,
+   "kind": "list_objects",
+   "repeats": [
+    "[somesystem]",
+    "[somesystem]",
+    "[somesystem]"
+   ],
+   "recorded": "[somesystem]",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.47.1",
+    "mode": "container",
+    "source": "authzed/spicedb@sha256:25c5499a43fdb206b7b1b72da4ba7ca911d92fd80d4d08ce2e95bf7ea0709788",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "default",
+   "query_index": 0,
+   "kind": "list_objects",
+   "repeats": [
+    "[somesystem]",
+    "[somesystem]",
+    "[somesystem]"
+   ],
+   "recorded": "[somesystem]",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.47.1",
+    "mode": "container",
+    "source": "authzed/spicedb@sha256:25c5499a43fdb206b7b1b72da4ba7ca911d92fd80d4d08ce2e95bf7ea0709788",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "default",
+   "query_index": 1,
+   "kind": "check",
+   "repeats": [
+    "ALLOW",
+    "ALLOW",
+    "ALLOW"
+   ],
+   "recorded": "ALLOW",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.47.1",
+    "mode": "container",
+    "source": "authzed/spicedb@sha256:25c5499a43fdb206b7b1b72da4ba7ca911d92fd80d4d08ce2e95bf7ea0709788",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "default",
+   "query_index": 2,
+   "kind": "list_subjects",
+   "repeats": [
+    "[specialuser]",
+    "[specialuser]",
+    "[specialuser]"
+   ],
+   "recorded": "[specialuser]",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.47.1",
+    "mode": "container",
+    "source": "authzed/spicedb@sha256:25c5499a43fdb206b7b1b72da4ba7ca911d92fd80d4d08ce2e95bf7ea0709788",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "default",
+   "query_index": 3,
+   "kind": "list_objects",
+   "repeats": [
+    "[somesystem]",
+    "[somesystem]",
+    "[somesystem]"
+   ],
+   "recorded": "[somesystem]",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.47.1",
+    "mode": "container",
+    "source": "authzed/spicedb@sha256:25c5499a43fdb206b7b1b72da4ba7ca911d92fd80d4d08ce2e95bf7ea0709788",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "dispatchcache-off",
+   "query_index": 0,
+   "kind": "list_objects",
+   "repeats": [
+    "[somesystem]",
+    "[somesystem]",
+    "[somesystem]"
+   ],
+   "recorded": "[somesystem]",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.47.1",
+    "mode": "container",
+    "source": "authzed/spicedb@sha256:25c5499a43fdb206b7b1b72da4ba7ca911d92fd80d4d08ce2e95bf7ea0709788",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "dispatchcache-off",
+   "query_index": 1,
+   "kind": "check",
+   "repeats": [
+    "ALLOW",
+    "ALLOW",
+    "ALLOW"
+   ],
+   "recorded": "ALLOW",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.47.1",
+    "mode": "container",
+    "source": "authzed/spicedb@sha256:25c5499a43fdb206b7b1b72da4ba7ca911d92fd80d4d08ce2e95bf7ea0709788",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "dispatchcache-off",
+   "query_index": 2,
+   "kind": "list_subjects",
+   "repeats": [
+    "[specialuser]",
+    "[specialuser]",
+    "[specialuser]"
+   ],
+   "recorded": "[specialuser]",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.47.1",
+    "mode": "container",
+    "source": "authzed/spicedb@sha256:25c5499a43fdb206b7b1b72da4ba7ca911d92fd80d4d08ce2e95bf7ea0709788",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "dispatchcache-off",
+   "query_index": 3,
+   "kind": "list_objects",
+   "repeats": [
+    "[somesystem]",
+    "[somesystem]",
+    "[somesystem]"
+   ],
+   "recorded": "[somesystem]",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.47.1",
+    "mode": "container",
+    "source": "authzed/spicedb@sha256:25c5499a43fdb206b7b1b72da4ba7ca911d92fd80d4d08ce2e95bf7ea0709788",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "lr3",
+   "query_index": 0,
+   "kind": "list_objects",
+   "repeats": [
+    "[somesystem]",
+    "[somesystem]",
+    "[somesystem]"
+   ],
+   "recorded": "[somesystem]",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.47.1",
+    "mode": "container",
+    "source": "authzed/spicedb@sha256:25c5499a43fdb206b7b1b72da4ba7ca911d92fd80d4d08ce2e95bf7ea0709788",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "lr3",
+   "query_index": 1,
+   "kind": "check",
+   "repeats": [
+    "ALLOW",
+    "ALLOW",
+    "ALLOW"
+   ],
+   "recorded": "ALLOW",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.47.1",
+    "mode": "container",
+    "source": "authzed/spicedb@sha256:25c5499a43fdb206b7b1b72da4ba7ca911d92fd80d4d08ce2e95bf7ea0709788",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "lr3",
+   "query_index": 2,
+   "kind": "list_subjects",
+   "repeats": [
+    "[specialuser]",
+    "[specialuser]",
+    "[specialuser]"
+   ],
+   "recorded": "[specialuser]",
+   "matches_recorded": true
+  },
+  {
+   "engine": {
+    "name": "spicedb",
+    "version": "v1.47.1",
+    "mode": "container",
+    "source": "authzed/spicedb@sha256:25c5499a43fdb206b7b1b72da4ba7ca911d92fd80d4d08ce2e95bf7ea0709788",
+    "arch": "arm64",
+    "emulated": false,
+    "backend": "memory"
+   },
+   "config": "lr3",
+   "query_index": 3,
+   "kind": "list_objects",
+   "repeats": [
+    "[somesystem]",
+    "[somesystem]",
+    "[somesystem]"
+   ],
+   "recorded": "[somesystem]",
+   "matches_recorded": true
+  }
+ ],
+ "run_mode": "replay",
+ "unit_id": "u_1e1758bc25d4e601"
+}
