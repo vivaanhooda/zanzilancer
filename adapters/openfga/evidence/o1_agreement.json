@@ -1,0 +1,26 @@
+{
+ "seed": 20261201,
+ "generated": 2183,
+ "skipped_not_stratified": 709,
+ "rejected_by_engine_code": {
+  "Code(2056):no entrypoints defined": 274
+ },
+ "accepted_units": 1200,
+ "accepted_units_with_nested_or_repeated_this": 1191,
+ "comparisons_by_api": {
+  "batch_check_item": 4800,
+  "check": 9600,
+  "list_objects": 3600,
+  "list_subjects": 2400
+ },
+ "total_comparisons": 20400,
+ "reference_verdicts": {
+  "ALLOW": 1537,
+  "DENY": 12863
+ },
+ "relaxed_by_profile": {
+  "features.wildcard_subsumes_subjects": 79,
+  "reflexive_userset": 55
+ },
+ "disagreements": 0
+}

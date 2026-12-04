@@ -1,0 +1,59 @@
+{
+ "commit": "7074da7242e5aedfeb4586d93a403eca45388ada",
+ "config": "{\"dispatch_cache.enabled\":false}, fully_consistent requests",
+ "engine": "v1.57.1",
+ "generated_by": "TestO1Agreement",
+ "mode": "inproc",
+ "runs": [
+  {
+   "agree_only_under_reflexive_userset": 323,
+   "comparisons": {
+    "batch_check": 7042,
+    "check": 12072,
+    "list_objects": 12072,
+    "list_subjects": 15074
+   },
+   "disagreements": 0,
+   "engine_errors_not_compared": {},
+   "extended": false,
+   "reference_verdicts": {
+    "ALLOW": 4936,
+    "DENY": 41324
+   },
+   "rejected_by": {
+    "unsupported_feature FailedPrecondition:ERROR_REASON_SCHEMA_TYPE_ERROR": 44
+   },
+   "seeds": "2000001..2001160",
+   "units": {
+    "ok": 1006,
+    "rejected": 44,
+    "skipped": 110
+   }
+  },
+  {
+   "agree_only_under_reflexive_userset": 75,
+   "comparisons": {
+    "batch_check": 1463,
+    "check": 2508,
+    "list_objects": 2508,
+    "list_subjects": 3127
+   },
+   "disagreements": 0,
+   "engine_errors_not_compared": {},
+   "extended": true,
+   "reference_verdicts": {
+    "ALLOW": 1094,
+    "DENY": 8512
+   },
+   "rejected_by": {
+    "unsupported_feature FailedPrecondition:ERROR_REASON_SCHEMA_TYPE_ERROR": 20
+   },
+   "seeds": "3000001..3000480",
+   "units": {
+    "ok": 209,
+    "rejected": 20,
+    "skipped": 251
+   }
+  }
+ ]
+}
