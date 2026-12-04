@@ -1,0 +1,9 @@
+--- PASS: TestReplayCVE202633729 (21.42s)
+--- PASS: TestContainerLifecycle (9.52s)
+--- PASS: TestOldestReplayImage (1.99s)
+--- PASS: TestContainerAxes (84.64s)
+--- PASS: TestKilledWorkerLeavesNoContainer (7.74s)
+--- PASS: TestCancelledStartLeavesNoContainer (8.14s)
+--- PASS: TestOwnerGone (0.03s)
+PASS
+ok  	github.com/zanzilancer/zanzilancer/adapters/openfga	134.023s

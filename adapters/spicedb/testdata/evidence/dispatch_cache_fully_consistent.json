@@ -1,0 +1,98 @@
+{
+ "config": "request.consistency=fully_consistent, static state, k=3",
+ "generated_by": "TestDispatchCacheUnderFullConsistency",
+ "rows": [
+  {
+   "Unit": "1_exclusion_under_arrow",
+   "Hits": 24,
+   "Misses": 34,
+   "Cost": 1621,
+   "HitsOff": 0,
+   "MissesOff": 0,
+   "CachedOps": 60,
+   "DispatchOp": 33
+  },
+  {
+   "Unit": "2_conditioned_wildcard",
+   "Hits": 18,
+   "Misses": 8,
+   "Cost": 440,
+   "HitsOff": 0,
+   "MissesOff": 0,
+   "CachedOps": 24,
+   "DispatchOp": 12
+  },
+  {
+   "Unit": "3_recursion_depth3",
+   "Hits": 187,
+   "Misses": 3185,
+   "Cost": 635,
+   "HitsOff": 0,
+   "MissesOff": 0,
+   "CachedOps": 31,
+   "DispatchOp": 314
+  },
+  {
+   "Unit": "4_duplicate_contradictory_tuples",
+   "Hits": 15,
+   "Misses": 3,
+   "Cost": 124,
+   "HitsOff": 0,
+   "MissesOff": 0,
+   "CachedOps": 13,
+   "DispatchOp": 5
+  },
+  {
+   "Unit": "5_batch_duplicates",
+   "Hits": 15,
+   "Misses": 3,
+   "Cost": 269,
+   "HitsOff": 0,
+   "MissesOff": 0,
+   "CachedOps": 15,
+   "DispatchOp": 6
+  },
+  {
+   "Unit": "6_ghsa_9m7r_shape",
+   "Hits": 10,
+   "Misses": 26,
+   "Cost": 1754,
+   "HitsOff": 0,
+   "MissesOff": 0,
+   "CachedOps": 40,
+   "DispatchOp": 26
+  },
+  {
+   "Unit": "pa_arrow_tupleset_userset",
+   "Hits": 10,
+   "Misses": 10,
+   "Cost": 450,
+   "HitsOff": 0,
+   "MissesOff": 0,
+   "CachedOps": 12,
+   "DispatchOp": 12
+  },
+  {
+   "Unit": "pc_arrow_target_partial",
+   "Hits": 12,
+   "Misses": 10,
+   "Cost": 479,
+   "HitsOff": 0,
+   "MissesOff": 0,
+   "CachedOps": 14,
+   "DispatchOp": 13
+  },
+  {
+   "Unit": "pd_arrow_target_absent",
+   "Hits": 4,
+   "Misses": 2,
+   "Cost": 49,
+   "HitsOff": 0,
+   "MissesOff": 0,
+   "CachedOps": 2,
+   "DispatchOp": 4
+  }
+ ],
+ "units": 9,
+ "units_with_hits_cache_on": 9
+}
