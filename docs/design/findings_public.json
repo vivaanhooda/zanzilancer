@@ -1,0 +1,56 @@
+{
+ "version": "findings-public/1",
+ "reviewed": null,
+ "note": "Class-level descriptions only, following the disclosure rules in docs/facts.md. No model, tuples, query sequence, seeds, ids or reproducer. Fields this repository has no record of say so.",
+ "findings": [
+  {
+   "label": "F-A",
+   "class": "order-dependent wrong answer through a cache",
+   "engine": "SpiceDB v1.57.1",
+   "layer": "dispatch cache",
+   "symptom": "The order in which questions are asked changes the answer: a wrong ALLOW, and in the reverse order a wrong DENY. Deterministic.",
+   "default_config": true,
+   "severity_reasoning": "A wrong ALLOW is an access-control failure, and it happens with default settings.",
+   "how_found": "Found independently by ZanziLancer.",
+   "how_validated": "Root cause traced and a one-line fix verified.",
+   "disclosure_status": "reported to the vendor",
+   "credit": "The symptom was also posted publicly by a third party (authz-proof)."
+  },
+  {
+   "label": "F-B",
+   "class": "non-deterministic answer on unchanged data",
+   "engine": "OpenFGA v1.23.0",
+   "layer": "not pinned down in this repository; with the check cache on, the first ALLOW is cached and repeated",
+   "symptom": "The same question on unchanged data gets different answers between repeats, also on fresh stores. With the check cache on, the first ALLOW is cached and repeated.",
+   "default_config": true,
+   "severity_reasoning": "The answer to an authorization question depends on chance; with the cache on, a wrong ALLOW persists.",
+   "how_found": "not recorded in this repository",
+   "how_validated": "Observed between repeats and on fresh stores. Not in public issues.",
+   "disclosure_status": "reported to the vendor"
+  },
+  {
+   "label": "Robustness",
+   "class": "resource exhaustion on an accepted schema",
+   "engine": "SpiceDB",
+   "layer": "schema validation and evaluation",
+   "symptom": "A self-referential schema is accepted and then exhausts memory.",
+   "default_config": "not recorded in this repository",
+   "severity_reasoning": "Robustness, low-medium: availability, not a wrong authorization answer.",
+   "how_found": "not recorded in this repository",
+   "how_validated": "not recorded in this repository",
+   "disclosure_status": "reported to the vendor"
+  },
+  {
+   "label": "Withdrawn",
+   "class": "intended behaviour, not a fault",
+   "engine": "SpiceDB",
+   "layer": "experimental mode",
+   "symptom": "One behaviour of an experimental mode looked like a fault and turned out to be intended.",
+   "default_config": false,
+   "severity_reasoning": "None: not a fault.",
+   "how_found": "not recorded in this repository",
+   "how_validated": "Turned out to be intended behaviour.",
+   "disclosure_status": "withdrawn: intended behaviour"
+  }
+ ]
+}
