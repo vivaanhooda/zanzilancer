@@ -1,0 +1,15 @@
+{
+ "campaigns_compared": 32,
+ "differences": {},
+ "identical_except_timing": true,
+ "ignored_fields": [
+  "campaign_id",
+  "first_detection_s_after_first_unit",
+  "manifest_sha256",
+  "max_rss_bytes",
+  "started_at",
+  "store_bytes",
+  "store_sha256",
+  "wall_s"
+ ]
+}
