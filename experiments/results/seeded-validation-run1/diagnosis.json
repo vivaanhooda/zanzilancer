@@ -1,0 +1,353 @@
+{
+ "campaign_commit": "01d5307bda9b6e2b3d3fdb484608dde10baca9a8",
+ "campaigns": [
+  {
+   "arm": "full_nohist",
+   "fault": "list_objects_page_boundary_drop",
+   "main_run": {
+    "changed_slots": 18,
+    "units_with_changed_answer": 3,
+    "wall_s": 45.12
+   },
+   "rebuild": {
+    "changed_slots": 18,
+    "detected": false,
+    "units_with_changed_answer": 3
+   },
+   "reproduced": true,
+   "seed": 10,
+   "transitions": {
+    "list_objects: enum[ALLOW,ALLOW]/complete -> enum[ALLOW]/complete": 18
+   }
+  },
+  {
+   "arm": "full_nohist",
+   "fault": "list_objects_page_boundary_drop",
+   "main_run": {
+    "changed_slots": 39,
+    "units_with_changed_answer": 1,
+    "wall_s": 61.92
+   },
+   "rebuild": {
+    "changed_slots": 0,
+    "detected": false,
+    "units_with_changed_answer": 0
+   },
+   "reproduced": false,
+   "seed": 2,
+   "transitions": {}
+  },
+  {
+   "arm": "full_nohist",
+   "fault": "case_insensitive_subject_id",
+   "main_run": {
+    "changed_slots": 42,
+    "units_with_changed_answer": 1,
+    "wall_s": 34.19
+   },
+   "rebuild": {
+    "changed_slots": 0,
+    "detected": false,
+    "units_with_changed_answer": 0
+   },
+   "reproduced": false,
+   "seed": 4,
+   "transitions": {}
+  },
+  {
+   "arm": "full_nohist",
+   "fault": "list_objects_page_boundary_drop",
+   "main_run": {
+    "changed_slots": 36,
+    "units_with_changed_answer": 4,
+    "wall_s": 32.81
+   },
+   "rebuild": {
+    "changed_slots": 36,
+    "detected": false,
+    "units_with_changed_answer": 4
+   },
+   "reproduced": true,
+   "seed": 4,
+   "transitions": {
+    "list_objects: enum[ALLOW,ALLOW,ALLOW]/complete -> enum[ALLOW,ALLOW]/complete": 24,
+    "list_objects: enum[ALLOW,ALLOW]/complete -> enum[ALLOW]/complete": 12
+   }
+  },
+  {
+   "arm": "full_nohist",
+   "fault": "list_subjects_wildcard_exclusion_lost",
+   "main_run": {
+    "changed_slots": 429,
+    "units_with_changed_answer": 8,
+    "wall_s": 31.56
+   },
+   "rebuild": {
+    "changed_slots": 429,
+    "detected": false,
+    "units_with_changed_answer": 8
+   },
+   "reproduced": true,
+   "seed": 5,
+   "transitions": {
+    "list_subjects: enum[COND,COND,ALLOW,ALLOW]/complete -> enum[COND,COND,COND,COND]/complete": 390,
+    "list_subjects: enum[COND,COND,COND,COND,ALLOW]/complete -> enum[COND,COND,COND,COND,COND]/complete": 39
+   }
+  },
+  {
+   "arm": "full_nohist",
+   "fault": "list_objects_page_boundary_drop",
+   "main_run": {
+    "changed_slots": 6,
+    "units_with_changed_answer": 1,
+    "wall_s": 36.83
+   },
+   "rebuild": {
+    "changed_slots": 6,
+    "detected": false,
+    "units_with_changed_answer": 1
+   },
+   "reproduced": true,
+   "seed": 6,
+   "transitions": {
+    "list_objects: enum[ALLOW,ALLOW]/complete -> enum[ALLOW]/complete": 6
+   }
+  },
+  {
+   "arm": "full_nohist",
+   "fault": "list_objects_page_boundary_drop",
+   "main_run": {
+    "changed_slots": 54,
+    "units_with_changed_answer": 7,
+    "wall_s": 40.05
+   },
+   "rebuild": {
+    "changed_slots": 54,
+    "detected": false,
+    "units_with_changed_answer": 7
+   },
+   "reproduced": true,
+   "seed": 7,
+   "transitions": {
+    "list_objects: enum[ALLOW,ALLOW,ALLOW,ALLOW]/complete -> enum[ALLOW,ALLOW,ALLOW]/complete": 6,
+    "list_objects: enum[ALLOW,ALLOW,ALLOW,ALLOW]/complete -> enum[ALLOW,ALLOW]/complete": 6,
+    "list_objects: enum[ALLOW,ALLOW,ALLOW]/complete -> enum[ALLOW,ALLOW]/complete": 12,
+    "list_objects: enum[ALLOW,ALLOW]/complete -> enum[ALLOW]/complete": 30
+   }
+  },
+  {
+   "arm": "full_nohist",
+   "fault": "planner_shape_key_omits_type",
+   "main_run": {
+    "changed_slots": 36,
+    "units_with_changed_answer": 1,
+    "wall_s": 41.3
+   },
+   "rebuild": {
+    "changed_slots": 0,
+    "detected": false,
+    "units_with_changed_answer": 0
+   },
+   "reproduced": false,
+   "seed": 7,
+   "transitions": {}
+  },
+  {
+   "arm": "full",
+   "fault": "batch_drops_item_context",
+   "main_run": {
+    "changed_slots": 10920,
+    "units_with_changed_answer": 55,
+    "wall_s": 46.57
+   },
+   "rebuild": {
+    "changed_slots": 10920,
+    "detected": false,
+    "units_with_changed_answer": 55
+   },
+   "reproduced": true,
+   "seed": 10,
+   "transitions": {
+    "batch_check_item: ALLOW -> COND": 7800,
+    "batch_check_item: DENY -> COND": 3120
+   }
+  },
+  {
+   "arm": "full",
+   "fault": "list_objects_intersection_unverified",
+   "main_run": {
+    "changed_slots": 447,
+    "units_with_changed_answer": 11,
+    "wall_s": 46.07
+   },
+   "rebuild": {
+    "changed_slots": 447,
+    "detected": false,
+    "units_with_changed_answer": 11
+   },
+   "reproduced": true,
+   "seed": 10,
+   "transitions": {
+    "list_objects: enum[]/complete -> enum[ALLOW,ALLOW]/complete": 78,
+    "list_objects: enum[]/complete -> enum[ALLOW]/complete": 39,
+    "list_objects: error:resource_exhausted -> enum[ALLOW]/complete": 330
+   }
+  },
+  {
+   "arm": "full",
+   "fault": "subtract_cycle_is_empty",
+   "main_run": {
+    "changed_slots": 48,
+    "units_with_changed_answer": 1,
+    "wall_s": 68.63
+   },
+   "rebuild": {
+    "changed_slots": 0,
+    "detected": false,
+    "units_with_changed_answer": 0
+   },
+   "reproduced": false,
+   "seed": 3,
+   "transitions": {}
+  },
+  {
+   "arm": "full",
+   "fault": "wildcard_matches_userset_subject",
+   "main_run": {
+    "changed_slots": 30,
+    "units_with_changed_answer": 1,
+    "wall_s": 76.37
+   },
+   "rebuild": {
+    "changed_slots": 0,
+    "detected": false,
+    "units_with_changed_answer": 0
+   },
+   "reproduced": false,
+   "seed": 3,
+   "transitions": {}
+  },
+  {
+   "arm": "full",
+   "fault": "batch_dedupe_list_collision",
+   "main_run": {
+    "changed_slots": 57,
+    "units_with_changed_answer": 1,
+    "wall_s": 47.37
+   },
+   "rebuild": {
+    "changed_slots": 0,
+    "detected": false,
+    "units_with_changed_answer": 0
+   },
+   "reproduced": false,
+   "seed": 6,
+   "transitions": {}
+  },
+  {
+   "arm": "full",
+   "fault": "list_objects_stream_fail_open",
+   "main_run": {
+    "changed_slots": 3,
+    "units_with_changed_answer": 1,
+    "wall_s": 51.45
+   },
+   "rebuild": {
+    "changed_slots": 3,
+    "detected": false,
+    "units_with_changed_answer": 1
+   },
+   "reproduced": true,
+   "seed": 7,
+   "transitions": {
+    "list_objects: error:resource_exhausted -> enum[ALLOW]/complete": 3
+   }
+  },
+  {
+   "arm": "full",
+   "fault": "subtract_depth_error_is_empty",
+   "main_run": {
+    "changed_slots": 1680,
+    "units_with_changed_answer": 16,
+    "wall_s": 54.45
+   },
+   "rebuild": {
+    "changed_slots": 1680,
+    "detected": false,
+    "units_with_changed_answer": 16
+   },
+   "reproduced": true,
+   "seed": 7,
+   "transitions": {
+    "batch_check_item: error:resource_exhausted -> ALLOW": 60,
+    "batch_check_item: error:resource_exhausted -> DENY": 120,
+    "check: error:resource_exhausted -> ALLOW": 480,
+    "check: error:resource_exhausted -> DENY": 960,
+    "list_objects: error:resource_exhausted -> enum[ALLOW]/complete": 30,
+    "list_subjects: error:resource_exhausted -> enum[ALLOW]/complete": 30
+   }
+  },
+  {
+   "arm": "full",
+   "fault": "list_subjects_wildcard_exclusion_lost",
+   "main_run": {
+    "changed_slots": 390,
+    "units_with_changed_answer": 7,
+    "wall_s": 46.44
+   },
+   "rebuild": {
+    "changed_slots": 390,
+    "detected": false,
+    "units_with_changed_answer": 7
+   },
+   "reproduced": true,
+   "seed": 8,
+   "transitions": {
+    "list_subjects: enum[COND,ALLOW]/complete -> enum[COND,COND]/complete": 390
+   }
+  },
+  {
+   "arm": "full",
+   "fault": "batch_drops_item_context",
+   "main_run": {
+    "changed_slots": 20280,
+    "units_with_changed_answer": 95,
+    "wall_s": 39.13
+   },
+   "rebuild": {
+    "changed_slots": 20280,
+    "detected": false,
+    "units_with_changed_answer": 95
+   },
+   "reproduced": true,
+   "seed": 9,
+   "transitions": {
+    "batch_check_item: ALLOW -> COND": 6786,
+    "batch_check_item: DENY -> COND": 13494
+   }
+  },
+  {
+   "arm": "full",
+   "fault": "list_objects_page_boundary_drop",
+   "main_run": {
+    "changed_slots": 60,
+    "units_with_changed_answer": 8,
+    "wall_s": 37.7
+   },
+   "rebuild": {
+    "changed_slots": 60,
+    "detected": false,
+    "units_with_changed_answer": 8
+   },
+   "reproduced": true,
+   "seed": 9,
+   "transitions": {
+    "list_objects: enum[ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW]/complete -> enum[ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW]/complete": 6,
+    "list_objects: enum[ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW]/complete -> enum[ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW]/complete": 6,
+    "list_objects: enum[ALLOW,ALLOW,ALLOW]/complete -> enum[ALLOW,ALLOW]/complete": 12,
+    "list_objects: enum[ALLOW,ALLOW]/complete -> enum[ALLOW]/complete": 36
+   }
+  }
+ ],
+ "diagnosis_commit": "a8781e86d0f2d1275853706b0b2792a0e3fb2e75"
+}

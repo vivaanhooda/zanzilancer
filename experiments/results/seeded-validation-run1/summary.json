@@ -1,0 +1,6993 @@
+{
+ "arms": {
+  "full": {
+   "false_positives": {
+    "ref": {
+     "base_units": 300,
+     "campaigns": 10,
+     "families": {
+      "O1": {
+       "comparisons": 467442,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        8.218e-06
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      },
+      "O2": {
+       "comparisons": 688149,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        5.582e-06
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      },
+      "O3": {
+       "comparisons": 364386,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        1.054e-05
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      },
+      "O4": {
+       "comparisons": 246411,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        1.559e-05
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      },
+      "O5": {
+       "comparisons": 28062,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        0.0001369
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      },
+      "O6": {
+       "comparisons": 597294,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        6.431e-06
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      }
+     }
+    },
+    "seeded": {
+     "base_units": 300,
+     "campaigns": 10,
+     "families": {
+      "O1": {
+       "comparisons": 981333,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        3.915e-06
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      },
+      "O2": {
+       "comparisons": 7435747,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        5.166e-07
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      },
+      "O3": {
+       "comparisons": 475527,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        8.078e-06
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      },
+      "O4": {
+       "comparisons": 450468,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        8.528e-06
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      },
+      "O5": {
+       "comparisons": 29421,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        0.0001306
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      },
+      "O6": {
+       "comparisons": 2588274,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        1.484e-06
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      }
+     }
+    }
+   },
+   "fault_rate_wilson95": [
+    0.2738,
+    0.608
+   ],
+   "faults": [
+    {
+     "changed_slots": 23856,
+     "detected": true,
+     "expected": [
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [],
+     "first_detection_s": [
+      13.463,
+      16.147,
+      4.974,
+      9.731,
+      10.321,
+      17.868,
+      12.4,
+      9.969,
+      7.495,
+      10.046
+     ],
+     "first_detection_units": [
+      15,
+      20,
+      6,
+      3,
+      3,
+      25,
+      1,
+      2,
+      "d",
+      "d"
+     ],
+     "id": "cache_key_omits_context",
+     "new_discrepancies": 29980,
+     "number": "SF-01",
+     "seed_rate_wilson95": [
+      0.7225,
+      1.0
+     ],
+     "seeds_detected": 10,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 10,
+      "O3": 8,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [
+      "O2",
+      "O3"
+     ],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      35,
+      77,
+      118,
+      110,
+      161,
+      71,
+      96,
+      54,
+      62,
+      30
+     ],
+     "why_undetected": null
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O2",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "cache_key_narrows_context",
+     "new_discrepancies": 0,
+     "number": "SF-02",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O2",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "cache_key_delimiter_collision",
+     "new_discrepancies": 0,
+     "number": "SF-03",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O2",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "cache_partial_cycle_result",
+     "new_discrepancies": 0,
+     "number": "SF-04",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O2",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "cache_key_omits_contextual_condition",
+     "new_discrepancies": 0,
+     "number": "SF-05",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O2",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "cache_key_list_structure_lost",
+     "new_discrepancies": 0,
+     "number": "SF-06",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 63171,
+     "detected": true,
+     "expected": [
+      "O1",
+      "O2",
+      "O5"
+     ],
+     "expected_not_seen": [],
+     "first_detection_s": [
+      0.478,
+      0.258,
+      4.042,
+      1.4,
+      0.518,
+      8.735,
+      7.164,
+      6.387,
+      0.388,
+      1.11
+     ],
+     "first_detection_units": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      3,
+      1,
+      1,
+      1
+     ],
+     "id": "cache_key_omits_revision",
+     "new_discrepancies": 13566,
+     "number": "SF-07",
+     "seed_rate_wilson95": [
+      0.7225,
+      1.0
+     ],
+     "seeds_detected": 10,
+     "seeds_detected_by_family": {
+      "O1": 10,
+      "O2": 10,
+      "O3": 10,
+      "O4": 6,
+      "O5": 10,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [
+      "O1",
+      "O2",
+      "O3",
+      "O4",
+      "O5"
+     ],
+     "static_precondition_units": null,
+     "unexpected_families": [
+      "O3",
+      "O4"
+     ],
+     "units_with_changed_answer": [
+      188,
+      105,
+      229,
+      135,
+      160,
+      131,
+      153,
+      173,
+      202,
+      192
+     ],
+     "why_undetected": null
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O2",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "cache_key_drops_subject_relation",
+     "new_discrepancies": 0,
+     "number": "SF-08",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "contextual_restriction_ignored",
+     "new_discrepancies": 0,
+     "number": "SF-09",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "unconditioned_wildcard_honoured",
+     "new_discrepancies": 0,
+     "number": "SF-10",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": 0,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "no unit reached it (static precondition never met)"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "case_insensitive_subject_id",
+     "new_discrepancies": 0,
+     "number": "SF-11",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 30,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "wildcard_matches_userset_subject",
+     "new_discrepancies": 0,
+     "number": "SF-12",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer changed, no oracle flagged it"
+    },
+    {
+     "changed_slots": 7605,
+     "detected": true,
+     "expected": [
+      "O1",
+      "O3",
+      "O5"
+     ],
+     "expected_not_seen": [
+      "O5"
+     ],
+     "first_detection_s": [
+      12.576,
+      26.059,
+      5.08,
+      7.961,
+      9.367,
+      13.142,
+      9.744,
+      44.965,
+      14.342,
+      "censored"
+     ],
+     "first_detection_units": [
+      11,
+      18,
+      8,
+      2,
+      2,
+      11,
+      4,
+      30,
+      12,
+      ">30"
+     ],
+     "id": "reverse_index_ignores_delete",
+     "new_discrepancies": 456,
+     "number": "SF-13",
+     "seed_rate_wilson95": [
+      0.5958,
+      0.9821
+     ],
+     "seeds_detected": 9,
+     "seeds_detected_by_family": {
+      "O1": 9,
+      "O2": 0,
+      "O3": 9,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [
+      "O1",
+      "O3"
+     ],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      22,
+      1,
+      23,
+      15,
+      46,
+      3,
+      5,
+      13,
+      23,
+      0
+     ],
+     "why_undetected": null
+    },
+    {
+     "changed_slots": 48,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O2"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O2"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "subtract_cycle_is_empty",
+     "new_discrepancies": 0,
+     "number": "SF-14",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer changed, no oracle flagged it"
+    },
+    {
+     "changed_slots": 4980,
+     "detected": true,
+     "expected": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "expected_not_seen": [
+      "O4"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      39.895,
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      25,
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "subtract_depth_error_is_empty",
+     "new_discrepancies": 75,
+     "number": "SF-15",
+     "seed_rate_wilson95": [
+      0.01788,
+      0.4042
+     ],
+     "seeds_detected": 1,
+     "seeds_detected_by_family": {
+      "O1": 1,
+      "O2": 1,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [
+      "O1",
+      "O2"
+     ],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      19,
+      16,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": null
+    },
+    {
+     "changed_slots": 511,
+     "detected": true,
+     "expected": [
+      "O2"
+     ],
+     "expected_not_seen": [],
+     "first_detection_s": [
+      "censored",
+      46.305,
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      30,
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "caveated_arrow_branch_lost",
+     "new_discrepancies": 168,
+     "number": "SF-16",
+     "seed_rate_wilson95": [
+      0.01788,
+      0.4042
+     ],
+     "seeds_detected": 1,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 1,
+      "O3": 1,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [
+      "O2",
+      "O3"
+     ],
+     "static_precondition_units": null,
+     "unexpected_families": [
+      "O3"
+     ],
+     "units_with_changed_answer": [
+      0,
+      17,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": null
+    },
+    {
+     "changed_slots": 745,
+     "detected": true,
+     "expected": [
+      "O1",
+      "O2"
+     ],
+     "expected_not_seen": [],
+     "first_detection_s": [
+      "censored",
+      43.711,
+      16.798,
+      7.97,
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      45.137
+     ],
+     "first_detection_units": [
+      ">30",
+      "d",
+      "d",
+      "d",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      "d"
+     ],
+     "id": "strategy_b_inlines_exclusion_base",
+     "new_discrepancies": 60,
+     "number": "SF-17",
+     "seed_rate_wilson95": [
+      0.1682,
+      0.6873
+     ],
+     "seeds_detected": 4,
+     "seeds_detected_by_family": {
+      "O1": 4,
+      "O2": 4,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [
+      "O1",
+      "O2"
+     ],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      1,
+      15,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      19
+     ],
+     "why_undetected": null
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O2"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O2"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "strategy_b_single_pass",
+     "new_discrepancies": 0,
+     "number": "SF-18",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O2"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O2"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "planner_shape_key_omits_type",
+     "new_discrepancies": 0,
+     "number": "SF-19",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 253188,
+     "detected": true,
+     "expected": [
+      "O3"
+     ],
+     "expected_not_seen": [],
+     "first_detection_s": [
+      7.364,
+      34.267,
+      10.774,
+      10.027,
+      10.12,
+      11.048,
+      11.975,
+      9.406,
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      2,
+      20,
+      6,
+      3,
+      3,
+      5,
+      1,
+      2,
+      ">30",
+      ">30"
+     ],
+     "id": "batch_drops_item_context",
+     "new_discrepancies": 4524,
+     "number": "SF-20",
+     "seed_rate_wilson95": [
+      0.4902,
+      0.9433
+     ],
+     "seeds_detected": 8,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 8,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [
+      "O3"
+     ],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      46,
+      77,
+      172,
+      148,
+      209,
+      126,
+      164,
+      161,
+      95,
+      55
+     ],
+     "why_undetected": null
+    },
+    {
+     "changed_slots": 57,
+     "detected": false,
+     "expected": [
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O2",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "batch_dedupe_list_collision",
+     "new_discrepancies": 0,
+     "number": "SF-21",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer changed, no oracle flagged it"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O2",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "batch_dedupe_misaligned_fanout",
+     "new_discrepancies": 0,
+     "number": "SF-22",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O3",
+      "O4"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O3",
+      "O4"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "list_objects_first_entrypoint_only",
+     "new_discrepancies": 0,
+     "number": "SF-23",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 7842,
+     "detected": true,
+     "expected": [
+      "O1",
+      "O3"
+     ],
+     "expected_not_seen": [],
+     "first_detection_s": [
+      8.249,
+      7.182,
+      12.218,
+      1.286,
+      43.943,
+      27.595,
+      9.657,
+      10.026,
+      24.375,
+      "censored"
+     ],
+     "first_detection_units": [
+      5,
+      5,
+      10,
+      1,
+      18,
+      18,
+      9,
+      3,
+      19,
+      ">30"
+     ],
+     "id": "list_objects_intersection_unverified",
+     "new_discrepancies": 561,
+     "number": "SF-24",
+     "seed_rate_wilson95": [
+      0.5958,
+      0.9821
+     ],
+     "seeds_detected": 9,
+     "seeds_detected_by_family": {
+      "O1": 9,
+      "O2": 0,
+      "O3": 8,
+      "O4": 4,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [
+      "O1",
+      "O3",
+      "O4"
+     ],
+     "static_precondition_units": null,
+     "unexpected_families": [
+      "O4"
+     ],
+     "units_with_changed_answer": [
+      25,
+      56,
+      13,
+      2,
+      3,
+      17,
+      29,
+      12,
+      4,
+      11
+     ],
+     "why_undetected": null
+    },
+    {
+     "changed_slots": 87,
+     "detected": true,
+     "expected": [
+      "O1",
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      40.269,
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      "d",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "list_objects_stream_fail_open",
+     "new_discrepancies": 6,
+     "number": "SF-25",
+     "seed_rate_wilson95": [
+      0.01788,
+      0.4042
+     ],
+     "seeds_detected": 1,
+     "seeds_detected_by_family": {
+      "O1": 1,
+      "O2": 1,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [
+      "O1",
+      "O2"
+     ],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      16,
+      1,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": null
+    },
+    {
+     "changed_slots": 1188,
+     "detected": true,
+     "expected": [
+      "O1",
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [],
+     "first_detection_s": [
+      6.957,
+      5.202,
+      8.623,
+      9.687,
+      9.772,
+      42.96,
+      7.62,
+      9.288,
+      "censored",
+      47.297
+     ],
+     "first_detection_units": [
+      15,
+      6,
+      6,
+      3,
+      3,
+      25,
+      1,
+      2,
+      ">30",
+      "d"
+     ],
+     "id": "list_objects_page_boundary_drop",
+     "new_discrepancies": 411,
+     "number": "SF-26",
+     "seed_rate_wilson95": [
+      0.5958,
+      0.9821
+     ],
+     "seeds_detected": 9,
+     "seeds_detected_by_family": {
+      "O1": 7,
+      "O2": 9,
+      "O3": 8,
+      "O4": 1,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [
+      "O1",
+      "O2",
+      "O3",
+      "O4"
+     ],
+     "static_precondition_units": null,
+     "unexpected_families": [
+      "O4"
+     ],
+     "units_with_changed_answer": [
+      6,
+      26,
+      12,
+      13,
+      28,
+      10,
+      24,
+      8,
+      8,
+      10
+     ],
+     "why_undetected": null
+    },
+    {
+     "changed_slots": 390,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "list_subjects_wildcard_exclusion_lost",
+     "new_discrepancies": 0,
+     "number": "SF-27",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      7,
+      0,
+      0
+     ],
+     "why_undetected": "answer changed, no oracle flagged it"
+    },
+    {
+     "changed_slots": 14316,
+     "detected": true,
+     "expected": [
+      "O1",
+      "O3"
+     ],
+     "expected_not_seen": [],
+     "first_detection_s": [
+      13.959,
+      3.855,
+      5.738,
+      10.178,
+      17.125,
+      11.338,
+      9.555,
+      34.361,
+      6.914,
+      17.225
+     ],
+     "first_detection_units": [
+      12,
+      6,
+      6,
+      4,
+      10,
+      8,
+      1,
+      22,
+      8,
+      16
+     ],
+     "id": "list_subjects_visited_key_omits_object",
+     "new_discrepancies": 936,
+     "number": "SF-28",
+     "seed_rate_wilson95": [
+      0.7225,
+      1.0
+     ],
+     "seeds_detected": 10,
+     "seeds_detected_by_family": {
+      "O1": 10,
+      "O2": 0,
+      "O3": 10,
+      "O4": 3,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [
+      "O1",
+      "O3",
+      "O4"
+     ],
+     "static_precondition_units": null,
+     "unexpected_families": [
+      "O4"
+     ],
+     "units_with_changed_answer": [
+      3,
+      18,
+      47,
+      51,
+      19,
+      3,
+      103,
+      1,
+      9,
+      51
+     ],
+     "why_undetected": null
+    },
+    {
+     "changed_slots": 30048,
+     "detected": true,
+     "expected": [
+      "O5"
+     ],
+     "expected_not_seen": [],
+     "first_detection_s": [
+      7.532,
+      0.25,
+      4.932,
+      0.959,
+      9.313,
+      8.586,
+      9.401,
+      9.436,
+      0.385,
+      1.255
+     ],
+     "first_detection_units": [
+      7,
+      1,
+      2,
+      7,
+      7,
+      2,
+      3,
+      4,
+      1,
+      1
+     ],
+     "id": "revision_token_ignored",
+     "new_discrepancies": 4918,
+     "number": "SF-29",
+     "seed_rate_wilson95": [
+      0.7225,
+      1.0
+     ],
+     "seeds_detected": 10,
+     "seeds_detected_by_family": {
+      "O1": 10,
+      "O2": 0,
+      "O3": 10,
+      "O4": 0,
+      "O5": 10,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [
+      "O1",
+      "O3",
+      "O5"
+     ],
+     "static_precondition_units": 103,
+     "unexpected_families": [
+      "O1",
+      "O3"
+     ],
+     "units_with_changed_answer": [
+      87,
+      54,
+      96,
+      87,
+      18,
+      108,
+      70,
+      47,
+      50,
+      120
+     ],
+     "why_undetected": null
+    },
+    {
+     "changed_slots": 10464,
+     "detected": true,
+     "expected": [
+      "O5"
+     ],
+     "expected_not_seen": [],
+     "first_detection_s": [
+      0.528,
+      11.099,
+      1.19,
+      "censored",
+      9.383,
+      "censored",
+      9.985,
+      9.066,
+      6.703,
+      10.194
+     ],
+     "first_detection_units": [
+      1,
+      9,
+      1,
+      ">30",
+      8,
+      ">30",
+      4,
+      5,
+      5,
+      7
+     ],
+     "id": "exact_snapshot_reads_head",
+     "new_discrepancies": 865,
+     "number": "SF-30",
+     "seed_rate_wilson95": [
+      0.4902,
+      0.9433
+     ],
+     "seeds_detected": 8,
+     "seeds_detected_by_family": {
+      "O1": 8,
+      "O2": 8,
+      "O3": 0,
+      "O4": 0,
+      "O5": 8,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [
+      "O1",
+      "O2",
+      "O5"
+     ],
+     "static_precondition_units": 27,
+     "unexpected_families": [
+      "O1",
+      "O2"
+     ],
+     "units_with_changed_answer": [
+      41,
+      14,
+      32,
+      0,
+      26,
+      0,
+      53,
+      33,
+      54,
+      15
+     ],
+     "why_undetected": null
+    }
+   ],
+   "faults_detected": 13,
+   "faults_total": 30,
+   "threshold_24_of_30": false,
+   "wall_s_total": 14332.0
+  },
+  "full_nohist": {
+   "false_positives": {
+    "ref": {
+     "base_units": 300,
+     "campaigns": 10,
+     "families": {
+      "O1": {
+       "comparisons": 435537,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        8.82e-06
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      },
+      "O2": {
+       "comparisons": 532137,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        7.219e-06
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      },
+      "O3": {
+       "comparisons": 299718,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        1.282e-05
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      },
+      "O4": {
+       "comparisons": 183528,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        2.093e-05
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      },
+      "O5": {
+       "comparisons": 22707,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        0.0001691
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      },
+      "O6": {
+       "comparisons": 465750,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        8.248e-06
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      }
+     }
+    },
+    "seeded": {
+     "base_units": 300,
+     "campaigns": 10,
+     "families": {
+      "O1": {
+       "comparisons": 1010139,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        3.803e-06
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      },
+      "O2": {
+       "comparisons": 6362174,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        6.038e-07
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      },
+      "O3": {
+       "comparisons": 403338,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        9.524e-06
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      },
+      "O4": {
+       "comparisons": 365001,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        1.052e-05
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      },
+      "O5": {
+       "comparisons": 32097,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        0.0001197
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      },
+      "O6": {
+       "comparisons": 2018250,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        1.903e-06
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      }
+     }
+    }
+   },
+   "fault_rate_wilson95": [
+    0.1418,
+    0.4445
+   ],
+   "faults": [
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O2",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "cache_key_omits_context",
+     "new_discrepancies": 0,
+     "number": "SF-01",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O2",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "cache_key_narrows_context",
+     "new_discrepancies": 0,
+     "number": "SF-02",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O2",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "cache_key_delimiter_collision",
+     "new_discrepancies": 0,
+     "number": "SF-03",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O2",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "cache_partial_cycle_result",
+     "new_discrepancies": 0,
+     "number": "SF-04",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O2",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "cache_key_omits_contextual_condition",
+     "new_discrepancies": 0,
+     "number": "SF-05",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O2",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "cache_key_list_structure_lost",
+     "new_discrepancies": 0,
+     "number": "SF-06",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 61833,
+     "detected": true,
+     "expected": [
+      "O1",
+      "O2",
+      "O5"
+     ],
+     "expected_not_seen": [],
+     "first_detection_s": [
+      0.435,
+      0.258,
+      0.587,
+      4.412,
+      0.805,
+      8.226,
+      1.648,
+      8.642,
+      0.367,
+      2.374
+     ],
+     "first_detection_units": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1
+     ],
+     "id": "cache_key_omits_revision",
+     "new_discrepancies": 16086,
+     "number": "SF-07",
+     "seed_rate_wilson95": [
+      0.7225,
+      1.0
+     ],
+     "seeds_detected": 10,
+     "seeds_detected_by_family": {
+      "O1": 10,
+      "O2": 10,
+      "O3": 10,
+      "O4": 7,
+      "O5": 10,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [
+      "O1",
+      "O2",
+      "O3",
+      "O4",
+      "O5"
+     ],
+     "static_precondition_units": null,
+     "unexpected_families": [
+      "O3",
+      "O4"
+     ],
+     "units_with_changed_answer": [
+      157,
+      152,
+      151,
+      164,
+      185,
+      226,
+      163,
+      131,
+      199,
+      215
+     ],
+     "why_undetected": null
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O2",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "cache_key_drops_subject_relation",
+     "new_discrepancies": 0,
+     "number": "SF-08",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "contextual_restriction_ignored",
+     "new_discrepancies": 0,
+     "number": "SF-09",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "unconditioned_wildcard_honoured",
+     "new_discrepancies": 0,
+     "number": "SF-10",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": 0,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "no unit reached it (static precondition never met)"
+    },
+    {
+     "changed_slots": 42,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "case_insensitive_subject_id",
+     "new_discrepancies": 0,
+     "number": "SF-11",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer changed, no oracle flagged it"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "wildcard_matches_userset_subject",
+     "new_discrepancies": 0,
+     "number": "SF-12",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 9945,
+     "detected": true,
+     "expected": [
+      "O1",
+      "O3",
+      "O5"
+     ],
+     "expected_not_seen": [
+      "O5"
+     ],
+     "first_detection_s": [
+      4.938,
+      6.825,
+      0.603,
+      6.624,
+      6.01,
+      29.624,
+      7.05,
+      33.779,
+      10.358,
+      7.323
+     ],
+     "first_detection_units": [
+      4,
+      9,
+      1,
+      5,
+      4,
+      22,
+      7,
+      25,
+      12,
+      7
+     ],
+     "id": "reverse_index_ignores_delete",
+     "new_discrepancies": 708,
+     "number": "SF-13",
+     "seed_rate_wilson95": [
+      0.7225,
+      1.0
+     ],
+     "seeds_detected": 10,
+     "seeds_detected_by_family": {
+      "O1": 10,
+      "O2": 0,
+      "O3": 10,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [
+      "O1",
+      "O3"
+     ],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      2,
+      11,
+      36,
+      29,
+      36,
+      11,
+      23,
+      9,
+      11,
+      20
+     ],
+     "why_undetected": null
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O2"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O2"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "subtract_cycle_is_empty",
+     "new_discrepancies": 0,
+     "number": "SF-14",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "subtract_depth_error_is_empty",
+     "new_discrepancies": 0,
+     "number": "SF-15",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O2"
+     ],
+     "expected_not_seen": [
+      "O2"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "caveated_arrow_branch_lost",
+     "new_discrepancies": 0,
+     "number": "SF-16",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O2"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O2"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "strategy_b_inlines_exclusion_base",
+     "new_discrepancies": 0,
+     "number": "SF-17",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O2"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O2"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "strategy_b_single_pass",
+     "new_discrepancies": 0,
+     "number": "SF-18",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 36,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O2"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O2"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "planner_shape_key_omits_type",
+     "new_discrepancies": 0,
+     "number": "SF-19",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer changed, no oracle flagged it"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "batch_drops_item_context",
+     "new_discrepancies": 0,
+     "number": "SF-20",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O2",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "batch_dedupe_list_collision",
+     "new_discrepancies": 0,
+     "number": "SF-21",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O2",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "batch_dedupe_misaligned_fanout",
+     "new_discrepancies": 0,
+     "number": "SF-22",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O3",
+      "O4"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O3",
+      "O4"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "list_objects_first_entrypoint_only",
+     "new_discrepancies": 0,
+     "number": "SF-23",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 7878,
+     "detected": true,
+     "expected": [
+      "O1",
+      "O3"
+     ],
+     "expected_not_seen": [],
+     "first_detection_s": [
+      22.875,
+      8.765,
+      20.985,
+      3.464,
+      24.274,
+      16.01,
+      6.954,
+      9.357,
+      24.568,
+      7.771
+     ],
+     "first_detection_units": [
+      20,
+      5,
+      22,
+      1,
+      22,
+      14,
+      5,
+      3,
+      23,
+      6
+     ],
+     "id": "list_objects_intersection_unverified",
+     "new_discrepancies": 891,
+     "number": "SF-24",
+     "seed_rate_wilson95": [
+      0.7225,
+      1.0
+     ],
+     "seeds_detected": 10,
+     "seeds_detected_by_family": {
+      "O1": 10,
+      "O2": 0,
+      "O3": 10,
+      "O4": 4,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [
+      "O1",
+      "O3",
+      "O4"
+     ],
+     "static_precondition_units": null,
+     "unexpected_families": [
+      "O4"
+     ],
+     "units_with_changed_answer": [
+      1,
+      21,
+      4,
+      6,
+      13,
+      22,
+      38,
+      3,
+      10,
+      52
+     ],
+     "why_undetected": null
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O2",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "list_objects_stream_fail_open",
+     "new_discrepancies": 0,
+     "number": "SF-25",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 477,
+     "detected": true,
+     "expected": [
+      "O1",
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [],
+     "first_detection_s": [
+      28.601,
+      "censored",
+      6.142,
+      "censored",
+      11.682,
+      "censored",
+      "censored",
+      14.84,
+      16.295,
+      "censored"
+     ],
+     "first_detection_units": [
+      "d",
+      ">30",
+      "d",
+      ">30",
+      27,
+      ">30",
+      ">30",
+      "d",
+      17,
+      ">30"
+     ],
+     "id": "list_objects_page_boundary_drop",
+     "new_discrepancies": 119,
+     "number": "SF-26",
+     "seed_rate_wilson95": [
+      0.2366,
+      0.7634
+     ],
+     "seeds_detected": 5,
+     "seeds_detected_by_family": {
+      "O1": 5,
+      "O2": 5,
+      "O3": 2,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [
+      "O1",
+      "O2",
+      "O3"
+     ],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      1,
+      1,
+      1,
+      4,
+      24,
+      1,
+      7,
+      6,
+      5,
+      3
+     ],
+     "why_undetected": null
+    },
+    {
+     "changed_slots": 507,
+     "detected": true,
+     "expected": [
+      "O1",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      29.698,
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      "d",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "list_subjects_wildcard_exclusion_lost",
+     "new_discrepancies": 1,
+     "number": "SF-27",
+     "seed_rate_wilson95": [
+      0.01788,
+      0.4042
+     ],
+     "seeds_detected": 1,
+     "seeds_detected_by_family": {
+      "O1": 1,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [
+      "O1"
+     ],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      8,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": null
+    },
+    {
+     "changed_slots": 5538,
+     "detected": true,
+     "expected": [
+      "O1",
+      "O3"
+     ],
+     "expected_not_seen": [],
+     "first_detection_s": [
+      "censored",
+      6.581,
+      6.332,
+      "censored",
+      31.647,
+      "censored",
+      3.364,
+      31.474,
+      17.185,
+      12.48
+     ],
+     "first_detection_units": [
+      ">30",
+      21,
+      5,
+      ">30",
+      29,
+      ">30",
+      2,
+      20,
+      17,
+      4
+     ],
+     "id": "list_subjects_visited_key_omits_object",
+     "new_discrepancies": 487,
+     "number": "SF-28",
+     "seed_rate_wilson95": [
+      0.3968,
+      0.8922
+     ],
+     "seeds_detected": 7,
+     "seeds_detected_by_family": {
+      "O1": 7,
+      "O2": 0,
+      "O3": 6,
+      "O4": 2,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [
+      "O1",
+      "O3",
+      "O4"
+     ],
+     "static_precondition_units": null,
+     "unexpected_families": [
+      "O4"
+     ],
+     "units_with_changed_answer": [
+      0,
+      7,
+      30,
+      0,
+      13,
+      0,
+      16,
+      5,
+      11,
+      37
+     ],
+     "why_undetected": null
+    },
+    {
+     "changed_slots": 31746,
+     "detected": true,
+     "expected": [
+      "O5"
+     ],
+     "expected_not_seen": [],
+     "first_detection_s": [
+      6.209,
+      0.258,
+      0.605,
+      4.618,
+      11.386,
+      8.377,
+      6.186,
+      9.024,
+      3.255,
+      4.773
+     ],
+     "first_detection_units": [
+      5,
+      1,
+      2,
+      12,
+      13,
+      2,
+      1,
+      1,
+      4,
+      1
+     ],
+     "id": "revision_token_ignored",
+     "new_discrepancies": 4901,
+     "number": "SF-29",
+     "seed_rate_wilson95": [
+      0.7225,
+      1.0
+     ],
+     "seeds_detected": 10,
+     "seeds_detected_by_family": {
+      "O1": 10,
+      "O2": 0,
+      "O3": 10,
+      "O4": 0,
+      "O5": 10,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [
+      "O1",
+      "O3",
+      "O5"
+     ],
+     "static_precondition_units": 120,
+     "unexpected_families": [
+      "O1",
+      "O3"
+     ],
+     "units_with_changed_answer": [
+      32,
+      52,
+      60,
+      51,
+      78,
+      104,
+      113,
+      134,
+      60,
+      98
+     ],
+     "why_undetected": null
+    },
+    {
+     "changed_slots": 12753,
+     "detected": true,
+     "expected": [
+      "O5"
+     ],
+     "expected_not_seen": [],
+     "first_detection_s": [
+      0.441,
+      38.777,
+      6.407,
+      4.09,
+      7.934,
+      19.103,
+      26.355,
+      18.085,
+      0.367,
+      6.381
+     ],
+     "first_detection_units": [
+      1,
+      29,
+      8,
+      5,
+      5,
+      14,
+      19,
+      10,
+      1,
+      5
+     ],
+     "id": "exact_snapshot_reads_head",
+     "new_discrepancies": 1211,
+     "number": "SF-30",
+     "seed_rate_wilson95": [
+      0.7225,
+      1.0
+     ],
+     "seeds_detected": 10,
+     "seeds_detected_by_family": {
+      "O1": 10,
+      "O2": 10,
+      "O3": 0,
+      "O4": 0,
+      "O5": 10,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [
+      "O1",
+      "O2",
+      "O5"
+     ],
+     "static_precondition_units": 40,
+     "unexpected_families": [
+      "O1",
+      "O2"
+     ],
+     "units_with_changed_answer": [
+      52,
+      20,
+      26,
+      47,
+      38,
+      37,
+      24,
+      29,
+      28,
+      26
+     ],
+     "why_undetected": null
+    }
+   ],
+   "faults_detected": 8,
+   "faults_total": 30,
+   "threshold_24_of_30": false,
+   "wall_s_total": 11444.3
+  },
+  "naive_filtered": {
+   "false_positives": {
+    "ref": {
+     "base_units": 300,
+     "campaigns": 10,
+     "families": {
+      "O1": {
+       "comparisons": 256527,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        1.497e-05
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      },
+      "O2": {
+       "comparisons": 346596,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        1.108e-05
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      },
+      "O3": {
+       "comparisons": 259320,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        1.481e-05
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      },
+      "O4": {
+       "comparisons": 123246,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        3.117e-05
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      },
+      "O5": {
+       "comparisons": 0,
+       "discrepancies": 0,
+       "per_comparison": null,
+       "per_comparison_wilson95": null,
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      },
+      "O6": {
+       "comparisons": 273771,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        1.403e-05
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      }
+     }
+    },
+    "seeded": {
+     "base_units": 300,
+     "campaigns": 10,
+     "families": {
+      "O1": {
+       "comparisons": 1111617,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        3.456e-06
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      },
+      "O2": {
+       "comparisons": 7111325,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        5.402e-07
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      },
+      "O3": {
+       "comparisons": 1125488,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        3.413e-06
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      },
+      "O4": {
+       "comparisons": 534261,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        7.19e-06
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      },
+      "O5": {
+       "comparisons": 0,
+       "discrepancies": 0,
+       "per_comparison": null,
+       "per_comparison_wilson95": null,
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      },
+      "O6": {
+       "comparisons": 1186341,
+       "discrepancies": 0,
+       "per_comparison": 0.0,
+       "per_comparison_wilson95": [
+        0.0,
+        3.238e-06
+       ],
+       "per_unit_wilson95": [
+        0.0,
+        0.01264
+       ],
+       "units_with_discrepancy": 0
+      }
+     }
+    }
+   },
+   "fault_rate_wilson95": [
+    0.09505,
+    0.3731
+   ],
+   "faults": [
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O2",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "cache_key_omits_context",
+     "new_discrepancies": 0,
+     "number": "SF-01",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O2",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "cache_key_narrows_context",
+     "new_discrepancies": 0,
+     "number": "SF-02",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O2",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "cache_key_delimiter_collision",
+     "new_discrepancies": 0,
+     "number": "SF-03",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O2",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "cache_partial_cycle_result",
+     "new_discrepancies": 0,
+     "number": "SF-04",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O2",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "cache_key_omits_contextual_condition",
+     "new_discrepancies": 0,
+     "number": "SF-05",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O2",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "cache_key_list_structure_lost",
+     "new_discrepancies": 0,
+     "number": "SF-06",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O2",
+      "O5"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O2",
+      "O5"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "cache_key_omits_revision",
+     "new_discrepancies": 0,
+     "number": "SF-07",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O2",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "cache_key_drops_subject_relation",
+     "new_discrepancies": 0,
+     "number": "SF-08",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "contextual_restriction_ignored",
+     "new_discrepancies": 0,
+     "number": "SF-09",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "unconditioned_wildcard_honoured",
+     "new_discrepancies": 0,
+     "number": "SF-10",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": 0,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "no unit reached it (static precondition never met)"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "case_insensitive_subject_id",
+     "new_discrepancies": 0,
+     "number": "SF-11",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "wildcard_matches_userset_subject",
+     "new_discrepancies": 0,
+     "number": "SF-12",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O3",
+      "O5"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O3",
+      "O5"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "reverse_index_ignores_delete",
+     "new_discrepancies": 0,
+     "number": "SF-13",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O2"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O2"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "subtract_cycle_is_empty",
+     "new_discrepancies": 0,
+     "number": "SF-14",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "subtract_depth_error_is_empty",
+     "new_discrepancies": 0,
+     "number": "SF-15",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 54,
+     "detected": true,
+     "expected": [
+      "O2"
+     ],
+     "expected_not_seen": [],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      17.425,
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      "d",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "caveated_arrow_branch_lost",
+     "new_discrepancies": 11,
+     "number": "SF-16",
+     "seed_rate_wilson95": [
+      0.01788,
+      0.4042
+     ],
+     "seeds_detected": 1,
+     "seeds_detected_by_family": {
+      "O1": 1,
+      "O2": 1,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [
+      "O1",
+      "O2"
+     ],
+     "static_precondition_units": null,
+     "unexpected_families": [
+      "O1"
+     ],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": null
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O2"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O2"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "strategy_b_inlines_exclusion_base",
+     "new_discrepancies": 0,
+     "number": "SF-17",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O2"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O2"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "strategy_b_single_pass",
+     "new_discrepancies": 0,
+     "number": "SF-18",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 105,
+     "detected": true,
+     "expected": [
+      "O1",
+      "O2"
+     ],
+     "expected_not_seen": [],
+     "first_detection_s": [
+      "censored",
+      14.04,
+      "censored",
+      "censored",
+      "censored",
+      3.208,
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      27,
+      ">30",
+      ">30",
+      ">30",
+      "d",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "planner_shape_key_omits_type",
+     "new_discrepancies": 32,
+     "number": "SF-19",
+     "seed_rate_wilson95": [
+      0.05668,
+      0.5098
+     ],
+     "seeds_detected": 2,
+     "seeds_detected_by_family": {
+      "O1": 2,
+      "O2": 2,
+      "O3": 0,
+      "O4": 1,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [
+      "O1",
+      "O2",
+      "O4"
+     ],
+     "static_precondition_units": null,
+     "unexpected_families": [
+      "O4"
+     ],
+     "units_with_changed_answer": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": null
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "batch_drops_item_context",
+     "new_discrepancies": 0,
+     "number": "SF-20",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O2",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "batch_dedupe_list_collision",
+     "new_discrepancies": 0,
+     "number": "SF-21",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 30,
+     "detected": true,
+     "expected": [
+      "O1",
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      4.68,
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      "d",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "batch_dedupe_misaligned_fanout",
+     "new_discrepancies": 2,
+     "number": "SF-22",
+     "seed_rate_wilson95": [
+      0.01788,
+      0.4042
+     ],
+     "seeds_detected": 1,
+     "seeds_detected_by_family": {
+      "O1": 1,
+      "O2": 1,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [
+      "O1",
+      "O2"
+     ],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": null
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O3",
+      "O4"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O3",
+      "O4"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "list_objects_first_entrypoint_only",
+     "new_discrepancies": 0,
+     "number": "SF-23",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 1560,
+     "detected": true,
+     "expected": [
+      "O1",
+      "O3"
+     ],
+     "expected_not_seen": [],
+     "first_detection_s": [
+      "censored",
+      1.447,
+      "censored",
+      "censored",
+      12.437,
+      3.343,
+      3.533,
+      "censored",
+      10.449,
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      1,
+      ">30",
+      ">30",
+      21,
+      4,
+      8,
+      ">30",
+      23,
+      ">30"
+     ],
+     "id": "list_objects_intersection_unverified",
+     "new_discrepancies": 220,
+     "number": "SF-24",
+     "seed_rate_wilson95": [
+      0.2366,
+      0.7634
+     ],
+     "seeds_detected": 5,
+     "seeds_detected_by_family": {
+      "O1": 5,
+      "O2": 0,
+      "O3": 5,
+      "O4": 1,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [
+      "O1",
+      "O3",
+      "O4"
+     ],
+     "static_precondition_units": null,
+     "unexpected_families": [
+      "O4"
+     ],
+     "units_with_changed_answer": [
+      0,
+      3,
+      0,
+      0,
+      1,
+      2,
+      11,
+      0,
+      11,
+      0
+     ],
+     "why_undetected": null
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O2",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "list_objects_stream_fail_open",
+     "new_discrepancies": 0,
+     "number": "SF-25",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 8028,
+     "detected": true,
+     "expected": [
+      "O1",
+      "O2",
+      "O3"
+     ],
+     "expected_not_seen": [],
+     "first_detection_s": [
+      1.606,
+      1.793,
+      2.448,
+      0.744,
+      2.972,
+      0.622,
+      2.741,
+      2.003,
+      2.266,
+      0.841
+     ],
+     "first_detection_units": [
+      10,
+      2,
+      6,
+      1,
+      5,
+      1,
+      5,
+      3,
+      4,
+      1
+     ],
+     "id": "list_objects_page_boundary_drop",
+     "new_discrepancies": 5466,
+     "number": "SF-26",
+     "seed_rate_wilson95": [
+      0.7225,
+      1.0
+     ],
+     "seeds_detected": 10,
+     "seeds_detected_by_family": {
+      "O1": 10,
+      "O2": 10,
+      "O3": 10,
+      "O4": 8,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [
+      "O1",
+      "O2",
+      "O3",
+      "O4"
+     ],
+     "static_precondition_units": null,
+     "unexpected_families": [
+      "O4"
+     ],
+     "units_with_changed_answer": [
+      9,
+      41,
+      37,
+      48,
+      51,
+      68,
+      43,
+      75,
+      25,
+      97
+     ],
+     "why_undetected": null
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O1",
+      "O3"
+     ],
+     "expected_not_seen": [
+      "O1",
+      "O3"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "list_subjects_wildcard_exclusion_lost",
+     "new_discrepancies": 0,
+     "number": "SF-27",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "answer never changed"
+    },
+    {
+     "changed_slots": 2769,
+     "detected": true,
+     "expected": [
+      "O1",
+      "O3"
+     ],
+     "expected_not_seen": [],
+     "first_detection_s": [
+      8.407,
+      12.277,
+      3.79,
+      11.435,
+      2.797,
+      "censored",
+      16.912,
+      2.641,
+      6.34,
+      5.609
+     ],
+     "first_detection_units": [
+      11,
+      24,
+      21,
+      "d",
+      6,
+      ">30",
+      "d",
+      21,
+      16,
+      12
+     ],
+     "id": "list_subjects_visited_key_omits_object",
+     "new_discrepancies": 587,
+     "number": "SF-28",
+     "seed_rate_wilson95": [
+      0.5958,
+      0.9821
+     ],
+     "seeds_detected": 9,
+     "seeds_detected_by_family": {
+      "O1": 9,
+      "O2": 0,
+      "O3": 7,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [
+      "O1",
+      "O3"
+     ],
+     "static_precondition_units": null,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      1,
+      1,
+      4,
+      1,
+      9,
+      0,
+      2,
+      21,
+      5,
+      5
+     ],
+     "why_undetected": null
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O5"
+     ],
+     "expected_not_seen": [
+      "O5"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "revision_token_ignored",
+     "new_discrepancies": 0,
+     "number": "SF-29",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": 0,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "no unit reached it (static precondition never met)"
+    },
+    {
+     "changed_slots": 0,
+     "detected": false,
+     "expected": [
+      "O5"
+     ],
+     "expected_not_seen": [
+      "O5"
+     ],
+     "first_detection_s": [
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored",
+      "censored"
+     ],
+     "first_detection_units": [
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30",
+      ">30"
+     ],
+     "id": "exact_snapshot_reads_head",
+     "new_discrepancies": 0,
+     "number": "SF-30",
+     "seed_rate_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "seeds_detected": 0,
+     "seeds_detected_by_family": {
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "O4": 0,
+      "O5": 0,
+      "O6": 0
+     },
+     "seeds_missing": 0,
+     "seeds_run": 10,
+     "seen": [],
+     "static_precondition_units": 0,
+     "unexpected_families": [],
+     "units_with_changed_answer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "why_undetected": "no unit reached it (static precondition never met)"
+    }
+   ],
+   "faults_detected": 6,
+   "faults_total": 30,
+   "threshold_24_of_30": false,
+   "wall_s_total": 5082.5
+  }
+ },
+ "campaign_commit": [
+  "01d5307bda9b6e2b3d3fdb484608dde10baca9a8"
+ ],
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "settings": {
+  "k": 3,
+  "rss_mib": 1024,
+  "seeds": "1-10",
+  "units_per_seed": 30,
+  "wall_ms": 30000,
+  "workers": 8
+ }
+}
