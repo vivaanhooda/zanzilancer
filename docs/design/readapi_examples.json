@@ -1,0 +1,3726 @@
+{
+ "/meta": {
+  "data": {
+   "api_version": "zl-readapi/3",
+   "stores": [
+    {
+     "path": "demo-data/cve-2026-33729/openfga-v1.13.0.sqlite",
+     "bundle": "cve-2026-33729",
+     "fixture": false,
+     "source": "replay",
+     "campaign_ids": [
+      "c_4399d881d1fb0080"
+     ]
+    },
+    {
+     "path": "demo-data/cve-2026-33729/openfga-v1.13.1.sqlite",
+     "bundle": "cve-2026-33729",
+     "fixture": false,
+     "source": "replay",
+     "campaign_ids": [
+      "c_371eaf18656a24c0"
+     ]
+    },
+    "... 7 more"
+   ],
+   "bundles": [
+    "cve-2026-33729",
+    "divergences",
+    "... 1 more"
+   ],
+   "replay_speed": 20,
+   "extensions": [
+    "/x/validation",
+    "/x/facts",
+    "... 8 more"
+   ]
+  },
+  "meta": {
+   "api_version": "zl-readapi/3",
+   "source": "replay",
+   "campaign_ids": [],
+   "store_sha256": "48033a9f87310cb2cdcb0093c8a9be395c4186dcab61aad960c25c781cc7a344",
+   "query_id": "meta.v1",
+   "generated_at": "2026-12-16T08:59:24.03094Z",
+   "stores": [
+    {
+     "path": "demo-data/cve-2026-33729/openfga-v1.13.0.sqlite",
+     "sha256": "37def49b66dafc864588b5dfcf1e72e2fd1d2071138e6e4b93fcd2a078ae9ef7"
+    },
+    {
+     "path": "demo-data/cve-2026-33729/openfga-v1.13.1.sqlite",
+     "sha256": "38732714fad78a7fa41162534bd6c057eaa182b23c4f89554d842f5d6de711b0"
+    },
+    "... 7 more"
+   ]
+  }
+ },
+ "/campaigns": {
+  "data": {
+   "items": [
+    {
+     "campaign_id": "c_4399d881d1fb0080",
+     "run_mode": "dev",
+     "bundle": "cve-2026-33729",
+     "started_at": "2026-12-16T08:44:56Z",
+     "ended_at": "2026-12-16T08:45:02.088991Z",
+     "status": "completed",
+     "tool_commit": "f15bc75c5f6cc70ba83b8bde0718265d51b02ef0",
+     "engines": [
+      "openfga@v1.13.0 (container)"
+     ],
+     "seeded_fault_set": [],
+     "bench_subject": "CVE-2026-33729",
+     "outside_profile_range": [
+      "openfga@v1.13.0|image@sha256:7137d9d76507e0734541d96117a12de147cfb6c6f5180266aca90df004bb468c|container|arm64|memory"
+     ],
+     "units": 5,
+     "observations": 282,
+     "discrepancies": 18
+    },
+    {
+     "campaign_id": "c_371eaf18656a24c0",
+     "run_mode": "dev",
+     "bundle": "cve-2026-33729",
+     "started_at": "2026-12-16T08:45:02Z",
+     "ended_at": "2026-12-16T08:45:08.023231Z",
+     "status": "completed",
+     "tool_commit": "f15bc75c5f6cc70ba83b8bde0718265d51b02ef0",
+     "engines": [
+      "openfga@v1.13.1 (container)"
+     ],
+     "seeded_fault_set": [],
+     "bench_subject": "CVE-2026-33729",
+     "outside_profile_range": [
+      "openfga@v1.13.1|image@sha256:3378b2e87dbef5771130bc774e75e9df8316e627fd71cd6381959e6b76e27182|container|arm64|memory"
+     ],
+     "units": 5,
+     "observations": 282,
+     "discrepancies": 0
+    },
+    "... 7 more"
+   ]
+  },
+  "meta": {
+   "api_version": "zl-readapi/3",
+   "source": "replay",
+   "replay_of": "c_371eaf18656a24c0 recorded 2026-12-16T08:45:08.023231Z; c_4399d881d1fb0080 recorded 2026-12-16T08:45:02.088991Z; c_5951cdbf831e247c recorded 2026-12-16T08:4...",
+   "campaign_ids": [
+    "c_371eaf18656a24c0",
+    "c_4399d881d1fb0080",
+    "... 7 more"
+   ],
+   "store_sha256": "48033a9f87310cb2cdcb0093c8a9be395c4186dcab61aad960c25c781cc7a344",
+   "query_id": "campaigns.v1",
+   "hidden_count": 0,
+   "generated_at": "2026-12-16T08:59:28.694453Z",
+   "stores": [
+    {
+     "path": "demo-data/cve-2026-33729/openfga-v1.13.0.sqlite",
+     "sha256": "37def49b66dafc864588b5dfcf1e72e2fd1d2071138e6e4b93fcd2a078ae9ef7"
+    },
+    {
+     "path": "demo-data/cve-2026-33729/openfga-v1.13.1.sqlite",
+     "sha256": "38732714fad78a7fa41162534bd6c057eaa182b23c4f89554d842f5d6de711b0"
+    },
+    "... 7 more"
+   ]
+  }
+ },
+ "/campaigns/c_ede33d807176ab9c": {
+  "data": {
+   "campaign": {
+    "campaign_id": "c_ede33d807176ab9c",
+    "run_mode": "validation",
+    "label": "SF-01 cache_key_omits_context",
+    "bundle": "seeded",
+    "started_at": "2026-12-02T05:21:09Z",
+    "ended_at": "2026-12-16T08:41:27.135269Z",
+    "status": "completed",
+    "tool_commit": "01d5307bda9b6e2b3d3fdb484608dde10baca9a8",
+    "engines": [
+     "toy@seeded-01d5307bda9b6e2b3d3fdb484608dde10baca9a8 (inproc)"
+    ],
+    "seeded_fault_set": [
+     "cache_key_omits_context"
+    ],
+    "outside_profile_range": [],
+    "units": 382,
+    "observations": 224679,
+    "discrepancies": 1672
+   },
+   "configs": [
+    {
+     "config_id": "k_0f873c02d7663bf5",
+     "engine": "toy",
+     "axes": {
+      "batch.dedupe": true,
+      "cache.enabled": false,
+      "fault.cache_key_omits_context": true,
+      "list.page_size": 2,
+      "list.streaming": false,
+      "planner.strategy": "auto",
+      "resolve_limit": 25
+     }
+    },
+    {
+     "config_id": "k_23d4e69e375f0540",
+     "engine": "toy",
+     "axes": {
+      "batch.dedupe": false,
+      "cache.enabled": true,
+      "fault.cache_key_omits_context": true,
+      "list.page_size": 2,
+      "list.streaming": true,
+      "planner.strategy": "B",
+      "resolve_limit": 100
+     }
+    },
+    "... 11 more"
+   ],
+   "counts": {
+    "by_answer": {
+     "ALLOW": 52533,
+     "COND": 1599,
+     "DENY": 126984,
+     "enumeration/tree": 43563
+    },
+    "by_api": {
+     "batch_check_item": 60450,
+     "check": 120666,
+     "expand": 11778,
+     "list_objects": 16185,
+     "list_subjects": 15600
+    },
+    "configs": 13,
+    "discrepancies_by_family": {
+     "O2": 1664,
+     "O3": 8
+    },
+    "engine_builds": 1,
+    "issued": 181779
+   },
+   "manifest": {
+    "analysis_plan_commit": null,
+    "budget": {
+     "units": 30
+    },
+    "campaign_id": "c_ede33d807176ab9c",
+    "clean_room_sha": "44deac88d2ccf77bd6afe9b902e28ebb224b2b1f29e2abbfa416707e8c9888f4",
+    "clock_mode": "injected",
+    "config_matrix": [
+     {
+      "batch.dedupe": true,
+      "cache.enabled": false,
+      "fault.cache_key_omits_context": true,
+      "list.page_size": 100,
+      "list.streaming": false,
+      "planner.strategy": "auto",
+      "resolve_limit": 25
+     },
+     {
+      "batch.dedupe": false,
+      "cache.enabled": false,
+      "fault.cache_key_omits_context": true,
+      "list.page_size": 100,
+      "list.streaming": false,
+      "planner.strategy": "auto",
+      "resolve_limit": 25
+     },
+     "... 11 more"
+    ],
+    "config_matrix_sha": "a68423f2f0d6f5d40843232c65f04a5d1bc6be2fb469da780f37979f233a76b2",
+    "corpus_inputs": [
+     {
+      "derived_from_bug": false,
+      "path": "bin/g05/corpus/s1/full.jsonl",
+      "sha256": "57f430bac2f76820ced39982fcde446168d5d544ef879ad02047a36daac93fba"
+     }
+    ],
+    "engines": [
+     {
+      "arch": "arm64",
+      "backend": "memory",
+      "mode": "inproc",
+      "name": "toy",
+      "source": "go:github.com/zanzilancer/zanzilancer@01d5307bda9b6e2b3d3fdb484608dde10baca9a8",
+      "version": "seeded-01d5307bda9b6e2b3d3fdb484608dde10baca9a8"
+     }
+    ],
+    "generator_policy": {
+     "executor": {
+      "rss_mib": 1024,
+      "wall_ms": 30000
+     }
+    },
+    "host": {
+     "arch": "arm64",
+     "cpus": 10,
+     "label": "g05",
+     "mem_gb": 16,
+     "os": "darwin"
+    },
+    "k_repeats": 3,
+    "manifest_version": "zl-manifest/3",
+    "oracle_set": [
+     "O1",
+     "O2",
+     "... 4 more"
+    ],
+    "...": "7 more keys"
+   },
+   "summary": {
+    "axis_omissions": [],
+    "co_located_units_already_run": 0,
+    "measurements": [
+     {
+      "count": 88335,
+      "family": "O1",
+      "kind": "comparisons"
+     },
+     {
+      "count": 13377,
+      "family": "O1",
+      "kind": "skipped_condition"
+     },
+     "... 17 more"
+    ],
+    "plan": {
+     "base_issued": 12441,
+     "base_observations": 15366,
+     "base_units": 30,
+     "derived_units": 352,
+     "issued": 181779,
+     "observations": 224679,
+     "workers": 4576
+    },
+    "refused": {
+     "issued": 0,
+     "observations": 0,
+     "unit_configs": 0
+    },
+    "units_already_run": 0,
+    "unsupported_unit_engine_pairs": 0
+   },
+   "withheld": []
+  },
+  "meta": {
+   "api_version": "zl-readapi/3",
+   "source": "replay",
+   "replay_of": "c_ede33d807176ab9c recorded 2026-12-16T08:41:27.135269Z",
+   "campaign_ids": [
+    "c_ede33d807176ab9c"
+   ],
+   "store_sha256": "453fda5fe9343ae5c12ba4181b6effd092ec28707573d84904e04399b595a8a8",
+   "query_id": "campaigns.v1",
+   "hidden_count": 0,
+   "generated_at": "2026-12-16T08:59:32.168314Z"
+  }
+ },
+ "/campaigns/c_ede33d807176ab9c/timeseries?metric=decisions&bucket_ms=5000": {
+  "data": {
+   "basis": "derived",
+   "bucket_ms": 5000,
+   "metric": "decisions",
+   "points": [
+    [
+     5000,
+     66261
+    ],
+    [
+     10000,
+     87594
+    ],
+    "... 5 more"
+   ],
+   "t0": "2026-12-16T08:40:51.52573Z"
+  },
+  "meta": {
+   "api_version": "zl-readapi/3",
+   "source": "replay",
+   "replay_of": "c_ede33d807176ab9c recorded 2026-12-16T08:41:27.135269Z",
+   "campaign_ids": [
+    "c_ede33d807176ab9c"
+   ],
+   "store_sha256": "453fda5fe9343ae5c12ba4181b6effd092ec28707573d84904e04399b595a8a8",
+   "query_id": "ts.decisions.v1",
+   "generated_at": "2026-12-16T08:59:32.343702Z"
+  }
+ },
+ "/campaigns/c_ede33d807176ab9c/discrepancies?limit=2": {
+  "data": {
+   "items": [
+    {
+     "disc_id": "d_0005b1b99134774b",
+     "campaign_id": "c_ede33d807176ab9c",
+     "unit_id": "u_686e8e15c4449a10",
+     "family": "O2",
+     "invariant_id": "O2.config_equal",
+     "direction": "false_deny",
+     "resolved_by": "majority",
+     "fault_class": "F2",
+     "signature_sha": "37577b7d18af6db4dbd98abe656024e59b292d961bc7885a5cb81edb0c6a713c",
+     "reference_verdict": null,
+     "created_at": "2026-12-16T08:41:11.044166Z",
+     "state": "known",
+     "locus": "cache"
+    },
+    {
+     "disc_id": "d_00095a0d078000f4",
+     "campaign_id": "c_ede33d807176ab9c",
+     "unit_id": "u_61c8de94fa361838",
+     "family": "O2",
+     "invariant_id": "O2.config_equal",
+     "direction": "false_allow",
+     "resolved_by": "majority",
+     "fault_class": "F1",
+     "signature_sha": "050518c84ca28716fefdf0572e57a4566f91a2e78c3a6ceef0cb8fa2fd766316",
+     "reference_verdict": null,
+     "created_at": "2026-12-16T08:41:11.040567Z",
+     "state": "known",
+     "locus": "cache"
+    }
+   ],
+   "next_cursor": "d_00095a0d078000f4",
+   "total": 1672
+  },
+  "meta": {
+   "api_version": "zl-readapi/3",
+   "source": "replay",
+   "replay_of": "c_ede33d807176ab9c recorded 2026-12-16T08:41:27.135269Z",
+   "campaign_ids": [
+    "c_ede33d807176ab9c"
+   ],
+   "store_sha256": "453fda5fe9343ae5c12ba4181b6effd092ec28707573d84904e04399b595a8a8",
+   "query_id": "discrepancies.v1",
+   "hidden_count": 0,
+   "generated_at": "2026-12-16T08:59:34.161611Z"
+  }
+ },
+ "/discrepancies/d_0005b1b99134774b": {
+  "data": {
+   "configs": [
+    {
+     "config_id": "k_7e0b363fcbae80c1",
+     "engine": "toy",
+     "axes": {
+      "batch.dedupe": true,
+      "cache.enabled": false,
+      "fault.cache_key_omits_context": true,
+      "list.page_size": 100,
+      "list.streaming": true,
+      "planner.strategy": "auto",
+      "resolve_limit": 25
+     }
+    },
+    {
+     "config_id": "k_ec647a9268c80a54",
+     "engine": "toy",
+     "axes": {
+      "batch.dedupe": false,
+      "cache.enabled": true,
+      "fault.cache_key_omits_context": true,
+      "list.page_size": 1,
+      "list.streaming": true,
+      "planner.strategy": "A",
+      "resolve_limit": 100
+     }
+    }
+   ],
+   "discrepancy": {
+    "disc_id": "d_0005b1b99134774b",
+    "campaign_id": "c_ede33d807176ab9c",
+    "unit_id": "u_686e8e15c4449a10",
+    "family": "O2",
+    "invariant_id": "O2.config_equal",
+    "observation_ids": [
+     "o_6110673d239a30a9",
+     "o_f1a90ab159cb16f5"
+    ],
+    "direction": "false_deny",
+    "resolved_by": "majority",
+    "fault_class": "F2",
+    "signature": {
+     "family": "O2",
+     "invariant": "O2.config_equal",
+     "canon_shape_sha": "e823c1ccbe230923496addb8f9ee3c4f57c668f7b8e0dfebd2a732d2ad56f9b2",
+     "rule_path": "this",
+     "config_axis_pair": "batch.dedupe=false|true,cache.enabled=false|true,list.page_size=1|100,planner.strategy=\"A\"|\"auto\",resolve_limit=100|25",
+     "api": "batch_check_item",
+     "direction": "false_deny"
+    },
+    "signature_sha": "37577b7d18af6db4dbd98abe656024e59b292d961bc7885a5cb81edb0c6a713c",
+    "minimized_unit_id": null,
+    "run_mode": "validation",
+    "created_at": "2026-12-16T08:41:11.044166Z"
+   },
+   "minimization_trace": [],
+   "minimized": false,
+   "minimized_unit": {
+    "unit_version": "zl-unit/3",
+    "unit_id": "u_686e8e15c4449a10",
+    "seed": 3153749540314240,
+    "module": {
+     "ir_version": "zl-ir/3",
+     "types": [
+      {
+       "name": "user",
+       "relations": []
+      },
+      {
+       "name": "robot",
+       "relations": []
+      },
+      "... 5 more"
+     ],
+     "conditions": [
+      {
+       "name": "flag_set",
+       "params": [
+        {
+         "name": "flag",
+         "type": "bool"
+        }
+       ],
+       "body": {
+        "param": "flag"
+       }
+      },
+      {
+       "name": "key_match",
+       "params": [
+        {
+         "name": "left",
+         "type": "string"
+        },
+        {
+         "name": "right",
+         "type": "string"
+        },
+        "... 1 more"
+       ],
+       "body": {
+        "op": "&&",
+        "args": [
+         {
+          "op": "==",
+          "args": [
+           {
+            "param": "left"
+           },
+           {
+            "param": "wanted"
+           }
+          ]
+         },
+         {
+          "op": "!=",
+          "args": [
+           {
+            "param": "right"
+           },
+           {
+            "lit": ""
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "tuples": [
+     {
+      "object": {
+       "type": "document",
+       "id": "document1"
+      },
+      "relation": "viewer",
+      "subject": {
+       "type": "group",
+       "id": "group1",
+       "relation": "member"
+      },
+      "origin": "witness"
+     },
+     {
+      "object": {
+       "type": "squad",
+       "id": "squad1"
+      },
+      "relation": "member",
+      "subject": {
+       "type": "robot",
+       "id": "robot_q"
+      },
+      "origin": "witness"
+     },
+     "... 2 more"
+    ],
+    "opseq": [],
+    "queries": [
+     {
+      "kind": "check",
+      "subject": {
+       "type": "robot",
+       "id": "robot_q"
+      },
+      "relation": "viewer",
+      "object": {
+       "type": "document",
+       "id": "document1"
+      }
+     },
+     {
+      "kind": "check",
+      "subject": {
+       "type": "robot",
+       "id": "robot_other"
+      },
+      "relation": "viewer",
+      "object": {
+       "type": "document",
+       "id": "document1"
+      }
+     },
+     "... 10 more"
+    ],
+    "admitted_stratified": true,
+    "provenance": {
+     "generator": "witness",
+     "generator_rules": [
+      "rows:t3_covering",
+      "knob:deep_only_subject",
+      "... 6 more"
+     ],
+     "shape_vector": {
+      "operators": {
+       "arrow": 14,
+       "exclude": 4,
+       "this": 19,
+       "union": 7
+      },
+      "max_depth": 5,
+      "arrow_over_exclude": true,
+      "arrow_over_intersect": false,
+      "recursion": "hierarchy_cycle_3",
+      "wildcard": "none",
+      "condition": "multi_caveated_branches",
+      "fanout": "f1",
+      "query_class": [
+       "batch",
+       "point"
+      ]
+     },
+     "near_miss_of": "u_235468b190e2b7e7",
+     "near_miss_kind": "structural",
+     "derived_from_bug": false
+    },
+    "ir_tier": "portable"
+   },
+   "observations": [
+    {
+     "obs_id": "o_6110673d239a30a9",
+     "unit_id": "u_686e8e15c4449a10",
+     "engine_build_id": "toy@seeded-01d5307bda9b6e2b3d3fdb484608dde10baca9a8|go:github.com/zanzilancer/zanzilancer@01d5307bda9b6e2b3d3fdb484608dde10baca9a8|inproc|arm64|memory",
+     "config_id": "k_7e0b363fcbae80c1",
+     "query_source": "final",
+     "query_index": 11,
+     "batch_item_index": 0,
+     "repeat_index": 1,
+     "op_cursor": 0,
+     "api": "batch_check_item",
+     "verdict": "ALLOW",
+     "error_class": null,
+     "decision": {
+      "api": "batch_check_item",
+      "verdict": "ALLOW",
+      "raw_sha256": "a937814af1f2cda2ecf8fe1079b3143a63f36c04520c2ffbe514ae7461029ac5"
+     },
+     "latency_us": 34
+    },
+    {
+     "obs_id": "o_f1a90ab159cb16f5",
+     "unit_id": "u_686e8e15c4449a10",
+     "engine_build_id": "toy@seeded-01d5307bda9b6e2b3d3fdb484608dde10baca9a8|go:github.com/zanzilancer/zanzilancer@01d5307bda9b6e2b3d3fdb484608dde10baca9a8|inproc|arm64|memory",
+     "config_id": "k_ec647a9268c80a54",
+     "query_source": "final",
+     "query_index": 11,
+     "batch_item_index": 0,
+     "repeat_index": 1,
+     "op_cursor": 0,
+     "api": "batch_check_item",
+     "verdict": "DENY",
+     "error_class": null,
+     "decision": {
+      "api": "batch_check_item",
+      "verdict": "DENY",
+      "raw_sha256": "6ada3a0b8cca7998c69f30370db3276e8d521f859636c98cc93d6932d572fd9a"
+     },
+     "latency_us": 26
+    }
+   ],
+   "original_size": {
+    "ops": 0,
+    "relations": 20,
+    "tuples": 4
+   },
+   "reference_answer": "COND",
+   "summary": {
+    "disc_id": "d_0005b1b99134774b",
+    "campaign_id": "c_ede33d807176ab9c",
+    "unit_id": "u_686e8e15c4449a10",
+    "family": "O2",
+    "invariant_id": "O2.config_equal",
+    "direction": "false_deny",
+    "resolved_by": "majority",
+    "fault_class": "F2",
+    "signature_sha": "37577b7d18af6db4dbd98abe656024e59b292d961bc7885a5cb81edb0c6a713c",
+    "reference_verdict": null,
+    "created_at": "2026-12-16T08:41:11.044166Z",
+    "state": "known",
+    "locus": "cache"
+   },
+   "triage": [
+    {
+     "at": "2026-12-16T08:55:09Z",
+     "author": "vivaan",
+     "event_id": 1,
+     "fp_cause": null,
+     "locus": "cache",
+     "note": "SF-01: seeded fault in the toy engine (validation run 1, full seed 1); demo bundle",
+     "state": "known"
+    }
+   ],
+   "witness_graph": {
+    "root": "rel:document:document_ctx2#gated@user:user_ctx",
+    "nodes": [
+     {
+      "id": "rel:document:document_ctx2#gated@user:user_ctx",
+      "kind": "expr",
+      "label": "document:document_ctx2#gated",
+      "verdict": "COND",
+      "expr_op": "relation",
+      "object": "document:document_ctx2",
+      "subject": "user:user_ctx"
+     },
+     {
+      "id": "rel:document:document_ctx2#gated@user:user_ctx/e",
+      "kind": "expr",
+      "label": "this gated",
+      "verdict": "COND",
+      "expr_op": "this",
+      "object": "document:document_ctx2",
+      "subject": "user:user_ctx"
+     },
+     "... 1 more"
+    ],
+    "edges": [
+     {
+      "from": "rel:document:document_ctx2#gated@user:user_ctx",
+      "to": "rel:document:document_ctx2#gated@user:user_ctx/e",
+      "label": "body"
+     },
+     {
+      "from": "rel:document:document_ctx2#gated@user:user_ctx/e",
+      "to": "tuple:document:document_ctx2#gated@user:user_ctx\u0000key_match",
+      "label": "tuple"
+     }
+    ]
+   },
+   "witness_note": ""
+  },
+  "meta": {
+   "api_version": "zl-readapi/3",
+   "source": "replay",
+   "replay_of": "c_ede33d807176ab9c recorded 2026-12-16T08:41:27.135269Z",
+   "campaign_ids": [
+    "c_ede33d807176ab9c"
+   ],
+   "store_sha256": "453fda5fe9343ae5c12ba4181b6effd092ec28707573d84904e04399b595a8a8",
+   "query_id": "discrepancy.v1",
+   "generated_at": "2026-12-16T08:59:34.163666Z"
+  }
+ },
+ "/oracle-power": {
+  "data": {
+   "basis": "detected = campaigns of the column with at least one public discrepancy of the family; total = campaigns of the column",
+   "cells": [
+    {
+     "col": "batch_drops_item_context",
+     "detected": 0,
+     "row": "O1",
+     "total": 1
+    },
+    {
+     "col": "cache_key_omits_context",
+     "detected": 0,
+     "row": "O1",
+     "total": 1
+    },
+    "... 52 more"
+   ],
+   "cols": [
+    "batch_drops_item_context",
+    "cache_key_omits_context",
+    "... 7 more"
+   ],
+   "rows": [
+    "O1",
+    "O2",
+    "... 4 more"
+   ]
+  },
+  "meta": {
+   "api_version": "zl-readapi/3",
+   "source": "replay",
+   "replay_of": "c_371eaf18656a24c0 recorded 2026-12-16T08:45:08.023231Z; c_4399d881d1fb0080 recorded 2026-12-16T08:45:02.088991Z; c_5951cdbf831e247c recorded 2026-12-16T08:4...",
+   "campaign_ids": [
+    "c_371eaf18656a24c0",
+    "c_4399d881d1fb0080",
+    "... 7 more"
+   ],
+   "store_sha256": "48033a9f87310cb2cdcb0093c8a9be395c4186dcab61aad960c25c781cc7a344",
+   "query_id": "oracle_power.v1",
+   "hidden_count": 0,
+   "generated_at": "2026-12-16T08:59:40.92401Z",
+   "stores": [
+    {
+     "path": "demo-data/cve-2026-33729/openfga-v1.13.0.sqlite",
+     "sha256": "37def49b66dafc864588b5dfcf1e72e2fd1d2071138e6e4b93fcd2a078ae9ef7"
+    },
+    {
+     "path": "demo-data/cve-2026-33729/openfga-v1.13.1.sqlite",
+     "sha256": "38732714fad78a7fa41162534bd6c057eaa182b23c4f89554d842f5d6de711b0"
+    },
+    "... 7 more"
+   ]
+  }
+ },
+ "/bench/subjects": {
+  "data": {
+   "items": [
+    {
+     "advisory_url": "https://github.com/openfga/openfga/security/advisories/GHSA-h6c8-cww8-35hf",
+     "affected": "< 1.13.1 (reproduced on v1.13.0)",
+     "aliases": "GHSA-h6c8-cww8-35hf",
+     "engine": "openfga",
+     "fault_class": "",
+     "fixed": "1.13.1",
+     "locus": "cache key: check query cache; BatchCheck within-request dedup uses the same key",
+     "oracle_labels": [
+      "O2",
+      "O3"
+     ],
+     "replays": 2,
+     "source": "bench/authzbugbench/stage0/cve-2026-33729/README.md",
+     "subject_id": "CVE-2026-33729",
+     "verification": "V"
+    }
+   ]
+  },
+  "meta": {
+   "api_version": "zl-readapi/3",
+   "source": "replay",
+   "replay_of": "c_371eaf18656a24c0 recorded 2026-12-16T08:45:08.023231Z; c_4399d881d1fb0080 recorded 2026-12-16T08:45:02.088991Z",
+   "campaign_ids": [
+    "c_371eaf18656a24c0",
+    "c_4399d881d1fb0080"
+   ],
+   "store_sha256": "48033a9f87310cb2cdcb0093c8a9be395c4186dcab61aad960c25c781cc7a344",
+   "query_id": "bench.subjects.v1",
+   "generated_at": "2026-12-16T08:59:40.925334Z",
+   "stores": [
+    {
+     "path": "demo-data/cve-2026-33729/openfga-v1.13.0.sqlite",
+     "sha256": "37def49b66dafc864588b5dfcf1e72e2fd1d2071138e6e4b93fcd2a078ae9ef7"
+    },
+    {
+     "path": "demo-data/cve-2026-33729/openfga-v1.13.1.sqlite",
+     "sha256": "38732714fad78a7fa41162534bd6c057eaa182b23c4f89554d842f5d6de711b0"
+    },
+    "... 7 more"
+   ]
+  }
+ },
+ "/bench/subjects/CVE-2026-33729/replays": {
+  "data": {
+   "expected_note": "expected answers are hand-derived in bench/authzbugbench/stage0/cve-2026-33729/README.md §3 (truth per context) and §4 (truth column); the reference semantic...",
+   "order": "issue order of runner/worker/protocol.go Slots: opseq queries in place, then final queries; each query k times in a row; batch items in order. Each engine co...",
+   "replays": [
+    {
+     "campaign": {
+      "campaign_id": "c_4399d881d1fb0080",
+      "run_mode": "dev",
+      "bundle": "cve-2026-33729",
+      "started_at": "2026-12-16T08:44:56Z",
+      "ended_at": "2026-12-16T08:45:02.088991Z",
+      "status": "completed",
+      "tool_commit": "f15bc75c5f6cc70ba83b8bde0718265d51b02ef0",
+      "engines": [
+       "openfga@v1.13.0 (container)"
+      ],
+      "seeded_fault_set": [],
+      "bench_subject": "CVE-2026-33729",
+      "outside_profile_range": [
+       "openfga@v1.13.0|image@sha256:7137d9d76507e0734541d96117a12de147cfb6c6f5180266aca90df004bb468c|container|arm64|memory"
+      ],
+      "units": 5,
+      "observations": 282,
+      "discrepancies": 18
+     },
+     "configs": [
+      {
+       "config_id": "k_2ac005ec77afe3a6",
+       "engine": "openfga",
+       "axes": {
+        "check_query_cache.enabled": false
+       }
+      },
+      {
+       "config_id": "k_685df3087e52d08f",
+       "engine": "openfga",
+       "axes": {
+        "check_query_cache.enabled": true
+       }
+      }
+     ],
+     "discrepancies": [
+      {
+       "observation_ids": [
+        "o_85255a7b4a650e78",
+        "o_0b3a2084704f2859"
+       ],
+       "summary": {
+        "disc_id": "d_00506af630f87294",
+        "campaign_id": "c_4399d881d1fb0080",
+        "unit_id": "u_794fd20339809301",
+        "family": "O3",
+        "invariant_id": "O3.list_subjects_vs_check",
+        "direction": "unresolved",
+        "resolved_by": "none",
+        "fault_class": "F3",
+        "signature_sha": "4ee1b20fddc46609194c6f9159822b0955a67e4d37db4c29305b1737e7c3272d",
+        "reference_verdict": null,
+        "created_at": "2026-12-16T08:45:02.087431Z",
+        "state": "known",
+        "locus": "cache"
+       }
+      },
+      {
+       "observation_ids": [
+        "o_9034c054db8806fa",
+        "o_37d5c1856e700b5b"
+       ],
+       "summary": {
+        "disc_id": "d_1a75b319fcde795d",
+        "campaign_id": "c_4399d881d1fb0080",
+        "unit_id": "u_30e97cc9dfa4ec85",
+        "family": "O2",
+        "invariant_id": "O2.config_equal",
+        "direction": "unresolved",
+        "resolved_by": "none",
+        "fault_class": "F5",
+        "signature_sha": "0e0f8f4d5fe42a01a4d3c0461e0103aeb968cd056f6517fcdc005c6d3a9f7a8c",
+        "reference_verdict": null,
+        "created_at": "2026-12-16T08:45:02.082288Z",
+        "state": "known",
+        "locus": "cache"
+       }
+      },
+      "... 16 more"
+     ],
+     "engine_builds": [
+      {
+       "arch": "arm64",
+       "emulated": false,
+       "engine": "openfga",
+       "engine_build_id": "openfga@v1.13.0|image@sha256:7137d9d76507e0734541d96117a12de147cfb6c6f5180266aca90df004bb468c|container|arm64|memory",
+       "mode": "container",
+       "source": "image@sha256:7137d9d76507e0734541d96117a12de147cfb6c6f5180266aca90df004bb468c",
+       "version": "v1.13.0"
+      }
+     ],
+     "units": [
+      {
+       "role": "subject unit",
+       "steps": [
+        {
+         "seq": 1,
+         "config_id": "k_2ac005ec77afe3a6",
+         "query_source": "opseq",
+         "query_index": 0,
+         "batch_item_index": null,
+         "repeat_index": 1,
+         "op_cursor": 0,
+         "api": "check",
+         "request": {
+          "kind": "check",
+          "subject": {
+           "type": "user",
+           "id": "u1"
+          },
+          "relation": "viewer",
+          "object": {
+           "type": "document",
+           "id": "d1"
+          },
+          "context": {
+           "a": "x",
+           "b": "y"
+          }
+         },
+         "verdict": "ALLOW",
+         "items": null,
+         "error_class": null,
+         "expected": "ALLOW",
+         "wrong": false,
+         "...": "4 more keys"
+        },
+        {
+         "seq": 2,
+         "config_id": "k_2ac005ec77afe3a6",
+         "query_source": "opseq",
+         "query_index": 0,
+         "batch_item_index": null,
+         "repeat_index": 2,
+         "op_cursor": 0,
+         "api": "check",
+         "request": {
+          "kind": "check",
+          "subject": {
+           "type": "user",
+           "id": "u1"
+          },
+          "relation": "viewer",
+          "object": {
+           "type": "document",
+           "id": "d1"
+          },
+          "context": {
+           "a": "x",
+           "b": "y"
+          }
+         },
+         "verdict": "ALLOW",
+         "items": null,
+         "error_class": null,
+         "expected": "ALLOW",
+         "wrong": false,
+         "...": "4 more keys"
+        },
+        "... 40 more"
+       ],
+       "unit": {
+        "unit_version": "zl-unit/3",
+        "unit_id": "u_794fd20339809301",
+        "seed": 33729,
+        "module": {
+         "ir_version": "zl-ir/3",
+         "types": [
+          {
+           "name": "user",
+           "relations": []
+          },
+          {
+           "name": "document",
+           "relations": [
+            {
+             "name": "viewer",
+             "allowed": [
+              {
+               "type": "user",
+               "condition": "ctx_match"
+              }
+             ],
+             "expr": {
+              "op": "this"
+             }
+            }
+           ]
+          }
+         ],
+         "conditions": [
+          {
+           "name": "ctx_match",
+           "params": [
+            {
+             "name": "a",
+             "type": "string"
+            }
+           ],
+           "body": {
+            "op": "==",
+            "args": [
+             {
+              "param": "a"
+             },
+             {
+              "lit": "x"
+             }
+            ]
+           }
+          }
+         ]
+        },
+        "tuples": [
+         {
+          "object": {
+           "type": "document",
+           "id": "d1"
+          },
+          "relation": "viewer",
+          "subject": {
+           "type": "user",
+           "id": "u1"
+          },
+          "origin": "handwritten",
+          "condition": {
+           "name": "ctx_match"
+          }
+         }
+        ],
+        "opseq": [
+         {
+          "op": "query",
+          "query": {
+           "kind": "check",
+           "subject": {
+            "type": "user",
+            "id": "u1"
+           },
+           "relation": "viewer",
+           "object": {
+            "type": "document",
+            "id": "d1"
+           },
+           "context": {
+            "a": "x",
+            "b": "y"
+           }
+          }
+         },
+         {
+          "op": "query",
+          "query": {
+           "kind": "check",
+           "subject": {
+            "type": "user",
+            "id": "u1"
+           },
+           "relation": "viewer",
+           "object": {
+            "type": "document",
+            "id": "d1"
+           },
+           "context": {
+            "a": "x,'b:'y"
+           }
+          }
+         }
+        ],
+        "queries": [
+         {
+          "kind": "check",
+          "subject": {
+           "type": "user",
+           "id": "u1"
+          },
+          "relation": "viewer",
+          "object": {
+           "type": "document",
+           "id": "d1"
+          },
+          "context": {
+           "a": "x,'b:'y"
+          }
+         },
+         {
+          "kind": "list_objects",
+          "subject": {
+           "type": "user",
+           "id": "u1"
+          },
+          "relation": "viewer",
+          "object_type": "document",
+          "context": {
+           "a": "x,'b:'y"
+          }
+         },
+         "... 2 more"
+        ],
+        "admitted_stratified": true,
+        "provenance": {
+         "generator": "handwritten",
+         "generator_rules": [
+          "stage0:cve-2026-33729",
+          "trigger:context-serialisation-collision",
+          "... 3 more"
+         ],
+         "shape_vector": {
+          "operators": {
+           "this": 1
+          },
+          "max_depth": 1,
+          "recursion": "none",
+          "wildcard": "none",
+          "condition": "on_direct",
+          "fanout": "f1",
+          "query_class": [
+           "point",
+           "batch",
+           "... 1 more"
+          ]
+         },
+         "derived_from_bug": true,
+         "witness_target": {
+          "query_index": 0,
+          "verdict": "DENY"
+         }
+        },
+        "ir_tier": "portable"
+       },
+       "unit_id": "u_794fd20339809301"
+      },
+      {
+       "role": "derived: o4:alpha_rename#0",
+       "steps": [
+        {
+         "seq": 1,
+         "config_id": "k_2ac005ec77afe3a6",
+         "query_source": "opseq",
+         "query_index": 0,
+         "batch_item_index": null,
+         "repeat_index": 1,
+         "op_cursor": 0,
+         "api": "check",
+         "request": {
+          "kind": "check",
+          "subject": {
+           "type": "zlruser",
+           "id": "zlru1"
+          },
+          "relation": "zlrviewer",
+          "object": {
+           "type": "zlrdocument",
+           "id": "zlrd1"
+          },
+          "context": {
+           "a": "x",
+           "b": "y"
+          }
+         },
+         "verdict": "ALLOW",
+         "items": null,
+         "error_class": null,
+         "expected": "ALLOW",
+         "wrong": false,
+         "...": "4 more keys"
+        },
+        {
+         "seq": 2,
+         "config_id": "k_2ac005ec77afe3a6",
+         "query_source": "opseq",
+         "query_index": 0,
+         "batch_item_index": null,
+         "repeat_index": 2,
+         "op_cursor": 0,
+         "api": "check",
+         "request": {
+          "kind": "check",
+          "subject": {
+           "type": "zlruser",
+           "id": "zlru1"
+          },
+          "relation": "zlrviewer",
+          "object": {
+           "type": "zlrdocument",
+           "id": "zlrd1"
+          },
+          "context": {
+           "a": "x",
+           "b": "y"
+          }
+         },
+         "verdict": "ALLOW",
+         "items": null,
+         "error_class": null,
+         "expected": "ALLOW",
+         "wrong": false,
+         "...": "4 more keys"
+        },
+        "... 40 more"
+       ],
+       "unit": {
+        "unit_version": "zl-unit/3",
+        "unit_id": "u_161e311a42e66bc2",
+        "seed": 33729,
+        "module": {
+         "ir_version": "zl-ir/3",
+         "types": [
+          {
+           "name": "zlruser",
+           "relations": []
+          },
+          {
+           "name": "zlrdocument",
+           "relations": [
+            {
+             "name": "zlrviewer",
+             "allowed": [
+              {
+               "type": "zlruser",
+               "condition": "ctx_match"
+              }
+             ],
+             "expr": {
+              "op": "this"
+             }
+            }
+           ]
+          }
+         ],
+         "conditions": [
+          {
+           "name": "ctx_match",
+           "params": [
+            {
+             "name": "a",
+             "type": "string"
+            }
+           ],
+           "body": {
+            "op": "==",
+            "args": [
+             {
+              "param": "a"
+             },
+             {
+              "lit": "x"
+             }
+            ]
+           }
+          }
+         ]
+        },
+        "tuples": [
+         {
+          "object": {
+           "type": "zlrdocument",
+           "id": "zlrd1"
+          },
+          "relation": "zlrviewer",
+          "subject": {
+           "type": "zlruser",
+           "id": "zlru1"
+          },
+          "condition": {
+           "name": "ctx_match"
+          },
+          "origin": "handwritten"
+         }
+        ],
+        "opseq": [
+         {
+          "op": "query",
+          "query": {
+           "kind": "check",
+           "subject": {
+            "type": "zlruser",
+            "id": "zlru1"
+           },
+           "relation": "zlrviewer",
+           "object": {
+            "type": "zlrdocument",
+            "id": "zlrd1"
+           },
+           "context": {
+            "a": "x",
+            "b": "y"
+           }
+          }
+         },
+         {
+          "op": "query",
+          "query": {
+           "kind": "check",
+           "subject": {
+            "type": "zlruser",
+            "id": "zlru1"
+           },
+           "relation": "zlrviewer",
+           "object": {
+            "type": "zlrdocument",
+            "id": "zlrd1"
+           },
+           "context": {
+            "a": "x,'b:'y"
+           }
+          }
+         }
+        ],
+        "queries": [
+         {
+          "kind": "check",
+          "subject": {
+           "type": "zlruser",
+           "id": "zlru1"
+          },
+          "relation": "zlrviewer",
+          "object": {
+           "type": "zlrdocument",
+           "id": "zlrd1"
+          },
+          "context": {
+           "a": "x,'b:'y"
+          }
+         },
+         {
+          "kind": "list_objects",
+          "subject": {
+           "type": "zlruser",
+           "id": "zlru1"
+          },
+          "relation": "zlrviewer",
+          "object_type": "zlrdocument",
+          "context": {
+           "a": "x,'b:'y"
+          }
+         },
+         "... 2 more"
+        ],
+        "admitted_stratified": true,
+        "provenance": {
+         "generator": "handwritten",
+         "generator_rules": [
+          "stage0:cve-2026-33729",
+          "trigger:context-serialisation-collision",
+          "... 4 more"
+         ],
+         "shape_vector": {
+          "operators": {
+           "this": 1
+          },
+          "max_depth": 1,
+          "recursion": "none",
+          "wildcard": "none",
+          "condition": "on_direct",
+          "fanout": "f1",
+          "query_class": [
+           "point",
+           "batch",
+           "... 1 more"
+          ]
+         },
+         "derived_from_bug": true
+        },
+        "ir_tier": "portable"
+       },
+       "unit_id": "u_161e311a42e66bc2"
+      },
+      "... 3 more"
+     ]
+    },
+    {
+     "campaign": {
+      "campaign_id": "c_371eaf18656a24c0",
+      "run_mode": "dev",
+      "bundle": "cve-2026-33729",
+      "started_at": "2026-12-16T08:45:02Z",
+      "ended_at": "2026-12-16T08:45:08.023231Z",
+      "status": "completed",
+      "tool_commit": "f15bc75c5f6cc70ba83b8bde0718265d51b02ef0",
+      "engines": [
+       "openfga@v1.13.1 (container)"
+      ],
+      "seeded_fault_set": [],
+      "bench_subject": "CVE-2026-33729",
+      "outside_profile_range": [
+       "openfga@v1.13.1|image@sha256:3378b2e87dbef5771130bc774e75e9df8316e627fd71cd6381959e6b76e27182|container|arm64|memory"
+      ],
+      "units": 5,
+      "observations": 282,
+      "discrepancies": 0
+     },
+     "configs": [
+      {
+       "config_id": "k_2ac005ec77afe3a6",
+       "engine": "openfga",
+       "axes": {
+        "check_query_cache.enabled": false
+       }
+      },
+      {
+       "config_id": "k_685df3087e52d08f",
+       "engine": "openfga",
+       "axes": {
+        "check_query_cache.enabled": true
+       }
+      }
+     ],
+     "discrepancies": [],
+     "engine_builds": [
+      {
+       "arch": "arm64",
+       "emulated": false,
+       "engine": "openfga",
+       "engine_build_id": "openfga@v1.13.1|image@sha256:3378b2e87dbef5771130bc774e75e9df8316e627fd71cd6381959e6b76e27182|container|arm64|memory",
+       "mode": "container",
+       "source": "image@sha256:3378b2e87dbef5771130bc774e75e9df8316e627fd71cd6381959e6b76e27182",
+       "version": "v1.13.1"
+      }
+     ],
+     "units": [
+      {
+       "role": "subject unit",
+       "steps": [
+        {
+         "seq": 1,
+         "config_id": "k_2ac005ec77afe3a6",
+         "query_source": "opseq",
+         "query_index": 0,
+         "batch_item_index": null,
+         "repeat_index": 1,
+         "op_cursor": 0,
+         "api": "check",
+         "request": {
+          "kind": "check",
+          "subject": {
+           "type": "user",
+           "id": "u1"
+          },
+          "relation": "viewer",
+          "object": {
+           "type": "document",
+           "id": "d1"
+          },
+          "context": {
+           "a": "x",
+           "b": "y"
+          }
+         },
+         "verdict": "ALLOW",
+         "items": null,
+         "error_class": null,
+         "expected": "ALLOW",
+         "wrong": false,
+         "...": "4 more keys"
+        },
+        {
+         "seq": 2,
+         "config_id": "k_2ac005ec77afe3a6",
+         "query_source": "opseq",
+         "query_index": 0,
+         "batch_item_index": null,
+         "repeat_index": 2,
+         "op_cursor": 0,
+         "api": "check",
+         "request": {
+          "kind": "check",
+          "subject": {
+           "type": "user",
+           "id": "u1"
+          },
+          "relation": "viewer",
+          "object": {
+           "type": "document",
+           "id": "d1"
+          },
+          "context": {
+           "a": "x",
+           "b": "y"
+          }
+         },
+         "verdict": "ALLOW",
+         "items": null,
+         "error_class": null,
+         "expected": "ALLOW",
+         "wrong": false,
+         "...": "4 more keys"
+        },
+        "... 40 more"
+       ],
+       "unit": {
+        "unit_version": "zl-unit/3",
+        "unit_id": "u_794fd20339809301",
+        "seed": 33729,
+        "module": {
+         "ir_version": "zl-ir/3",
+         "types": [
+          {
+           "name": "user",
+           "relations": []
+          },
+          {
+           "name": "document",
+           "relations": [
+            {
+             "name": "viewer",
+             "allowed": [
+              {
+               "type": "user",
+               "condition": "ctx_match"
+              }
+             ],
+             "expr": {
+              "op": "this"
+             }
+            }
+           ]
+          }
+         ],
+         "conditions": [
+          {
+           "name": "ctx_match",
+           "params": [
+            {
+             "name": "a",
+             "type": "string"
+            }
+           ],
+           "body": {
+            "op": "==",
+            "args": [
+             {
+              "param": "a"
+             },
+             {
+              "lit": "x"
+             }
+            ]
+           }
+          }
+         ]
+        },
+        "tuples": [
+         {
+          "object": {
+           "type": "document",
+           "id": "d1"
+          },
+          "relation": "viewer",
+          "subject": {
+           "type": "user",
+           "id": "u1"
+          },
+          "origin": "handwritten",
+          "condition": {
+           "name": "ctx_match"
+          }
+         }
+        ],
+        "opseq": [
+         {
+          "op": "query",
+          "query": {
+           "kind": "check",
+           "subject": {
+            "type": "user",
+            "id": "u1"
+           },
+           "relation": "viewer",
+           "object": {
+            "type": "document",
+            "id": "d1"
+           },
+           "context": {
+            "a": "x",
+            "b": "y"
+           }
+          }
+         },
+         {
+          "op": "query",
+          "query": {
+           "kind": "check",
+           "subject": {
+            "type": "user",
+            "id": "u1"
+           },
+           "relation": "viewer",
+           "object": {
+            "type": "document",
+            "id": "d1"
+           },
+           "context": {
+            "a": "x,'b:'y"
+           }
+          }
+         }
+        ],
+        "queries": [
+         {
+          "kind": "check",
+          "subject": {
+           "type": "user",
+           "id": "u1"
+          },
+          "relation": "viewer",
+          "object": {
+           "type": "document",
+           "id": "d1"
+          },
+          "context": {
+           "a": "x,'b:'y"
+          }
+         },
+         {
+          "kind": "list_objects",
+          "subject": {
+           "type": "user",
+           "id": "u1"
+          },
+          "relation": "viewer",
+          "object_type": "document",
+          "context": {
+           "a": "x,'b:'y"
+          }
+         },
+         "... 2 more"
+        ],
+        "admitted_stratified": true,
+        "provenance": {
+         "generator": "handwritten",
+         "generator_rules": [
+          "stage0:cve-2026-33729",
+          "trigger:context-serialisation-collision",
+          "... 3 more"
+         ],
+         "shape_vector": {
+          "operators": {
+           "this": 1
+          },
+          "max_depth": 1,
+          "recursion": "none",
+          "wildcard": "none",
+          "condition": "on_direct",
+          "fanout": "f1",
+          "query_class": [
+           "point",
+           "batch",
+           "... 1 more"
+          ]
+         },
+         "derived_from_bug": true,
+         "witness_target": {
+          "query_index": 0,
+          "verdict": "DENY"
+         }
+        },
+        "ir_tier": "portable"
+       },
+       "unit_id": "u_794fd20339809301"
+      },
+      {
+       "role": "derived: o4:alpha_rename#0",
+       "steps": [
+        {
+         "seq": 1,
+         "config_id": "k_2ac005ec77afe3a6",
+         "query_source": "opseq",
+         "query_index": 0,
+         "batch_item_index": null,
+         "repeat_index": 1,
+         "op_cursor": 0,
+         "api": "check",
+         "request": {
+          "kind": "check",
+          "subject": {
+           "type": "zlruser",
+           "id": "zlru1"
+          },
+          "relation": "zlrviewer",
+          "object": {
+           "type": "zlrdocument",
+           "id": "zlrd1"
+          },
+          "context": {
+           "a": "x",
+           "b": "y"
+          }
+         },
+         "verdict": "ALLOW",
+         "items": null,
+         "error_class": null,
+         "expected": "ALLOW",
+         "wrong": false,
+         "...": "4 more keys"
+        },
+        {
+         "seq": 2,
+         "config_id": "k_2ac005ec77afe3a6",
+         "query_source": "opseq",
+         "query_index": 0,
+         "batch_item_index": null,
+         "repeat_index": 2,
+         "op_cursor": 0,
+         "api": "check",
+         "request": {
+          "kind": "check",
+          "subject": {
+           "type": "zlruser",
+           "id": "zlru1"
+          },
+          "relation": "zlrviewer",
+          "object": {
+           "type": "zlrdocument",
+           "id": "zlrd1"
+          },
+          "context": {
+           "a": "x",
+           "b": "y"
+          }
+         },
+         "verdict": "ALLOW",
+         "items": null,
+         "error_class": null,
+         "expected": "ALLOW",
+         "wrong": false,
+         "...": "4 more keys"
+        },
+        "... 40 more"
+       ],
+       "unit": {
+        "unit_version": "zl-unit/3",
+        "unit_id": "u_161e311a42e66bc2",
+        "seed": 33729,
+        "module": {
+         "ir_version": "zl-ir/3",
+         "types": [
+          {
+           "name": "zlruser",
+           "relations": []
+          },
+          {
+           "name": "zlrdocument",
+           "relations": [
+            {
+             "name": "zlrviewer",
+             "allowed": [
+              {
+               "type": "zlruser",
+               "condition": "ctx_match"
+              }
+             ],
+             "expr": {
+              "op": "this"
+             }
+            }
+           ]
+          }
+         ],
+         "conditions": [
+          {
+           "name": "ctx_match",
+           "params": [
+            {
+             "name": "a",
+             "type": "string"
+            }
+           ],
+           "body": {
+            "op": "==",
+            "args": [
+             {
+              "param": "a"
+             },
+             {
+              "lit": "x"
+             }
+            ]
+           }
+          }
+         ]
+        },
+        "tuples": [
+         {
+          "object": {
+           "type": "zlrdocument",
+           "id": "zlrd1"
+          },
+          "relation": "zlrviewer",
+          "subject": {
+           "type": "zlruser",
+           "id": "zlru1"
+          },
+          "condition": {
+           "name": "ctx_match"
+          },
+          "origin": "handwritten"
+         }
+        ],
+        "opseq": [
+         {
+          "op": "query",
+          "query": {
+           "kind": "check",
+           "subject": {
+            "type": "zlruser",
+            "id": "zlru1"
+           },
+           "relation": "zlrviewer",
+           "object": {
+            "type": "zlrdocument",
+            "id": "zlrd1"
+           },
+           "context": {
+            "a": "x",
+            "b": "y"
+           }
+          }
+         },
+         {
+          "op": "query",
+          "query": {
+           "kind": "check",
+           "subject": {
+            "type": "zlruser",
+            "id": "zlru1"
+           },
+           "relation": "zlrviewer",
+           "object": {
+            "type": "zlrdocument",
+            "id": "zlrd1"
+           },
+           "context": {
+            "a": "x,'b:'y"
+           }
+          }
+         }
+        ],
+        "queries": [
+         {
+          "kind": "check",
+          "subject": {
+           "type": "zlruser",
+           "id": "zlru1"
+          },
+          "relation": "zlrviewer",
+          "object": {
+           "type": "zlrdocument",
+           "id": "zlrd1"
+          },
+          "context": {
+           "a": "x,'b:'y"
+          }
+         },
+         {
+          "kind": "list_objects",
+          "subject": {
+           "type": "zlruser",
+           "id": "zlru1"
+          },
+          "relation": "zlrviewer",
+          "object_type": "zlrdocument",
+          "context": {
+           "a": "x,'b:'y"
+          }
+         },
+         "... 2 more"
+        ],
+        "admitted_stratified": true,
+        "provenance": {
+         "generator": "handwritten",
+         "generator_rules": [
+          "stage0:cve-2026-33729",
+          "trigger:context-serialisation-collision",
+          "... 4 more"
+         ],
+         "shape_vector": {
+          "operators": {
+           "this": 1
+          },
+          "max_depth": 1,
+          "recursion": "none",
+          "wildcard": "none",
+          "condition": "on_direct",
+          "fanout": "f1",
+          "query_class": [
+           "point",
+           "batch",
+           "... 1 more"
+          ]
+         },
+         "derived_from_bug": true
+        },
+        "ir_tier": "portable"
+       },
+       "unit_id": "u_161e311a42e66bc2"
+      },
+      "... 3 more"
+     ]
+    }
+   ],
+   "subject": {
+    "subject_id": "CVE-2026-33729",
+    "engine": "openfga",
+    "aliases": "GHSA-h6c8-cww8-35hf",
+    "affected": "< 1.13.1 (reproduced on v1.13.0)",
+    "fixed": "1.13.1",
+    "locus": "cache key: check query cache; BatchCheck within-request dedup uses the same key",
+    "fault_class": "",
+    "verification": "V",
+    "advisory_url": "https://github.com/openfga/openfga/security/advisories/GHSA-h6c8-cww8-35hf",
+    "oracle_labels": [
+     "O2",
+     "O3"
+    ],
+    "source": "bench/authzbugbench/stage0/cve-2026-33729/README.md",
+    "unit_id": "u_794fd20339809301",
+    "expected": [
+     {
+      "context": {
+       "a": "x",
+       "b": "y"
+      },
+      "check": "ALLOW",
+      "list_objects": [
+       "document:d1"
+      ]
+     },
+     {
+      "context": {
+       "a": "x,'b:'y"
+      },
+      "check": "DENY",
+      "list_objects": []
+     },
+     "... 1 more"
+    ],
+    "expected_source": "bench/authzbugbench/stage0/cve-2026-33729/README.md §3 (truth per context) and §4 (truth column)"
+   }
+  },
+  "meta": {
+   "api_version": "zl-readapi/3",
+   "source": "replay",
+   "replay_of": "c_371eaf18656a24c0 recorded 2026-12-16T08:45:08.023231Z; c_4399d881d1fb0080 recorded 2026-12-16T08:45:02.088991Z",
+   "campaign_ids": [
+    "c_371eaf18656a24c0",
+    "c_4399d881d1fb0080"
+   ],
+   "store_sha256": "7d107f4171acc0b86da7b52df0bc40f4221532bfd4256e5945880a44007b65c7",
+   "query_id": "bench.replays.v1",
+   "hidden_count": 0,
+   "generated_at": "2026-12-16T08:59:40.930803Z",
+   "stores": [
+    {
+     "path": "demo-data/cve-2026-33729/openfga-v1.13.0.sqlite",
+     "sha256": "37def49b66dafc864588b5dfcf1e72e2fd1d2071138e6e4b93fcd2a078ae9ef7"
+    },
+    {
+     "path": "demo-data/cve-2026-33729/openfga-v1.13.1.sqlite",
+     "sha256": "38732714fad78a7fa41162534bd6c057eaa182b23c4f89554d842f5d6de711b0"
+    }
+   ]
+  }
+ },
+ "/divergences": {
+  "data": {
+   "title": "Cross-engine divergence catalogue (candidates, never bugs)",
+   "engines": {
+    "openfga": "v1.23.0",
+    "spicedb": "v1.57.1"
+   },
+   "configs": "default configs",
+   "statement": "None of these is an ALLOW against DENY disagreement on a model and state that both engines accept with the same documented semantics.",
+   "statement_source": "docs/research/engine-settings.md",
+   "sources": [
+    {
+     "path": "docs/research/engine-settings.md",
+     "sha256": "0d5ea7b388caa78eec6b2817c15c7bd69ac64ac64edf9142c0c9a16114a4e742"
+    },
+    {
+     "path": "bench/stage0/nasty/results/divergences.json",
+     "sha256": "40d10c02911884704a9f5026106f57b95ffe395242b6a5bc5d6f0a37722edaf7"
+    },
+    "... 1 more"
+   ],
+   "entries": [
+    {
+     "id": "D1",
+     "units_and_queries": "m2 q2, m5 q3, m5 batch item 3 (unbound condition parameter)",
+     "openfga": "error code 2000 / `validation_error`",
+     "spicedb": "COND",
+     "class": "representation of COND; relaxation `condition_unbound_is_error`",
+     "verdict": "candidate divergence, never a bug verdict",
+     "source": "docs/research/engine-settings.md:117",
+     "recorded": [
+      {
+       "source": "bench/stage0/nasty/results/divergences.json",
+       "unit": "2_conditioned_wildcard",
+       "query_index": 2,
+       "kind": "check",
+       "scope": "cross_engine",
+       "values": {
+        "openfga": "ERROR(Code(2000))",
+        "spicedb": "COND"
+       }
+      },
+      {
+       "source": "bench/stage0/nasty/results/divergences.json",
+       "unit": "5_batch_duplicates",
+       "query_index": 0,
+       "kind": "batch_check",
+       "scope": "cross_engine",
+       "values": {
+        "openfga": "[ALLOW,DENY,ALLOW,ERROR(validation_error),DENY]",
+        "spicedb": "[ALLOW,DENY,ALLOW,COND,DENY]"
+       }
+      },
+      "... 1 more"
+     ]
+    },
+    {
+     "id": "D2",
+     "units_and_queries": "m3 q1, q3, q4, q6 (cyclic data)",
+     "openfga": "DENY; ListObjects `{f1,f2,f3}`; ListUsers `{alice}`",
+     "spicedb": "`FailedPrecondition: max depth exceeded` (default, LR2, LR3); correct answers with the experimental query plan",
+     "class": "SpiceDB documents cycles as unsupported; feature `cycles` unsupported",
+     "verdict": "candidate divergence, never a bug verdict",
+     "source": "docs/research/engine-settings.md:118",
+     "recorded": [
+      {
+       "source": "bench/stage0/nasty/results/divergences.json",
+       "unit": "3_recursion_depth3",
+       "query_index": 1,
+       "kind": "check",
+       "scope": "cross_config:spicedb",
+       "values": {
+        "default": "ERROR(FailedPrecondition)",
+        "dispatch_cache_off": "ERROR(FailedPrecondition)",
+        "lr3": "ERROR(FailedPrecondition)",
+        "query_plan": "DENY"
+       }
+      },
+      {
+       "source": "bench/stage0/nasty/results/divergences.json",
+       "unit": "3_recursion_depth3",
+       "query_index": 1,
+       "kind": "check",
+       "scope": "cross_engine",
+       "values": {
+        "openfga": "DENY",
+        "spicedb": "ERROR(FailedPrecondition)"
+       }
+      },
+      "... 6 more"
+     ]
+    },
+    "... 3 more"
+   ]
+  },
+  "meta": {
+   "api_version": "zl-readapi/3",
+   "source": "replay",
+   "replay_of": "demo-data/divergences/divergences.json@sha256:323639c05b05",
+   "campaign_ids": [],
+   "store_sha256": "323639c05b0501ccf44400ddb833a811c6f3b284656896bd7f1c580f88b5d1f8",
+   "query_id": "divergences.v1",
+   "generated_at": "2026-12-16T08:59:40.938139Z",
+   "files": [
+    {
+     "path": "demo-data/divergences/divergences.json",
+     "sha256": "323639c05b0501ccf44400ddb833a811c6f3b284656896bd7f1c580f88b5d1f8"
+    }
+   ]
+  }
+ },
+ "/x/validation": {
+  "data": {
+   "arms": {
+    "full": {
+     "false_positives": {
+      "ref": {
+       "base_units": 300,
+       "campaigns": 10,
+       "comparisons": 2391744,
+       "discrepancies": 0,
+       "families": {
+        "O1": {
+         "comparisons": 467442,
+         "discrepancies": 0
+        },
+        "O2": {
+         "comparisons": 688149,
+         "discrepancies": 0
+        },
+        "O3": {
+         "comparisons": 364386,
+         "discrepancies": 0
+        },
+        "O4": {
+         "comparisons": 246411,
+         "discrepancies": 0
+        },
+        "O5": {
+         "comparisons": 28062,
+         "discrepancies": 0
+        },
+        "O6": {
+         "comparisons": 597294,
+         "discrepancies": 0
+        }
+       }
+      },
+      "seeded": {
+       "base_units": 300,
+       "campaigns": 10,
+       "comparisons": 11960770,
+       "discrepancies": 0,
+       "families": {
+        "O1": {
+         "comparisons": 981333,
+         "discrepancies": 0
+        },
+        "O2": {
+         "comparisons": 7435747,
+         "discrepancies": 0
+        },
+        "O3": {
+         "comparisons": 475527,
+         "discrepancies": 0
+        },
+        "O4": {
+         "comparisons": 450468,
+         "discrepancies": 0
+        },
+        "O5": {
+         "comparisons": 29421,
+         "discrepancies": 0
+        },
+        "O6": {
+         "comparisons": 2588274,
+         "discrepancies": 0
+        }
+       }
+      }
+     },
+     "fault_rate_wilson95": [
+      0.2738,
+      0.608
+     ],
+     "faults_detected": 13,
+     "faults_total": 30,
+     "threshold": {
+      "needed": 24,
+      "of": "30",
+      "passed": false
+     },
+     "matrix": [
+      {
+       "detected": true,
+       "expected": [
+        "O2",
+        "O3"
+       ],
+       "expected_not_seen": [],
+       "fidelity": "variant",
+       "id": "cache_key_omits_context",
+       "mechanism": "the decision-cache key leaves out the request context",
+       "modelled_on": "",
+       "number": "SF-01",
+       "seeds_detected": 10,
+       "seeds_detected_by_family": {
+        "O1": 0,
+        "O2": 10,
+        "O3": 8,
+        "O4": 0,
+        "O5": 0,
+        "O6": 0
+       },
+       "seeds_run": 10,
+       "seen": [
+        "O2",
+        "O3"
+       ],
+       "site": "adapters/toy/cache.go:contextKey",
+       "unexpected_families": [],
+       "...": "1 more keys"
+      },
+      {
+       "detected": false,
+       "expected": [
+        "O2",
+        "O3"
+       ],
+       "expected_not_seen": [
+        "O2",
+        "O3"
+       ],
+       "fidelity": "variant",
+       "id": "cache_key_narrows_context",
+       "mechanism": "the key keeps only the context fields of the node's own conditions and forgets those reached through usersets and arrows",
+       "modelled_on": "",
+       "number": "SF-02",
+       "seeds_detected": 0,
+       "seeds_detected_by_family": {
+        "O1": 0,
+        "O2": 0,
+        "O3": 0,
+        "O4": 0,
+        "O5": 0,
+        "O6": 0
+       },
+       "seeds_run": 10,
+       "seen": [],
+       "site": "adapters/toy/cache.go:cacheKey",
+       "unexpected_families": [],
+       "...": "1 more keys"
+      },
+      "... 28 more"
+     ],
+     "wall_s_total": 14332.0
+    },
+    "full_nohist": {
+     "false_positives": {
+      "ref": {
+       "base_units": 300,
+       "campaigns": 10,
+       "comparisons": 1939377,
+       "discrepancies": 0,
+       "families": {
+        "O1": {
+         "comparisons": 435537,
+         "discrepancies": 0
+        },
+        "O2": {
+         "comparisons": 532137,
+         "discrepancies": 0
+        },
+        "O3": {
+         "comparisons": 299718,
+         "discrepancies": 0
+        },
+        "O4": {
+         "comparisons": 183528,
+         "discrepancies": 0
+        },
+        "O5": {
+         "comparisons": 22707,
+         "discrepancies": 0
+        },
+        "O6": {
+         "comparisons": 465750,
+         "discrepancies": 0
+        }
+       }
+      },
+      "seeded": {
+       "base_units": 300,
+       "campaigns": 10,
+       "comparisons": 10190999,
+       "discrepancies": 0,
+       "families": {
+        "O1": {
+         "comparisons": 1010139,
+         "discrepancies": 0
+        },
+        "O2": {
+         "comparisons": 6362174,
+         "discrepancies": 0
+        },
+        "O3": {
+         "comparisons": 403338,
+         "discrepancies": 0
+        },
+        "O4": {
+         "comparisons": 365001,
+         "discrepancies": 0
+        },
+        "O5": {
+         "comparisons": 32097,
+         "discrepancies": 0
+        },
+        "O6": {
+         "comparisons": 2018250,
+         "discrepancies": 0
+        }
+       }
+      }
+     },
+     "fault_rate_wilson95": [
+      0.1418,
+      0.4445
+     ],
+     "faults_detected": 8,
+     "faults_total": 30,
+     "threshold": {
+      "needed": 24,
+      "of": "30",
+      "passed": false
+     },
+     "matrix": [
+      {
+       "detected": false,
+       "expected": [
+        "O2",
+        "O3"
+       ],
+       "expected_not_seen": [
+        "O2",
+        "O3"
+       ],
+       "fidelity": "variant",
+       "id": "cache_key_omits_context",
+       "mechanism": "the decision-cache key leaves out the request context",
+       "modelled_on": "",
+       "number": "SF-01",
+       "seeds_detected": 0,
+       "seeds_detected_by_family": {
+        "O1": 0,
+        "O2": 0,
+        "O3": 0,
+        "O4": 0,
+        "O5": 0,
+        "O6": 0
+       },
+       "seeds_run": 10,
+       "seen": [],
+       "site": "adapters/toy/cache.go:contextKey",
+       "unexpected_families": [],
+       "...": "1 more keys"
+      },
+      {
+       "detected": false,
+       "expected": [
+        "O2",
+        "O3"
+       ],
+       "expected_not_seen": [
+        "O2",
+        "O3"
+       ],
+       "fidelity": "variant",
+       "id": "cache_key_narrows_context",
+       "mechanism": "the key keeps only the context fields of the node's own conditions and forgets those reached through usersets and arrows",
+       "modelled_on": "",
+       "number": "SF-02",
+       "seeds_detected": 0,
+       "seeds_detected_by_family": {
+        "O1": 0,
+        "O2": 0,
+        "O3": 0,
+        "O4": 0,
+        "O5": 0,
+        "O6": 0
+       },
+       "seeds_run": 10,
+       "seen": [],
+       "site": "adapters/toy/cache.go:cacheKey",
+       "unexpected_families": [],
+       "...": "1 more keys"
+      },
+      "... 28 more"
+     ],
+     "wall_s_total": 11444.3
+    },
+    "naive_filtered": {
+     "false_positives": {
+      "ref": {
+       "base_units": 300,
+       "campaigns": 10,
+       "comparisons": 1259460,
+       "discrepancies": 0,
+       "families": {
+        "O1": {
+         "comparisons": 256527,
+         "discrepancies": 0
+        },
+        "O2": {
+         "comparisons": 346596,
+         "discrepancies": 0
+        },
+        "O3": {
+         "comparisons": 259320,
+         "discrepancies": 0
+        },
+        "O4": {
+         "comparisons": 123246,
+         "discrepancies": 0
+        },
+        "O5": {
+         "comparisons": 0,
+         "discrepancies": 0
+        },
+        "O6": {
+         "comparisons": 273771,
+         "discrepancies": 0
+        }
+       }
+      },
+      "seeded": {
+       "base_units": 300,
+       "campaigns": 10,
+       "comparisons": 11069032,
+       "discrepancies": 0,
+       "families": {
+        "O1": {
+         "comparisons": 1111617,
+         "discrepancies": 0
+        },
+        "O2": {
+         "comparisons": 7111325,
+         "discrepancies": 0
+        },
+        "O3": {
+         "comparisons": 1125488,
+         "discrepancies": 0
+        },
+        "O4": {
+         "comparisons": 534261,
+         "discrepancies": 0
+        },
+        "O5": {
+         "comparisons": 0,
+         "discrepancies": 0
+        },
+        "O6": {
+         "comparisons": 1186341,
+         "discrepancies": 0
+        }
+       }
+      }
+     },
+     "fault_rate_wilson95": [
+      0.09505,
+      0.3731
+     ],
+     "faults_detected": 6,
+     "faults_total": 30,
+     "threshold": {
+      "needed": 24,
+      "of": "30",
+      "passed": false
+     },
+     "matrix": [
+      {
+       "detected": false,
+       "expected": [
+        "O2",
+        "O3"
+       ],
+       "expected_not_seen": [
+        "O2",
+        "O3"
+       ],
+       "fidelity": "variant",
+       "id": "cache_key_omits_context",
+       "mechanism": "the decision-cache key leaves out the request context",
+       "modelled_on": "",
+       "number": "SF-01",
+       "seeds_detected": 0,
+       "seeds_detected_by_family": {
+        "O1": 0,
+        "O2": 0,
+        "O3": 0,
+        "O4": 0,
+        "O5": 0,
+        "O6": 0
+       },
+       "seeds_run": 10,
+       "seen": [],
+       "site": "adapters/toy/cache.go:contextKey",
+       "unexpected_families": [],
+       "...": "1 more keys"
+      },
+      {
+       "detected": false,
+       "expected": [
+        "O2",
+        "O3"
+       ],
+       "expected_not_seen": [
+        "O2",
+        "O3"
+       ],
+       "fidelity": "variant",
+       "id": "cache_key_narrows_context",
+       "mechanism": "the key keeps only the context fields of the node's own conditions and forgets those reached through usersets and arrows",
+       "modelled_on": "",
+       "number": "SF-02",
+       "seeds_detected": 0,
+       "seeds_detected_by_family": {
+        "O1": 0,
+        "O2": 0,
+        "O3": 0,
+        "O4": 0,
+        "O5": 0,
+        "O6": 0
+       },
+       "seeds_run": 10,
+       "seen": [],
+       "site": "adapters/toy/cache.go:cacheKey",
+       "unexpected_families": [],
+       "...": "1 more keys"
+      },
+      "... 28 more"
+     ],
+     "wall_s_total": 5082.5
+    }
+   },
+   "campaign_commit": [
+    "01d5307bda9b6e2b3d3fdb484608dde10baca9a8"
+   ],
+   "false_positive_comparisons_total": 38811382,
+   "false_positive_discrepancies_total": 0,
+   "families": [
+    "O1",
+    "O2",
+    "... 4 more"
+   ],
+   "threshold": {
+    "arm": "full",
+    "fault_rate_wilson95": [
+     0.2738,
+     0.608
+    ],
+    "faults_detected": 13,
+    "faults_total": 30,
+    "needed": 24,
+    "passed": false
+   },
+   "report": "experiments/results/seeded-validation-run1/REPORT.md",
+   "seeds": [
+    1,
+    2,
+    "... 8 more"
+   ],
+   "settings": {
+    "k": 3,
+    "rss_mib": 1024,
+    "seeds": "1-10",
+    "units_per_seed": 30,
+    "wall_ms": 30000,
+    "workers": 8
+   }
+  },
+  "meta": {
+   "api_version": "zl-readapi/3",
+   "source": "replay",
+   "replay_of": "experiments/results/seeded-validation-run1/summary.json@sha256:9c4d6c2efa3b; bench/seeded_faults/catalogue.json@sha256:760eb546dd7b",
+   "campaign_ids": [],
+   "store_sha256": "efe461e108ec651114edca9ceaef726049eb5d41a2bd19fcf97f330946ee635f",
+   "query_id": "x.validation.v1",
+   "generated_at": "2026-12-16T08:59:40.941426Z",
+   "files": [
+    {
+     "path": "experiments/results/seeded-validation-run1/summary.json",
+     "sha256": "9c4d6c2efa3bc289693ae14409c53329066e033daaa18158a5c79364a264b6bb"
+    },
+    {
+     "path": "bench/seeded_faults/catalogue.json",
+     "sha256": "760eb546dd7bb2e0c2971e06e4e3ae81f34bb0271568a5412f8178e3fcf274ad"
+    }
+   ]
+  }
+ },
+ "/x/facts": {
+  "data": {
+   "items": [
+    {
+     "id": "cve_subjects",
+     "label": "Historical semantic advisories in the seed set",
+     "sha256": "82b2c413ebee4fb137c4ae6420f3dfc1f998079d01eb2723537cdd9c02556d09",
+     "source": "bench/authzbugbench/stage0/s_to_v.md",
+     "value": 13
+    },
+    {
+     "id": "ref_instances",
+     "label": "Reference validation: random instances",
+     "sha256": "085dea38f83425d6b02c75e684c92dd734666391bdc29410bbd0d9885180cf3a",
+     "source": "core/semantics/testdata/bruteforce_run.txt",
+     "value": 1200
+    },
+    "... 21 more"
+   ]
+  },
+  "meta": {
+   "api_version": "zl-readapi/3",
+   "source": "replay",
+   "replay_of": "bench/authzbugbench/stage0/s_to_v.md@sha256:82b2c413ebee; core/semantics/testdata/bruteforce_run.txt@sha256:085dea38f834; core/semantics/testdata/evidence/co...",
+   "campaign_ids": [],
+   "store_sha256": "80d9983d61c03b91779f5b9429b7091d566e9d3b1668041b4aaa9ec58f459535",
+   "query_id": "x.facts.v1",
+   "generated_at": "2026-12-16T08:59:40.9506Z",
+   "files": [
+    {
+     "path": "bench/authzbugbench/stage0/s_to_v.md",
+     "sha256": "82b2c413ebee4fb137c4ae6420f3dfc1f998079d01eb2723537cdd9c02556d09"
+    },
+    {
+     "path": "core/semantics/testdata/bruteforce_run.txt",
+     "sha256": "085dea38f83425d6b02c75e684c92dd734666391bdc29410bbd0d9885180cf3a"
+    },
+    "... 9 more"
+   ]
+  }
+ },
+ "/x/findings": {
+  "data": {
+   "items": [
+    {
+     "class": "order-dependent wrong answer through a cache",
+     "credit": "The symptom was also posted publicly by a third party (authz-proof).",
+     "default_config": true,
+     "disclosure_status": "reported to the vendor",
+     "engine": "SpiceDB v1.57.1",
+     "how_found": "Found independently by ZanziLancer.",
+     "how_validated": "Root cause traced and a one-line fix verified.",
+     "label": "F-A",
+     "layer": "dispatch cache",
+     "severity_reasoning": "A wrong ALLOW is an access-control failure, and it happens with default settings.",
+     "symptom": "The order in which questions are asked changes the answer: a wrong ALLOW, and in the reverse order a wrong DENY. Deterministic."
+    },
+    {
+     "class": "non-deterministic answer on unchanged data",
+     "default_config": true,
+     "disclosure_status": "reported to the vendor",
+     "engine": "OpenFGA v1.23.0",
+     "how_found": "not recorded in this repository",
+     "how_validated": "Observed between repeats and on fresh stores. Not in public issues.",
+     "label": "F-B",
+     "layer": "not pinned down in this repository; with the check cache on, the first ALLOW is cached and repeated",
+     "severity_reasoning": "The answer to an authorization question depends on chance; with the cache on, a wrong ALLOW persists.",
+     "symptom": "The same question on unchanged data gets different answers between repeats, also on fresh stores. With the check cache on, the first ALLOW is cached and repeated."
+    },
+    {
+     "class": "resource exhaustion on an accepted schema",
+     "default_config": "not recorded in this repository",
+     "disclosure_status": "reported to the vendor",
+     "engine": "SpiceDB",
+     "how_found": "not recorded in this repository",
+     "how_validated": "not recorded in this repository",
+     "label": "Robustness",
+     "layer": "schema validation and evaluation",
+     "severity_reasoning": "Robustness, low-medium: availability, not a wrong authorization answer.",
+     "symptom": "A self-referential schema is accepted and then exhausts memory."
+    },
+    {
+     "class": "intended behaviour, not a fault",
+     "default_config": false,
+     "disclosure_status": "withdrawn: intended behaviour",
+     "engine": "SpiceDB",
+     "how_found": "not recorded in this repository",
+     "how_validated": "Turned out to be intended behaviour.",
+     "label": "Withdrawn",
+     "layer": "experimental mode",
+     "severity_reasoning": "None: not a fault.",
+     "symptom": "One behaviour of an experimental mode looked like a fault and turned out to be intended."
+    }
+   ],
+   "note": "Class-level descriptions only, following the disclosure rules in docs/facts.md. No model, tuples, query sequence, seeds, ids or reproducer. Fields this repository has no record of say so.",
+   "reviewed": null,
+   "version": "findings-public/1"
+  },
+  "meta": {
+   "api_version": "zl-readapi/3",
+   "source": "replay",
+   "replay_of": "docs/design/findings_public.json@sha256:fc5ee1c53126",
+   "campaign_ids": [],
+   "store_sha256": "fc5ee1c531260f53c5bc261df595473a12f0b35bcd0b8a6d870ee275c7b5a185",
+   "query_id": "x.findings.v1",
+   "generated_at": "2026-12-16T08:59:40.951546Z",
+   "files": [
+    {
+     "path": "docs/design/findings_public.json",
+     "sha256": "fc5ee1c531260f53c5bc261df595473a12f0b35bcd0b8a6d870ee275c7b5a185"
+    }
+   ]
+  }
+ },
+ "/x/bundles": {
+  "data": {
+   "items": [
+    {
+     "bundle": {
+      "bundle_version": "zl-bundle/1",
+      "name": "cve-2026-33729",
+      "kind": "replay",
+      "title": "CVE replay: CVE-2026-33729 on OpenFGA v1.13.0 (vulnerable) and v1.13.1 (fixed)",
+      "description": "Two dev campaigns on the OpenFGA container adapter with the pinned registry images (native arm64, not emulated), one per version, each running the replay uni...",
+      "recorded_at": "2026-12-16T08:45:08.023231Z",
+      "tool_commits": [
+       "f15bc75c5f6cc70ba83b8bde0718265d51b02ef0"
+      ],
+      "sealed_by_commit": "f15bc75c5f6cc70ba83b8bde0718265d51b02ef0 (dirty)",
+      "sealed_at": "2026-12-16T08:55:35Z",
+      "stores": [
+       {
+        "path": "openfga-v1.13.0.sqlite",
+        "sha256": "37def49b66dafc864588b5dfcf1e72e2fd1d2071138e6e4b93fcd2a078ae9ef7",
+        "bytes": 327680,
+        "campaign_ids": [
+         "c_4399d881d1fb0080"
+        ]
+       },
+       {
+        "path": "openfga-v1.13.1.sqlite",
+        "sha256": "38732714fad78a7fa41162534bd6c057eaa182b23c4f89554d842f5d6de711b0",
+        "bytes": 303104,
+        "campaign_ids": [
+         "c_371eaf18656a24c0"
+        ]
+       }
+      ],
+      "files": [
+       {
+        "path": "manifests/openfga-v1.13.0.manifest.json",
+        "sha256": "0fd040fe625a6930cb8c7502e7e3af18d1eca10ea916810c2d3b725f8e5e9a21",
+        "bytes": 1241,
+        "role": "manifest"
+       },
+       {
+        "path": "manifests/openfga-v1.13.1.manifest.json",
+        "sha256": "c479cf71413e5ffd2a439fbc726ec3c781d7433369b8ff38088dbcae532daeab",
+        "bytes": 1241,
+        "role": "manifest"
+       }
+      ],
+      "bench_subject": {
+       "advisory_url": "https://github.com/openfga/openfga/security/advisories/GHSA-h6c8-cww8-35hf",
+       "affected": "< 1.13.1 (reproduced on v1.13.0)",
+       "aliases": "GHSA-h6c8-cww8-35hf",
+       "engine": "openfga",
+       "expected": [
+        {
+         "check": "ALLOW",
+         "context": {
+          "a": "x",
+          "b": "y"
+         },
+         "list_objects": [
+          "document:d1"
+         ]
+        },
+        {
+         "check": "DENY",
+         "context": {
+          "a": "x,'b:'y"
+         },
+         "list_objects": []
+        },
+        "... 1 more"
+       ],
+       "expected_source": "bench/authzbugbench/stage0/cve-2026-33729/README.md §3 (truth per context) and §4 (truth column)",
+       "fault_class": "",
+       "fixed": "1.13.1",
+       "locus": "cache key: check query cache; BatchCheck within-request dedup uses the same key",
+       "oracle_labels": [
+        "O2",
+        "O3"
+       ],
+       "source": "bench/authzbugbench/stage0/cve-2026-33729/README.md",
+       "subject_id": "CVE-2026-33729",
+       "unit_id": "u_794fd20339809301",
+       "verification": "V"
+      }
+     },
+     "dir": "demo-data/cve-2026-33729"
+    },
+    {
+     "bundle": {
+      "bundle_version": "zl-bundle/1",
+      "name": "divergences",
+      "kind": "replay",
+      "title": "Cross-engine divergence catalogue D1-D5",
+      "description": "Candidates, never bug verdicts. Rows of the \"Cross-engine differences\" table in docs/research/engine-settings.md with the recorded entries of bench/stage0/na...",
+      "recorded_at": "",
+      "tool_commits": null,
+      "sealed_by_commit": "f15bc75c5f6cc70ba83b8bde0718265d51b02ef0 (dirty)",
+      "sealed_at": "2026-12-16T08:55:35Z",
+      "stores": [],
+      "files": [
+       {
+        "path": "divergences.json",
+        "sha256": "88a977f7b4dd60d1fbd89918b379d0adb5b8dfd9c3a99f1a694798455c039fbf",
+        "bytes": 12346,
+        "role": "divergences"
+       }
+      ]
+     },
+     "dir": "demo-data/divergences"
+    },
+    "... 1 more"
+   ]
+  },
+  "meta": {
+   "api_version": "zl-readapi/3",
+   "source": "replay",
+   "campaign_ids": [],
+   "store_sha256": "48033a9f87310cb2cdcb0093c8a9be395c4186dcab61aad960c25c781cc7a344",
+   "query_id": "x.bundles.v1",
+   "generated_at": "2026-12-16T08:59:40.951925Z",
+   "stores": [
+    {
+     "path": "demo-data/cve-2026-33729/openfga-v1.13.0.sqlite",
+     "sha256": "37def49b66dafc864588b5dfcf1e72e2fd1d2071138e6e4b93fcd2a078ae9ef7"
+    },
+    {
+     "path": "demo-data/cve-2026-33729/openfga-v1.13.1.sqlite",
+     "sha256": "38732714fad78a7fa41162534bd6c057eaa182b23c4f89554d842f5d6de711b0"
+    },
+    "... 7 more"
+   ]
+  }
+ },
+ "/x/queries": {
+  "data": {
+   "items": [
+    {
+     "query_id": "bench.replays.v1",
+     "sql": "campaigns of bundles whose bench_subject is the id; observations in issue order\n(runner/worker/protocol.go Slots: opseq queries in place, then final queries,..."
+    },
+    {
+     "query_id": "bench.subjects.v1",
+     "sql": "SELECT * FROM bench_subjects WHERE public=1; plus bundle.json bench_subject"
+    },
+    "... 26 more"
+   ]
+  },
+  "meta": {
+   "api_version": "zl-readapi/3",
+   "source": "replay",
+   "campaign_ids": [],
+   "store_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "query_id": "x.queries.v1",
+   "generated_at": "2026-12-16T08:59:40.952439Z"
+  }
+ },
+ "/x/walkthrough/unit": {
+  "data": {
+   "admitted_stratified": true,
+   "discrepancy": {
+    "disc_id": "d_0005b1b99134774b",
+    "campaign_id": "c_ede33d807176ab9c",
+    "unit_id": "u_686e8e15c4449a10",
+    "family": "O2",
+    "invariant_id": "O2.config_equal",
+    "direction": "false_deny",
+    "resolved_by": "majority",
+    "fault_class": "F2",
+    "signature_sha": "37577b7d18af6db4dbd98abe656024e59b292d961bc7885a5cb81edb0c6a713c",
+    "reference_verdict": null,
+    "created_at": "2026-12-16T08:41:11.044166Z",
+    "state": "known",
+    "locus": "cache"
+   },
+   "generator": "witness",
+   "shape_sha": "e823c1ccbe230923496addb8f9ee3c4f57c668f7b8e0dfebd2a732d2ad56f9b2",
+   "size": {
+    "ops": 0,
+    "relations": 20,
+    "tuples": 4
+   },
+   "unit": {
+    "unit_version": "zl-unit/3",
+    "unit_id": "u_686e8e15c4449a10",
+    "seed": 3153749540314240,
+    "module": {
+     "ir_version": "zl-ir/3",
+     "types": [
+      {
+       "name": "user",
+       "relations": []
+      },
+      {
+       "name": "robot",
+       "relations": []
+      },
+      "... 5 more"
+     ],
+     "conditions": [
+      {
+       "name": "flag_set",
+       "params": [
+        {
+         "name": "flag",
+         "type": "bool"
+        }
+       ],
+       "body": {
+        "param": "flag"
+       }
+      },
+      {
+       "name": "key_match",
+       "params": [
+        {
+         "name": "left",
+         "type": "string"
+        },
+        {
+         "name": "right",
+         "type": "string"
+        },
+        "... 1 more"
+       ],
+       "body": {
+        "op": "&&",
+        "args": [
+         {
+          "op": "==",
+          "args": [
+           {
+            "param": "left"
+           },
+           {
+            "param": "wanted"
+           }
+          ]
+         },
+         {
+          "op": "!=",
+          "args": [
+           {
+            "param": "right"
+           },
+           {
+            "lit": ""
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "tuples": [
+     {
+      "object": {
+       "type": "document",
+       "id": "document1"
+      },
+      "relation": "viewer",
+      "subject": {
+       "type": "group",
+       "id": "group1",
+       "relation": "member"
+      },
+      "origin": "witness"
+     },
+     {
+      "object": {
+       "type": "squad",
+       "id": "squad1"
+      },
+      "relation": "member",
+      "subject": {
+       "type": "robot",
+       "id": "robot_q"
+      },
+      "origin": "witness"
+     },
+     "... 2 more"
+    ],
+    "opseq": [],
+    "queries": [
+     {
+      "kind": "check",
+      "subject": {
+       "type": "robot",
+       "id": "robot_q"
+      },
+      "relation": "viewer",
+      "object": {
+       "type": "document",
+       "id": "document1"
+      }
+     },
+     {
+      "kind": "check",
+      "subject": {
+       "type": "robot",
+       "id": "robot_other"
+      },
+      "relation": "viewer",
+      "object": {
+       "type": "document",
+       "id": "document1"
+      }
+     },
+     "... 10 more"
+    ],
+    "admitted_stratified": true,
+    "provenance": {
+     "generator": "witness",
+     "generator_rules": [
+      "rows:t3_covering",
+      "knob:deep_only_subject",
+      "... 6 more"
+     ],
+     "shape_vector": {
+      "operators": {
+       "arrow": 14,
+       "exclude": 4,
+       "this": 19,
+       "union": 7
+      },
+      "max_depth": 5,
+      "arrow_over_exclude": true,
+      "arrow_over_intersect": false,
+      "recursion": "hierarchy_cycle_3",
+      "wildcard": "none",
+      "condition": "multi_caveated_branches",
+      "fanout": "f1",
+      "query_class": [
+       "batch",
+       "point"
+      ]
+     },
+     "near_miss_of": "u_235468b190e2b7e7",
+     "near_miss_kind": "structural",
+     "derived_from_bug": false
+    },
+    "ir_tier": "portable"
+   },
+   "unit_id": "u_686e8e15c4449a10"
+  },
+  "meta": {
+   "api_version": "zl-readapi/3",
+   "source": "replay",
+   "replay_of": "c_ede33d807176ab9c recorded 2026-12-16T08:41:27.135269Z",
+   "campaign_ids": [
+    "c_ede33d807176ab9c"
+   ],
+   "store_sha256": "453fda5fe9343ae5c12ba4181b6effd092ec28707573d84904e04399b595a8a8",
+   "query_id": "x.walkthrough.unit.v1",
+   "generated_at": "2026-12-16T08:59:40.957968Z"
+  }
+ },
+ "/x/walkthrough/witness": {
+  "data": {
+   "batch_item_index": 0,
+   "discrepancy": {
+    "disc_id": "d_0005b1b99134774b",
+    "campaign_id": "c_ede33d807176ab9c",
+    "unit_id": "u_686e8e15c4449a10",
+    "family": "O2",
+    "invariant_id": "O2.config_equal",
+    "direction": "false_deny",
+    "resolved_by": "majority",
+    "fault_class": "F2",
+    "signature_sha": "37577b7d18af6db4dbd98abe656024e59b292d961bc7885a5cb81edb0c6a713c",
+    "reference_verdict": null,
+    "created_at": "2026-12-16T08:41:11.044166Z",
+    "state": "known",
+    "locus": "cache"
+   },
+   "engine_answer": "ALLOW",
+   "engine_decision": {
+    "api": "batch_check_item",
+    "verdict": "ALLOW",
+    "raw_sha256": "a937814af1f2cda2ecf8fe1079b3143a63f36c04520c2ffbe514ae7461029ac5"
+   },
+   "query_index": 11,
+   "query_source": "final",
+   "reference_answer": "COND",
+   "unit_id": "u_686e8e15c4449a10",
+   "witness_graph": {
+    "root": "rel:document:document_ctx2#gated@user:user_ctx",
+    "nodes": [
+     {
+      "id": "rel:document:document_ctx2#gated@user:user_ctx",
+      "kind": "expr",
+      "label": "document:document_ctx2#gated",
+      "verdict": "COND",
+      "expr_op": "relation",
+      "object": "document:document_ctx2",
+      "subject": "user:user_ctx"
+     },
+     {
+      "id": "rel:document:document_ctx2#gated@user:user_ctx/e",
+      "kind": "expr",
+      "label": "this gated",
+      "verdict": "COND",
+      "expr_op": "this",
+      "object": "document:document_ctx2",
+      "subject": "user:user_ctx"
+     },
+     "... 1 more"
+    ],
+    "edges": [
+     {
+      "from": "rel:document:document_ctx2#gated@user:user_ctx",
+      "to": "rel:document:document_ctx2#gated@user:user_ctx/e",
+      "label": "body"
+     },
+     {
+      "from": "rel:document:document_ctx2#gated@user:user_ctx/e",
+      "to": "tuple:document:document_ctx2#gated@user:user_ctx\u0000key_match",
+      "label": "tuple"
+     }
+    ]
+   },
+   "witness_note": ""
+  },
+  "meta": {
+   "api_version": "zl-readapi/3",
+   "source": "replay",
+   "replay_of": "c_ede33d807176ab9c recorded 2026-12-16T08:41:27.135269Z",
+   "campaign_ids": [
+    "c_ede33d807176ab9c"
+   ],
+   "store_sha256": "453fda5fe9343ae5c12ba4181b6effd092ec28707573d84904e04399b595a8a8",
+   "query_id": "x.walkthrough.witness.v1",
+   "generated_at": "2026-12-16T08:59:40.962916Z"
+  }
+ },
+ "/x/walkthrough/comparison": {
+  "data": {
+   "configs": [
+    {
+     "config_id": "k_7e0b363fcbae80c1",
+     "engine": "toy",
+     "axes": {
+      "batch.dedupe": true,
+      "cache.enabled": false,
+      "fault.cache_key_omits_context": true,
+      "list.page_size": 100,
+      "list.streaming": true,
+      "planner.strategy": "auto",
+      "resolve_limit": 25
+     }
+    },
+    {
+     "config_id": "k_ec647a9268c80a54",
+     "engine": "toy",
+     "axes": {
+      "batch.dedupe": false,
+      "cache.enabled": true,
+      "fault.cache_key_omits_context": true,
+      "list.page_size": 1,
+      "list.streaming": true,
+      "planner.strategy": "A",
+      "resolve_limit": 100
+     }
+    }
+   ],
+   "disc": {
+    "disc_id": "d_0005b1b99134774b",
+    "campaign_id": "c_ede33d807176ab9c",
+    "unit_id": "u_686e8e15c4449a10",
+    "family": "O2",
+    "invariant_id": "O2.config_equal",
+    "observation_ids": [
+     "o_6110673d239a30a9",
+     "o_f1a90ab159cb16f5"
+    ],
+    "direction": "false_deny",
+    "resolved_by": "majority",
+    "fault_class": "F2",
+    "signature": {
+     "family": "O2",
+     "invariant": "O2.config_equal",
+     "canon_shape_sha": "e823c1ccbe230923496addb8f9ee3c4f57c668f7b8e0dfebd2a732d2ad56f9b2",
+     "rule_path": "this",
+     "config_axis_pair": "batch.dedupe=false|true,cache.enabled=false|true,list.page_size=1|100,planner.strategy=\"A\"|\"auto\",resolve_limit=100|25",
+     "api": "batch_check_item",
+     "direction": "false_deny"
+    },
+    "signature_sha": "37577b7d18af6db4dbd98abe656024e59b292d961bc7885a5cb81edb0c6a713c",
+    "minimized_unit_id": null,
+    "run_mode": "validation",
+    "created_at": "2026-12-16T08:41:11.044166Z"
+   },
+   "discrepancy": {
+    "disc_id": "d_0005b1b99134774b",
+    "campaign_id": "c_ede33d807176ab9c",
+    "unit_id": "u_686e8e15c4449a10",
+    "family": "O2",
+    "invariant_id": "O2.config_equal",
+    "direction": "false_deny",
+    "resolved_by": "majority",
+    "fault_class": "F2",
+    "signature_sha": "37577b7d18af6db4dbd98abe656024e59b292d961bc7885a5cb81edb0c6a713c",
+    "reference_verdict": null,
+    "created_at": "2026-12-16T08:41:11.044166Z",
+    "state": "known",
+    "locus": "cache"
+   },
+   "observations": [
+    {
+     "obs_id": "o_6110673d239a30a9",
+     "unit_id": "u_686e8e15c4449a10",
+     "engine_build_id": "toy@seeded-01d5307bda9b6e2b3d3fdb484608dde10baca9a8|go:github.com/zanzilancer/zanzilancer@01d5307bda9b6e2b3d3fdb484608dde10baca9a8|inproc|arm64|memory",
+     "config_id": "k_7e0b363fcbae80c1",
+     "query_source": "final",
+     "query_index": 11,
+     "batch_item_index": 0,
+     "repeat_index": 1,
+     "op_cursor": 0,
+     "api": "batch_check_item",
+     "verdict": "ALLOW",
+     "error_class": null,
+     "decision": {
+      "api": "batch_check_item",
+      "verdict": "ALLOW",
+      "raw_sha256": "a937814af1f2cda2ecf8fe1079b3143a63f36c04520c2ffbe514ae7461029ac5"
+     },
+     "latency_us": 34
+    },
+    {
+     "obs_id": "o_f1a90ab159cb16f5",
+     "unit_id": "u_686e8e15c4449a10",
+     "engine_build_id": "toy@seeded-01d5307bda9b6e2b3d3fdb484608dde10baca9a8|go:github.com/zanzilancer/zanzilancer@01d5307bda9b6e2b3d3fdb484608dde10baca9a8|inproc|arm64|memory",
+     "config_id": "k_ec647a9268c80a54",
+     "query_source": "final",
+     "query_index": 11,
+     "batch_item_index": 0,
+     "repeat_index": 1,
+     "op_cursor": 0,
+     "api": "batch_check_item",
+     "verdict": "DENY",
+     "error_class": null,
+     "decision": {
+      "api": "batch_check_item",
+      "verdict": "DENY",
+      "raw_sha256": "6ada3a0b8cca7998c69f30370db3276e8d521f859636c98cc93d6932d572fd9a"
+     },
+     "latency_us": 26
+    }
+   ]
+  },
+  "meta": {
+   "api_version": "zl-readapi/3",
+   "source": "replay",
+   "replay_of": "c_ede33d807176ab9c recorded 2026-12-16T08:41:27.135269Z",
+   "campaign_ids": [
+    "c_ede33d807176ab9c"
+   ],
+   "store_sha256": "453fda5fe9343ae5c12ba4181b6effd092ec28707573d84904e04399b595a8a8",
+   "query_id": "x.walkthrough.comparison.v1",
+   "generated_at": "2026-12-16T08:59:40.967827Z"
+  }
+ },
+ "/x/walkthrough/pipeline": {
+  "data": {
+   "campaign": {
+    "campaign_id": "c_ede33d807176ab9c",
+    "run_mode": "validation",
+    "label": "SF-01 cache_key_omits_context",
+    "bundle": "seeded",
+    "started_at": "2026-12-02T05:21:09Z",
+    "ended_at": "2026-12-16T08:41:27.135269Z",
+    "status": "completed",
+    "tool_commit": "01d5307bda9b6e2b3d3fdb484608dde10baca9a8",
+    "engines": [
+     "toy@seeded-01d5307bda9b6e2b3d3fdb484608dde10baca9a8 (inproc)"
+    ],
+    "seeded_fault_set": [
+     "cache_key_omits_context"
+    ],
+    "outside_profile_range": [],
+    "units": 382,
+    "observations": 224679,
+    "discrepancies": 1672
+   },
+   "example": {
+    "disc_id": "d_0005b1b99134774b",
+    "campaign_id": "c_ede33d807176ab9c",
+    "unit_id": "u_686e8e15c4449a10",
+    "family": "O2",
+    "invariant_id": "O2.config_equal",
+    "direction": "false_deny",
+    "resolved_by": "majority",
+    "fault_class": "F2",
+    "signature_sha": "37577b7d18af6db4dbd98abe656024e59b292d961bc7885a5cb81edb0c6a713c",
+    "reference_verdict": null,
+    "created_at": "2026-12-16T08:41:11.044166Z",
+    "state": "known",
+    "locus": "cache"
+   },
+   "stages": [
+    {
+     "base_units": 30,
+     "stage": "generator",
+     "status": "built"
+    },
+    {
+     "stage": "witness synthesis",
+     "status": "built",
+     "units": 30
+    },
+    "... 5 more"
+   ]
+  },
+  "meta": {
+   "api_version": "zl-readapi/3",
+   "source": "replay",
+   "replay_of": "c_ede33d807176ab9c recorded 2026-12-16T08:41:27.135269Z",
+   "campaign_ids": [
+    "c_ede33d807176ab9c"
+   ],
+   "store_sha256": "453fda5fe9343ae5c12ba4181b6effd092ec28707573d84904e04399b595a8a8",
+   "query_id": "x.walkthrough.pipeline.v1",
+   "hidden_count": 0,
+   "generated_at": "2026-12-16T08:59:43.734188Z"
+  }
+ },
+ "/x/walkthrough/oracles": {
+  "data": {
+   "O1": {
+    "configs": {
+     "k_411f6004701030a7": {
+      "batch.dedupe": false,
+      "cache.enabled": true,
+      "fault.cache_key_omits_revision": true,
+      "list.page_size": 2,
+      "list.streaming": true,
+      "planner.strategy": "B",
+      "resolve_limit": 100
+     },
+     "k_a5e5b92c65645da4": {
+      "batch.dedupe": false,
+      "cache.enabled": true,
+      "fault.cache_key_omits_revision": true,
+      "list.page_size": 1,
+      "list.streaming": true,
+      "planner.strategy": "A",
+      "resolve_limit": 100
+     }
+    },
+    "example": {
+     "disc_id": "d_00a503432223b151",
+     "campaign_id": "c_6d2aa7de3eb61a5f",
+     "unit_id": "u_ae57e84a11fb2d66",
+     "family": "O1",
+     "invariant_id": "O1.ref_equal",
+     "direction": "false_allow",
+     "resolved_by": "O1",
+     "fault_class": "F1",
+     "signature_sha": "27e147d4984d05170698cabb4967e21c2230b33292f8f3cd4838461118833aef",
+     "reference_verdict": "DENY",
+     "created_at": "2026-12-16T08:42:06.010062Z",
+     "state": "known",
+     "locus": "cache"
+    },
+    "observations": [
+     {
+      "obs_id": "o_9f1fa62b2ebbd9dd",
+      "unit_id": "u_ae57e84a11fb2d66",
+      "engine_build_id": "toy@seeded-01d5307bda9b6e2b3d3fdb484608dde10baca9a8|go:github.com/zanzilancer/zanzilancer@01d5307bda9b6e2b3d3fdb484608dde10baca9a8|inproc|arm64|memory",
+      "config_id": "k_411f6004701030a7",
+      "query_source": "opseq",
+      "query_index": 2,
+      "batch_item_index": null,
+      "repeat_index": 1,
+      "op_cursor": 2,
+      "api": "check",
+      "verdict": "ALLOW",
+      "error_class": null,
+      "decision": {
+       "api": "check",
+       "verdict": "ALLOW",
+       "raw_sha256": "f7f6eeab06c5fbd7b2d22c50cee0a5e1deea1f427804068c1eb179e8d1772875"
+      },
+      "latency_us": 14
+     },
+     {
+      "obs_id": "o_65db798f0098e589",
+      "unit_id": "u_ae57e84a11fb2d66",
+      "engine_build_id": "toy@seeded-01d5307bda9b6e2b3d3fdb484608dde10baca9a8|go:github.com/zanzilancer/zanzilancer@01d5307bda9b6e2b3d3fdb484608dde10baca9a8|inproc|arm64|memory",
+      "config_id": "k_411f6004701030a7",
+      "query_source": "opseq",
+      "query_index": 2,
+      "batch_item_index": null,
+      "repeat_index": 2,
+      "op_cursor": 2,
+      "api": "check",
+      "verdict": "ALLOW",
+      "error_class": null,
+      "decision": {
+       "api": "check",
+       "verdict": "ALLOW",
+       "raw_sha256": "f7f6eeab06c5fbd7b2d22c50cee0a5e1deea1f427804068c1eb179e8d1772875"
+      },
+      "latency_us": 14
+     },
+     "... 4 more"
+    ]
+   },
+   "O2": {
+    "configs": {
+     "k_2ac005ec77afe3a6": {
+      "check_query_cache.enabled": false
+     },
+     "k_685df3087e52d08f": {
+      "check_query_cache.enabled": true
+     }
+    },
+    "example": {
+     "disc_id": "d_1a75b319fcde795d",
+     "campaign_id": "c_4399d881d1fb0080",
+     "unit_id": "u_30e97cc9dfa4ec85",
+     "family": "O2",
+     "invariant_id": "O2.config_equal",
+     "direction": "unresolved",
+     "resolved_by": "none",
+     "fault_class": "F5",
+     "signature_sha": "0e0f8f4d5fe42a01a4d3c0461e0103aeb968cd056f6517fcdc005c6d3a9f7a8c",
+     "reference_verdict": null,
+     "created_at": "2026-12-16T08:45:02.082288Z",
+     "state": "known",
+     "locus": "cache"
+    },
+    "observations": [
+     {
+      "obs_id": "o_9034c054db8806fa",
+      "unit_id": "u_30e97cc9dfa4ec85",
+      "engine_build_id": "openfga@v1.13.0|image@sha256:7137d9d76507e0734541d96117a12de147cfb6c6f5180266aca90df004bb468c|container|arm64|memory",
+      "config_id": "k_2ac005ec77afe3a6",
+      "query_source": "final",
+      "query_index": 10,
+      "batch_item_index": 1,
+      "repeat_index": 1,
+      "op_cursor": 2,
+      "api": "batch_check_item",
+      "verdict": "DENY",
+      "error_class": null,
+      "decision": {
+       "api": "batch_check_item",
+       "verdict": "DENY",
+       "raw_sha256": "e545d395bb3fd971f91bf9a2b6722831df704efae6c1aa9da0989ed0970b77bb"
+      },
+      "latency_us": 710
+     },
+     {
+      "obs_id": "o_37d5c1856e700b5b",
+      "unit_id": "u_30e97cc9dfa4ec85",
+      "engine_build_id": "openfga@v1.13.0|image@sha256:7137d9d76507e0734541d96117a12de147cfb6c6f5180266aca90df004bb468c|container|arm64|memory",
+      "config_id": "k_685df3087e52d08f",
+      "query_source": "final",
+      "query_index": 10,
+      "batch_item_index": 1,
+      "repeat_index": 1,
+      "op_cursor": 2,
+      "api": "batch_check_item",
+      "verdict": "ALLOW",
+      "error_class": null,
+      "decision": {
+       "api": "batch_check_item",
+       "verdict": "ALLOW",
+       "raw_sha256": "fb8da7eb5b1b399e7321179dac9e9f65773d7331e1e30554e3911e4325e1ef19"
+      },
+      "latency_us": 633
+     }
+    ]
+   },
+   "O3": {
+    "configs": {
+     "k_685df3087e52d08f": {
+      "check_query_cache.enabled": true
+     }
+    },
+    "example": {
+     "disc_id": "d_00506af630f87294",
+     "campaign_id": "c_4399d881d1fb0080",
+     "unit_id": "u_794fd20339809301",
+     "family": "O3",
+     "invariant_id": "O3.list_subjects_vs_check",
+     "direction": "unresolved",
+     "resolved_by": "none",
+     "fault_class": "F3",
+     "signature_sha": "4ee1b20fddc46609194c6f9159822b0955a67e4d37db4c29305b1737e7c3272d",
+     "reference_verdict": null,
+     "created_at": "2026-12-16T08:45:02.087431Z",
+     "state": "known",
+     "locus": "cache"
+    },
+    "observations": [
+     {
+      "obs_id": "o_85255a7b4a650e78",
+      "unit_id": "u_794fd20339809301",
+      "engine_build_id": "openfga@v1.13.0|image@sha256:7137d9d76507e0734541d96117a12de147cfb6c6f5180266aca90df004bb468c|container|arm64|memory",
+      "config_id": "k_685df3087e52d08f",
+      "query_source": "opseq",
+      "query_index": 1,
+      "batch_item_index": null,
+      "repeat_index": 1,
+      "op_cursor": 1,
+      "api": "check",
+      "verdict": "ALLOW",
+      "error_class": null,
+      "decision": {
+       "api": "check",
+       "verdict": "ALLOW",
+       "raw_sha256": "fb8da7eb5b1b399e7321179dac9e9f65773d7331e1e30554e3911e4325e1ef19"
+      },
+      "latency_us": 1523
+     },
+     {
+      "obs_id": "o_0b3a2084704f2859",
+      "unit_id": "u_30e97cc9dfa4ec85",
+      "engine_build_id": "openfga@v1.13.0|image@sha256:7137d9d76507e0734541d96117a12de147cfb6c6f5180266aca90df004bb468c|container|arm64|memory",
+      "config_id": "k_685df3087e52d08f",
+      "query_source": "final",
+      "query_index": 4,
+      "batch_item_index": null,
+      "repeat_index": 1,
+      "op_cursor": 2,
+      "api": "list_subjects",
+      "verdict": null,
+      "error_class": null,
+      "decision": {
+       "api": "list_subjects",
+       "verdict": null,
+       "enum": {
+        "items": [],
+        "duplicates": 0,
+        "partiality": "complete",
+        "pages": 1
+       },
+       "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "latency_us": 850
+     }
+    ]
+   },
+   "O4": {
+    "configs": {
+     "k_ca1f482dca9159b7": {
+      "batch.dedupe": true,
+      "cache.enabled": true,
+      "fault.cache_key_omits_revision": true,
+      "list.page_size": 100,
+      "list.streaming": false,
+      "planner.strategy": "auto",
+      "resolve_limit": 25
+     }
+    },
+    "example": {
+     "disc_id": "d_2e84944db6666a75",
+     "campaign_id": "c_6d2aa7de3eb61a5f",
+     "unit_id": "u_db8ef2334d366ea1",
+     "family": "O4",
+     "invariant_id": "O4.monotone_up",
+     "direction": "false_deny",
+     "resolved_by": "O1",
+     "fault_class": "F2",
+     "signature_sha": "26aec4b57be12db7f6b60cdb3718d333e9df26e3e3cc4d61e230db1cfa7bcdd3",
+     "reference_verdict": "ALLOW",
+     "created_at": "2026-12-16T08:42:09.701516Z",
+     "state": "known",
+     "locus": "cache"
+    },
+    "observations": [
+     {
+      "obs_id": "o_9724d485915601a9",
+      "unit_id": "u_db8ef2334d366ea1",
+      "engine_build_id": "toy@seeded-01d5307bda9b6e2b3d3fdb484608dde10baca9a8|go:github.com/zanzilancer/zanzilancer@01d5307bda9b6e2b3d3fdb484608dde10baca9a8|inproc|arm64|memory",
+      "config_id": "k_ca1f482dca9159b7",
+      "query_source": "final",
+      "query_index": 0,
+      "batch_item_index": null,
+      "repeat_index": 1,
+      "op_cursor": 3,
+      "api": "check",
+      "verdict": "ALLOW",
+      "error_class": null,
+      "decision": {
+       "api": "check",
+       "verdict": "ALLOW",
+       "raw_sha256": "f7f6eeab06c5fbd7b2d22c50cee0a5e1deea1f427804068c1eb179e8d1772875"
+      },
+      "latency_us": 21
+     },
+     {
+      "obs_id": "o_eeae4f22e5974fa9",
+      "unit_id": "u_bafb1c4fdafa68d7",
+      "engine_build_id": "toy@seeded-01d5307bda9b6e2b3d3fdb484608dde10baca9a8|go:github.com/zanzilancer/zanzilancer@01d5307bda9b6e2b3d3fdb484608dde10baca9a8|inproc|arm64|memory",
+      "config_id": "k_ca1f482dca9159b7",
+      "query_source": "final",
+      "query_index": 0,
+      "batch_item_index": null,
+      "repeat_index": 1,
+      "op_cursor": 3,
+      "api": "check",
+      "verdict": "DENY",
+      "error_class": null,
+      "decision": {
+       "api": "check",
+       "verdict": "DENY",
+       "raw_sha256": "3e7eb1e3e6ed782f6c5b500b5253cb2503d5683e781d0b870d41d3502827988e"
+      },
+      "latency_us": 22
+     }
+    ]
+   },
+   "O5": {
+    "configs": {
+     "k_411f6004701030a7": {
+      "batch.dedupe": false,
+      "cache.enabled": true,
+      "fault.cache_key_omits_revision": true,
+      "list.page_size": 2,
+      "list.streaming": true,
+      "planner.strategy": "B",
+      "resolve_limit": 100
+     }
+    },
+    "example": {
+     "disc_id": "d_065c88b763f8fe33",
+     "campaign_id": "c_6d2aa7de3eb61a5f",
+     "unit_id": "u_db8ef2334d366ea1",
+     "family": "O5",
+     "invariant_id": "O5.read_your_writes",
+     "direction": "false_deny",
+     "resolved_by": "O1",
+     "fault_class": "F4",
+     "signature_sha": "eb9cc9eea3612997ce5029281a04a20c85bf00b00bdf8770af2c308dcb028212",
+     "reference_verdict": "ALLOW",
+     "created_at": "2026-12-16T08:42:10.269589Z",
+     "state": "known",
+     "locus": "cache"
+    },
+    "observations": [
+     {
+      "obs_id": "o_826e6bea07a880f6",
+      "unit_id": "u_db8ef2334d366ea1",
+      "engine_build_id": "toy@seeded-01d5307bda9b6e2b3d3fdb484608dde10baca9a8|go:github.com/zanzilancer/zanzilancer@01d5307bda9b6e2b3d3fdb484608dde10baca9a8|inproc|arm64|memory",
+      "config_id": "k_411f6004701030a7",
+      "query_source": "opseq",
+      "query_index": 2,
+      "batch_item_index": null,
+      "repeat_index": 1,
+      "op_cursor": 2,
+      "api": "check",
+      "verdict": "DENY",
+      "error_class": null,
+      "decision": {
+       "api": "check",
+       "verdict": "DENY",
+       "raw_sha256": "3e7eb1e3e6ed782f6c5b500b5253cb2503d5683e781d0b870d41d3502827988e"
+      },
+      "latency_us": 18
+     }
+    ]
+   },
+   "O6": {
+    "example": null,
+    "note": "no public discrepancy of this family in the served stores"
+   }
+  },
+  "meta": {
+   "api_version": "zl-readapi/3",
+   "source": "replay",
+   "replay_of": "c_4399d881d1fb0080 recorded 2026-12-16T08:45:02.088991Z; c_6d2aa7de3eb61a5f recorded 2026-12-16T08:42:10.581814Z",
+   "campaign_ids": [
+    "c_4399d881d1fb0080",
+    "c_6d2aa7de3eb61a5f"
+   ],
+   "store_sha256": "79dad025219afe43ae263310be3aab63958c18f84a9a68afbb9c9f7da8233be8",
+   "query_id": "x.walkthrough.oracles.v1",
+   "generated_at": "2026-12-16T08:59:43.890408Z",
+   "stores": [
+    {
+     "path": "demo-data/cve-2026-33729/openfga-v1.13.0.sqlite",
+     "sha256": "37def49b66dafc864588b5dfcf1e72e2fd1d2071138e6e4b93fcd2a078ae9ef7"
+    },
+    {
+     "path": "demo-data/seeded/cache_key_omits_revision.sqlite",
+     "sha256": "9883403fce698956fd72a75ab901c32c2bbb2d4654fdc3cdab2768ab2b16b172"
+    }
+   ]
+  }
+ }
+}
