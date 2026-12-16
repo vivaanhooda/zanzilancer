@@ -1,0 +1,124 @@
+{
+ "bundle_version": "zl-bundle/1",
+ "campaign_labels": {
+  "c_5951cdbf831e247c": "fault-off twin (toy engine, no fault)",
+  "c_5f461975094eec19": "SF-24 list_objects_intersection_unverified",
+  "c_6d2aa7de3eb61a5f": "SF-07 cache_key_omits_revision",
+  "c_91bf243436346059": "ref control (adapters/ref)",
+  "c_b64ab877bc76cc50": "SF-30 exact_snapshot_reads_head",
+  "c_d42495df5df0cdba": "SF-20 batch_drops_item_context",
+  "c_ede33d807176ab9c": "SF-01 cache_key_omits_context"
+ },
+ "description": "Seven campaigns of seeded-fault validation run 1 (arm full, seed 1), rebuilt on the toy engine from their kept manifests (bin/g05/run/stores/full/s1/*.manifest.json, each checked against manifest_sha256 in experiments/results/seeded-validation-run1/manifests.jsonl.gz) with zl built clean at 01d5307 (the run-1 commit), then `zl oracles` on each store. Discrepancy counts equal the run-1 records in experiments/results/seeded-validation-run1/records.json. Rebuild: demo-data/tools/build_seeded.sh. Discrepancies were marked public with `zl triage publish -author vivaan` (toy-engine seeded faults, no engine finding).",
+ "files": [
+  {
+   "bytes": 2868,
+   "path": "manifests/off.manifest.json",
+   "role": "manifest",
+   "sha256": "065cb7d727ff7be0ee1159c390799f3a2c1491e55b953d5bde5e89dfcdc43799"
+  },
+  {
+   "bytes": 1259,
+   "path": "manifests/ref.manifest.json",
+   "role": "manifest",
+   "sha256": "e9cd7cee4fb82e1a93698ad09d90688c7fe225663b87437d82e2d2339a98d69d"
+  },
+  {
+   "bytes": 3374,
+   "path": "manifests/cache_key_omits_context.manifest.json",
+   "role": "manifest",
+   "sha256": "655d3233a66a4b81232053b45f462afc3948365ef044320bfea8ead17e30935a"
+  },
+  {
+   "bytes": 3388,
+   "path": "manifests/cache_key_omits_revision.manifest.json",
+   "role": "manifest",
+   "sha256": "35a9f1efed5d65ad217953f5ed77ce1d26fd377ce8088c5d836a67a9ad671691"
+  },
+  {
+   "bytes": 3388,
+   "path": "manifests/batch_drops_item_context.manifest.json",
+   "role": "manifest",
+   "sha256": "7a11fb1c4fd2d76e9228e672e3267af00d259ee0639ed3dbde0d1ffb8a347ea4"
+  },
+  {
+   "bytes": 3556,
+   "path": "manifests/list_objects_intersection_unverified.manifest.json",
+   "role": "manifest",
+   "sha256": "54a8c79b701a9fa03a17592ee8e4058037625d2e1d2ab3a3be712e3c8f92878c"
+  },
+  {
+   "bytes": 3402,
+   "path": "manifests/exact_snapshot_reads_head.manifest.json",
+   "role": "manifest",
+   "sha256": "786265d24d1bc81a30fd4dc3713edb5dcd72d498e542f3db1292142da2420ff3"
+  }
+ ],
+ "kind": "replay",
+ "name": "seeded",
+ "recorded_at": "2026-12-16T08:44:16.63337Z",
+ "sealed_at": "2026-12-16T09:08:09Z",
+ "sealed_by_commit": "ed0bd436b4be3a512fb21492b165b3f1a1c28049",
+ "stores": [
+  {
+   "bytes": 138985472,
+   "campaign_ids": [
+    "c_d42495df5df0cdba"
+   ],
+   "path": "batch_drops_item_context.sqlite",
+   "sha256": "4b3010f9682cae04e17349e68b1230e39da45f5eb2e0b9260e0519537c1b7794"
+  },
+  {
+   "bytes": 141004800,
+   "campaign_ids": [
+    "c_ede33d807176ab9c"
+   ],
+   "path": "cache_key_omits_context.sqlite",
+   "sha256": "453fda5fe9343ae5c12ba4181b6effd092ec28707573d84904e04399b595a8a8"
+  },
+  {
+   "bytes": 141463552,
+   "campaign_ids": [
+    "c_6d2aa7de3eb61a5f"
+   ],
+   "path": "cache_key_omits_revision.sqlite",
+   "sha256": "9883403fce698956fd72a75ab901c32c2bbb2d4654fdc3cdab2768ab2b16b172"
+  },
+  {
+   "bytes": 138870784,
+   "campaign_ids": [
+    "c_b64ab877bc76cc50"
+   ],
+   "path": "exact_snapshot_reads_head.sqlite",
+   "sha256": "9e6c01f59ed357f14339296524070450251e812f5f9d18955fea404962586ec0"
+  },
+  {
+   "bytes": 138670080,
+   "campaign_ids": [
+    "c_5f461975094eec19"
+   ],
+   "path": "list_objects_intersection_unverified.sqlite",
+   "sha256": "c91147e1f3d7058236fbcdeb056ab4fff0d50320c49c954eb7a807f3ce3feb99"
+  },
+  {
+   "bytes": 138575872,
+   "campaign_ids": [
+    "c_5951cdbf831e247c"
+   ],
+   "path": "off.sqlite",
+   "sha256": "91238d9f9c5f88872f8d54e3c6dd6e014e1079c318cb58aeef132f0d52f40b52"
+  },
+  {
+   "bytes": 33734656,
+   "campaign_ids": [
+    "c_91bf243436346059"
+   ],
+   "path": "ref.sqlite",
+   "sha256": "cd653a7778160a636a841922df71c81ccba3bdb734816d59574e5328eee68990"
+  }
+ ],
+ "title": "Seeded-fault demo: seeded-fault validation run 1, arm full, seed 1",
+ "tool_commits": [
+  "01d5307bda9b6e2b3d3fdb484608dde10baca9a8"
+ ]
+}
