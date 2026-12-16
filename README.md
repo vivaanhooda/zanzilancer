@@ -1,6 +1,6 @@
 # ZanziLancer
 
-ZanziLancer tests Zanzibar-style authorization engines for wrong answers. It targets OpenFGA and SpiceDB.
+ZanziLancer tests Zanzibar-style authorization engines for wrong answers. It currently targets OpenFGA and SpiceDB.
 
 ## Why
 
@@ -65,6 +65,34 @@ make check
 make hooks   # pre-commit hook: leak guard and gofmt
 ```
 
+## Results
+
+Every number below comes from a file in this repository. `docs/facts.md` lists each one with its source.
+
+- The reference evaluator agreed with an independent brute-force evaluator on all 163,335 queries compared (1,200 random instances), and caught all 8 deliberately broken versions of itself. See `core/semantics/testdata/bruteforce_run.txt`.
+- Against three styles of correct engine, 5,200 generated units produced no false discrepancies (`core/oracles/testdata/soundness.txt`).
+- Witness-directed generation reaches OpenFGA's query planner in 71.0% of accepted units, against 26.8% for naive generation, and covers 94.2% of the recursive resolver against 13.0% (`bench/stage0/probe/k6_summary.md`).
+- Of three hand-reproduced historical advisories, the oracles flag two: CVE-2026-33729 and GHSA-9m7r-g8hg-x3vr (`bench/authzbugbench/stage0/k2_memo.md`).
+- The first seeded-fault validation run detected 13 of 30 planted faults. The target set before the run was 24, so the run fell short. There were no false positives in 38.8 million comparisons. See `experiments/results/seeded-validation-run1/REPORT.md`.
+
+## Engine findings
+
+On the then-latest releases, OpenFGA v1.23.0 and SpiceDB v1.57.1, ZanziLancer found faults under default settings. They have been reported to the vendors. This repository describes them only by engine, layer and symptom:
+
+- SpiceDB, dispatch cache: the order in which questions are asked can change an answer.
+- OpenFGA: the same question on unchanged data can get different answers on repeated asks.
+- SpiceDB, schema handling: a schema the engine accepts can make evaluation use memory without bound.
+
+A fourth candidate turned out to be intended behaviour of an experimental SpiceDB mode. `docs/design/findings_public.json` has the class-level record. No models, relationships, query sequences, seeds or reproducers for these findings are in the repository, and `scripts/leak-guard.sh` checks every commit for embargoed material.
+
+## Limitations
+
+- The first validation run detected 13 of 30 planted faults against a target of 24. In 16 of the 17 misses, no generated unit made the faulty engine answer differently from the correct one, so the oracles had nothing to see. Every fault whose answer changed reproducibly was caught on some seed except one, SF-27, whose change only involved conditional (COND) answers.
+- The cycle trigger of CVE-2024-31452 is missed by every oracle. The vulnerable engine is consistently wrong there, so no self-comparison sees it.
+- The reference evaluator does not evaluate conditions (OpenFGA conditions, SpiceDB caveats) yet. Queries that depend on request context are skipped by O1.
+- Only the in-memory datastores were studied. Storage backends, multi-node dispatch and engines other than OpenFGA and SpiceDB are not covered.
+- Discrepancies are not minimised automatically.
+
 ## Repository layout
 
 ```
@@ -85,6 +113,10 @@ docs/            design, related work, decisions, research notes
 scripts/         leak guard, hooks, module-path helper
 tests/           end-to-end integration tests
 ```
+
+## Status
+
+ZanziLancer is no longer actively developed. The code, data and results are kept as they were at the end of the project in December 2026.
 
 ## License
 
