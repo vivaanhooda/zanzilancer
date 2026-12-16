@@ -1,0 +1,19 @@
+{
+ "bundle_version": "zl-bundle/1",
+ "description": "Candidates, never bug verdicts. Rows of the \"Cross-engine differences\" table in docs/research/engine-settings.md with the recorded entries of bench/stage0/nasty/results/divergences.json and bench/stage0/nasty/probes/results/divergences.json (OpenFGA v1.23.0 vs SpiceDB v1.57.1, default configs). Rebuild: python3 -I demo-data/tools/build_divergences.py.",
+ "files": [
+  {
+   "bytes": 12346,
+   "path": "divergences.json",
+   "role": "divergences",
+   "sha256": "88a977f7b4dd60d1fbd89918b379d0adb5b8dfd9c3a99f1a694798455c039fbf"
+  }
+ ],
+ "kind": "replay",
+ "name": "divergences",
+ "sealed_at": "2026-12-16T09:08:10Z",
+ "sealed_by_commit": "ed0bd436b4be3a512fb21492b165b3f1a1c28049",
+ "stores": [],
+ "title": "Cross-engine divergence catalogue D1-D5",
+ "tool_commits": null
+}

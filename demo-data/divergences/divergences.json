@@ -1,0 +1,423 @@
+{
+ "title": "Cross-engine divergence catalogue (candidates, never bugs)",
+ "engines": {
+  "openfga": "v1.23.0",
+  "spicedb": "v1.57.1"
+ },
+ "configs": "default configs",
+ "statement": "None of these is an ALLOW against DENY disagreement on a model and state that both engines accept with the same documented semantics.",
+ "statement_source": "docs/research/engine-settings.md",
+ "sources": [
+  {
+   "path": "docs/research/engine-settings.md",
+   "sha256": "0d5ea7b388caa78eec6b2817c15c7bd69ac64ac64edf9142c0c9a16114a4e742"
+  },
+  {
+   "path": "bench/stage0/nasty/results/divergences.json",
+   "sha256": "40d10c02911884704a9f5026106f57b95ffe395242b6a5bc5d6f0a37722edaf7"
+  },
+  {
+   "path": "bench/stage0/nasty/probes/results/divergences.json",
+   "sha256": "f3ca6fc00f07f46a7f32eabc4c09a888cafe2e5dae9f9671dbd76dfc2d7cc9da"
+  }
+ ],
+ "entries": [
+  {
+   "id": "D1",
+   "units_and_queries": "m2 q2, m5 q3, m5 batch item 3 (unbound condition parameter)",
+   "openfga": "error code 2000 / `validation_error`",
+   "spicedb": "COND",
+   "class": "representation of COND; relaxation `condition_unbound_is_error`",
+   "verdict": "candidate divergence, never a bug verdict",
+   "source": "docs/research/engine-settings.md:117",
+   "recorded": [
+    {
+     "source": "bench/stage0/nasty/results/divergences.json",
+     "unit": "2_conditioned_wildcard",
+     "query_index": 2,
+     "kind": "check",
+     "scope": "cross_engine",
+     "values": {
+      "openfga": "ERROR(Code(2000))",
+      "spicedb": "COND"
+     }
+    },
+    {
+     "source": "bench/stage0/nasty/results/divergences.json",
+     "unit": "5_batch_duplicates",
+     "query_index": 0,
+     "kind": "batch_check",
+     "scope": "cross_engine",
+     "values": {
+      "openfga": "[ALLOW,DENY,ALLOW,ERROR(validation_error),DENY]",
+      "spicedb": "[ALLOW,DENY,ALLOW,COND,DENY]"
+     }
+    },
+    {
+     "source": "bench/stage0/nasty/results/divergences.json",
+     "unit": "5_batch_duplicates",
+     "query_index": 3,
+     "kind": "check",
+     "scope": "cross_engine",
+     "values": {
+      "openfga": "ERROR(Code(2000))",
+      "spicedb": "COND"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D2",
+   "units_and_queries": "m3 q1, q3, q4, q6 (cyclic data)",
+   "openfga": "DENY; ListObjects `{f1,f2,f3}`; ListUsers `{alice}`",
+   "spicedb": "`FailedPrecondition: max depth exceeded` (default, LR2, LR3); correct answers with the experimental query plan",
+   "class": "SpiceDB documents cycles as unsupported; feature `cycles` unsupported",
+   "verdict": "candidate divergence, never a bug verdict",
+   "source": "docs/research/engine-settings.md:118",
+   "recorded": [
+    {
+     "source": "bench/stage0/nasty/results/divergences.json",
+     "unit": "3_recursion_depth3",
+     "query_index": 1,
+     "kind": "check",
+     "scope": "cross_config:spicedb",
+     "values": {
+      "default": "ERROR(FailedPrecondition)",
+      "dispatch_cache_off": "ERROR(FailedPrecondition)",
+      "lr3": "ERROR(FailedPrecondition)",
+      "query_plan": "DENY"
+     }
+    },
+    {
+     "source": "bench/stage0/nasty/results/divergences.json",
+     "unit": "3_recursion_depth3",
+     "query_index": 1,
+     "kind": "check",
+     "scope": "cross_engine",
+     "values": {
+      "openfga": "DENY",
+      "spicedb": "ERROR(FailedPrecondition)"
+     }
+    },
+    {
+     "source": "bench/stage0/nasty/results/divergences.json",
+     "unit": "3_recursion_depth3",
+     "query_index": 3,
+     "kind": "check",
+     "scope": "cross_config:spicedb",
+     "values": {
+      "default": "ERROR(FailedPrecondition)",
+      "dispatch_cache_off": "ERROR(FailedPrecondition)",
+      "lr3": "ERROR(FailedPrecondition)",
+      "query_plan": "DENY"
+     }
+    },
+    {
+     "source": "bench/stage0/nasty/results/divergences.json",
+     "unit": "3_recursion_depth3",
+     "query_index": 3,
+     "kind": "check",
+     "scope": "cross_engine",
+     "values": {
+      "openfga": "DENY",
+      "spicedb": "ERROR(FailedPrecondition)"
+     }
+    },
+    {
+     "source": "bench/stage0/nasty/results/divergences.json",
+     "unit": "3_recursion_depth3",
+     "query_index": 4,
+     "kind": "list_objects",
+     "scope": "cross_config:spicedb",
+     "values": {
+      "default": "ERROR(FailedPrecondition)",
+      "dispatch_cache_off": "ERROR(FailedPrecondition)",
+      "lr3": "ERROR(FailedPrecondition)",
+      "query_plan": "{folder:f1,folder:f2,folder:f3}"
+     }
+    },
+    {
+     "source": "bench/stage0/nasty/results/divergences.json",
+     "unit": "3_recursion_depth3",
+     "query_index": 4,
+     "kind": "list_objects",
+     "scope": "cross_engine",
+     "values": {
+      "openfga": "{folder:f1,folder:f2,folder:f3}",
+      "spicedb": "ERROR(FailedPrecondition)"
+     }
+    },
+    {
+     "source": "bench/stage0/nasty/results/divergences.json",
+     "unit": "3_recursion_depth3",
+     "query_index": 6,
+     "kind": "list_subjects",
+     "scope": "cross_config:spicedb",
+     "values": {
+      "default": "ERROR(FailedPrecondition)",
+      "dispatch_cache_off": "ERROR(FailedPrecondition)",
+      "lr3": "ERROR(FailedPrecondition)",
+      "query_plan": "{user:alice}"
+     }
+    },
+    {
+     "source": "bench/stage0/nasty/results/divergences.json",
+     "unit": "3_recursion_depth3",
+     "query_index": 6,
+     "kind": "list_subjects",
+     "scope": "cross_engine",
+     "values": {
+      "openfga": "{user:alice}",
+      "spicedb": "ERROR(FailedPrecondition)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D3",
+   "units_and_queries": "m4 q0–q5 (the same tuple twice, conditioned and unconditioned)",
+   "openfga": "first write wins: a duplicate gets `2017 already exists`; a condition change is rejected even with `on_duplicate=ignore` (Aborted, `pkg/storage/errors.go:44-75`)",
+   "spicedb": "TOUCH: last write wins and the caveat is replaced or removed. CREATE: first write wins, the rest get `AlreadyExists`",
+   "class": "write semantics. With SpiceDB CREATE, decisions match OpenFGA except bob's check without context (COND against error, which is D1)",
+   "verdict": "candidate divergence, never a bug verdict",
+   "source": "docs/research/engine-settings.md:119",
+   "recorded": [
+    {
+     "source": "bench/stage0/nasty/results/divergences.json",
+     "unit": "4_duplicate_contradictory_tuples",
+     "query_index": 0,
+     "kind": "check",
+     "scope": "cross_engine",
+     "values": {
+      "openfga": "ALLOW",
+      "spicedb": "COND"
+     }
+    },
+    {
+     "source": "bench/stage0/nasty/results/divergences.json",
+     "unit": "4_duplicate_contradictory_tuples",
+     "query_index": 1,
+     "kind": "check",
+     "scope": "cross_engine",
+     "values": {
+      "openfga": "ALLOW",
+      "spicedb": "DENY"
+     }
+    },
+    {
+     "source": "bench/stage0/nasty/results/divergences.json",
+     "unit": "4_duplicate_contradictory_tuples",
+     "query_index": 3,
+     "kind": "check",
+     "scope": "cross_engine",
+     "values": {
+      "openfga": "ERROR(Code(2000))",
+      "spicedb": "ALLOW"
+     }
+    },
+    {
+     "source": "bench/stage0/nasty/results/divergences.json",
+     "unit": "4_duplicate_contradictory_tuples",
+     "query_index": 4,
+     "kind": "check",
+     "scope": "cross_engine",
+     "values": {
+      "openfga": "DENY",
+      "spicedb": "ALLOW"
+     }
+    },
+    {
+     "source": "bench/stage0/nasty/results/divergences.json",
+     "unit": "4_duplicate_contradictory_tuples",
+     "query_index": 5,
+     "kind": "list_objects",
+     "scope": "cross_engine",
+     "values": {
+      "openfga": "{doc:d1}",
+      "spicedb": "{}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4",
+   "units_and_queries": "m6, all queries (9m7r shape)",
+   "openfga": "model rejected",
+   "spicedb": "Check ALLOW; LookupResources `{somesystem}`; LookupSubjects `{specialuser}` (the fixed release matches the fix's test)",
+   "class": "feature support (`arrow_tupleset_userset`)",
+   "verdict": "candidate divergence, never a bug verdict",
+   "source": "docs/research/engine-settings.md:120",
+   "recorded": [
+    {
+     "source": "bench/stage0/nasty/results/divergences.json",
+     "unit": "6_ghsa_9m7r_shape",
+     "query_index": 0,
+     "kind": "check",
+     "scope": "cross_engine",
+     "values": {
+      "openfga": "MODEL_REJECTED",
+      "spicedb": "ALLOW"
+     }
+    },
+    {
+     "source": "bench/stage0/nasty/results/divergences.json",
+     "unit": "6_ghsa_9m7r_shape",
+     "query_index": 1,
+     "kind": "list_objects",
+     "scope": "cross_engine",
+     "values": {
+      "openfga": "MODEL_REJECTED",
+      "spicedb": "{system:somesystem}"
+     }
+    },
+    {
+     "source": "bench/stage0/nasty/results/divergences.json",
+     "unit": "6_ghsa_9m7r_shape",
+     "query_index": 2,
+     "kind": "check",
+     "scope": "cross_engine",
+     "values": {
+      "openfga": "MODEL_REJECTED",
+      "spicedb": "ALLOW"
+     }
+    },
+    {
+     "source": "bench/stage0/nasty/results/divergences.json",
+     "unit": "6_ghsa_9m7r_shape",
+     "query_index": 3,
+     "kind": "list_objects",
+     "scope": "cross_engine",
+     "values": {
+      "openfga": "MODEL_REJECTED",
+      "spicedb": "{system:somesystem}"
+     }
+    },
+    {
+     "source": "bench/stage0/nasty/results/divergences.json",
+     "unit": "6_ghsa_9m7r_shape",
+     "query_index": 4,
+     "kind": "list_subjects",
+     "scope": "cross_engine",
+     "values": {
+      "openfga": "MODEL_REJECTED",
+      "spicedb": "{special_user:specialuser}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D5",
+   "units_and_queries": "probes pa, pd",
+   "openfga": "model rejected",
+   "spicedb": "accepted (semantics above)",
+   "class": "feature support",
+   "verdict": "candidate divergence, never a bug verdict",
+   "source": "docs/research/engine-settings.md:121",
+   "recorded": [
+    {
+     "source": "bench/stage0/nasty/probes/results/divergences.json",
+     "unit": "pa_arrow_tupleset_userset",
+     "query_index": 0,
+     "kind": "check",
+     "scope": "cross_engine",
+     "values": {
+      "openfga": "MODEL_REJECTED",
+      "spicedb": "ALLOW"
+     }
+    },
+    {
+     "source": "bench/stage0/nasty/probes/results/divergences.json",
+     "unit": "pa_arrow_tupleset_userset",
+     "query_index": 1,
+     "kind": "check",
+     "scope": "cross_engine",
+     "values": {
+      "openfga": "MODEL_REJECTED",
+      "spicedb": "DENY"
+     }
+    },
+    {
+     "source": "bench/stage0/nasty/probes/results/divergences.json",
+     "unit": "pa_arrow_tupleset_userset",
+     "query_index": 2,
+     "kind": "list_objects",
+     "scope": "cross_engine",
+     "values": {
+      "openfga": "MODEL_REJECTED",
+      "spicedb": "{doc:d1}"
+     }
+    },
+    {
+     "source": "bench/stage0/nasty/probes/results/divergences.json",
+     "unit": "pa_arrow_tupleset_userset",
+     "query_index": 3,
+     "kind": "list_objects",
+     "scope": "cross_engine",
+     "values": {
+      "openfga": "MODEL_REJECTED",
+      "spicedb": "{}"
+     }
+    },
+    {
+     "source": "bench/stage0/nasty/probes/results/divergences.json",
+     "unit": "pa_arrow_tupleset_userset",
+     "query_index": 4,
+     "kind": "list_subjects",
+     "scope": "cross_engine",
+     "values": {
+      "openfga": "MODEL_REJECTED",
+      "spicedb": "{user:alice}"
+     }
+    },
+    {
+     "source": "bench/stage0/nasty/probes/results/divergences.json",
+     "unit": "pd_arrow_target_absent",
+     "query_index": 0,
+     "kind": "check",
+     "scope": "cross_config:spicedb",
+     "values": {
+      "default": "DENY",
+      "dispatch_cache_off": "DENY",
+      "lr3": "DENY",
+      "query_plan": "ERROR(Unknown)"
+     }
+    },
+    {
+     "source": "bench/stage0/nasty/probes/results/divergences.json",
+     "unit": "pd_arrow_target_absent",
+     "query_index": 0,
+     "kind": "check",
+     "scope": "cross_engine",
+     "values": {
+      "openfga": "MODEL_REJECTED",
+      "spicedb": "DENY"
+     }
+    },
+    {
+     "source": "bench/stage0/nasty/probes/results/divergences.json",
+     "unit": "pd_arrow_target_absent",
+     "query_index": 1,
+     "kind": "list_objects",
+     "scope": "cross_config:spicedb",
+     "values": {
+      "default": "{}",
+      "dispatch_cache_off": "{}",
+      "lr3": "{}",
+      "query_plan": "ERROR(Unknown)"
+     }
+    },
+    {
+     "source": "bench/stage0/nasty/probes/results/divergences.json",
+     "unit": "pd_arrow_target_absent",
+     "query_index": 1,
+     "kind": "list_objects",
+     "scope": "cross_engine",
+     "values": {
+      "openfga": "MODEL_REJECTED",
+      "spicedb": "{}"
+     }
+    }
+   ]
+  }
+ ]
+}
